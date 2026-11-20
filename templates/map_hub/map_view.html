@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Plano Turístico y Comunitario de Hurlingham | Hurlingham.xyz{% endblock %}
+{% block title %}Plano Catastral & Urbano de Hurlingham (Vista Cenital 2D) | Hurlingham.xyz{% endblock %}
 
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -10,28 +10,18 @@
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-xs font-semibold mb-2 border border-amber-300 dark:border-amber-800">
-        <span>📐</span> Vista Cenital 2D • Cartografía Catastral Oficial (2.185 Manzanas Reales)
+        <span>📐</span> Vista Cenital 2D Directa • Cartografía Catastral Oficial (2.170+ Manzanas Reales) • Escala 1:1 Conforme
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 font-serif">
         Plano Catastral & Urbano de Hurlingham
       </h1>
       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-        Vista ortogonal plana (desde arriba). Recorré cada manzana, avenida y vía de tren con exactitud cartográfica y hacé clic en cualquier punto para anclar tu mensaje.
+        Vista ortogonal plana (desde arriba). Recorré cada manzana, avenida y vía de tren con exactitud cartográfica y geométrica real.
       </p>
     </div>
 
-    <!-- Map controls: Mode Switch & Zoom -->
-    <div class="flex items-center gap-2 flex-wrap">
-      <!-- Mode Switch Toggle -->
-      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
-        <button id="btn-mode-cadastral" onclick="switchPosterMode('cadastral', this)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition">
-          📐 Plano Catastral Cenital
-        </button>
-        <button id="btn-mode-illustrated" onclick="switchPosterMode('illustrated', this)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 transition">
-          🎨 Lámina Ilustrada 90s
-        </button>
-      </div>
-
+    <!-- Map controls: Zoom & Reset -->
+    <div class="flex items-center gap-2">
       <button onclick="if(posterMapInstance) posterMapInstance.zoomIn()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm text-lg transition" title="Acercar plano">
         +
       </button>
@@ -44,7 +34,7 @@
     </div>
   </div>
 
-  <!-- Filter Bar -->
+  <!-- Filter Bar & Navigation Tip -->
   <div class="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-4 flex-wrap">
     
     <!-- Filter Pills -->
@@ -62,11 +52,11 @@
 
     <!-- Instruction Badge -->
     <div class="text-xs text-amber-800 dark:text-amber-300 font-medium flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
-      <span>📌</span> Podés arrastrar, hacer zoom y tocar cualquier punto para clavar tu chincheta
+      <span>🔍</span> Arrastrá para recorrer el plano • Usá la rueda del mouse o los botones + / − para acercar
     </div>
   </div>
 
-  <!-- Artisanal Poster Container (Autonomous SVG, NO OSM/Google) -->
+  <!-- Artisanal Poster Container (Autonomous 1:1 Metric Conformal SVG, NO OSM/Google) -->
   <div class="relative w-full">
     <div id="hurlingham-poster-container"></div>
   </div>
@@ -96,9 +86,9 @@
     <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 font-serif">
-          <span>📌</span> Mensajes Clavados en el Plano
+          <span>📌</span> Mensajes Clavados en el Barrio
         </h3>
-        <span class="text-xs text-slate-500">Actualizado en vivo</span>
+        <span class="text-xs text-slate-500">Comunidad de Hurlingham</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -118,7 +108,7 @@
           </p>
         </div>
         {% empty %}
-        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Hacé clic en el plano y sé el primero en clavar tu mensaje en el barrio.</p>
+        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Mensajes y recuerdos de vecinos de Hurlingham.</p>
         {% endfor %}
       </div>
     </div>
@@ -127,89 +117,7 @@
 
 </div>
 
-<!-- Modal: Pin Community Message -->
-<div id="pin-message-modal" class="fixed inset-0 z-[99999] bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
-  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
-    
-    <!-- Close button -->
-    <button onclick="closePinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-      ✕
-    </button>
-
-    <div class="flex items-center gap-2 mb-2">
-      <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center justify-center text-lg">
-        📌
-      </div>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif">Clavar chincheta en el plano</h3>
-    </div>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-      Dejá un saludo, un recuerdo de tu infancia o una recomendación en esta esquina de Hurlingham.
-    </p>
-
-    <form onsubmit="submitCommunityPin(event)" class="space-y-4">
-      {% csrf_token %}
-      <input type="hidden" id="pin-lat" name="latitude">
-      <input type="hidden" id="pin-lng" name="longitude">
-
-      <div class="text-[11px] text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-lg flex items-center justify-between">
-        <span>Ubicación en el plano:</span>
-        <span id="coords-preview" class="font-mono text-slate-600 dark:text-slate-300 font-semibold">-</span>
-      </div>
-
-      <!-- Author -->
-      <div>
-        <label for="pin-author" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-          Tu Nombre o Apodo
-        </label>
-        <input type="text" id="pin-author" maxlength="60" placeholder="Ej: Vecino de Morris / Mariana" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white">
-      </div>
-
-      <!-- Category -->
-      <div>
-        <label for="pin-category" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-          Tipo de Mensaje
-        </label>
-        <select id="pin-category" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white">
-          <option value="saludo">💬 Saludo / Comentario</option>
-          <option value="recuerdo">📜 Recuerdo o Historia Local</option>
-          <option value="recomendacion">💡 Recomendación / Tip Vecinal</option>
-          <option value="aviso">📢 Aviso Comunitario</option>
-        </select>
-      </div>
-
-      <!-- Message Text -->
-      <div>
-        <label for="pin-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-          Mensaje (máx. 500 caracteres)
-        </label>
-        <textarea id="pin-message" rows="3" maxlength="500" required placeholder="Escribí acá tu mensaje para el plano..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white"></textarea>
-      </div>
-
-      <!-- Actions -->
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          Cancelar
-        </button>
-        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20 transition">
-          Clavar en el Plano
-        </button>
-      </div>
-    </form>
-
-  </div>
-</div>
-
 <script>
-function switchPosterMode(mode, btnEl) {
-  if (!posterMapInstance) return;
-  posterMapInstance.setMode(mode);
-  
-  document.getElementById('btn-mode-illustrated').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 transition';
-  document.getElementById('btn-mode-cadastral').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 transition';
-  
-  btnEl.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition';
-}
-
 function updateActiveBtn(activeBtn) {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.remove('bg-amber-600', 'text-white');
@@ -218,65 +126,9 @@ function updateActiveBtn(activeBtn) {
   activeBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
   activeBtn.classList.add('bg-amber-600', 'text-white');
 }
-
-function closePinModal() {
-  const modal = document.getElementById('pin-message-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-}
-
-function submitCommunityPin(event) {
-  event.preventDefault();
-  const authorName = document.getElementById('pin-author').value.trim() || 'Vecino/a anónimo/a';
-  const category = document.getElementById('pin-category').value;
-  const message = document.getElementById('pin-message').value.trim();
-  const lat = parseFloat(document.getElementById('pin-lat').value);
-  const lng = parseFloat(document.getElementById('pin-lng').value);
-
-  if (!message) {
-    alert('Por favor escribí un mensaje para el plano.');
-    return;
-  }
-
-  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
-
-  fetch('/mapa/api/post-message/', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-CSRFToken': csrfToken,
-    },
-    body: JSON.stringify({
-      author_name: authorName,
-      category: category,
-      message: message,
-      latitude: lat,
-      longitude: lng,
-    }),
-  })
-    .then(res => res.json())
-    .then(data => {
-      if (data.status === 'success') {
-        closePinModal();
-        document.getElementById('pin-message').value = '';
-        if (posterMapInstance) {
-          posterMapInstance.loadData();
-        }
-        alert('¡Tu chincheta con el mensaje fue clavada con éxito en el plano!');
-      } else {
-        alert(data.message || 'Error al guardar el mensaje.');
-      }
-    })
-    .catch(err => {
-      console.error(err);
-      alert('Error de conexión al enviar el mensaje.');
-    });
-}
 </script>
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/artisanal_poster.js' %}"></script>
+<script src="{% static 'js/artisanal_poster.js' %}?v=cadastral_cenital_v3"></script>
 {% endblock %}

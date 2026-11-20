@@ -4,20 +4,21 @@
  * 100% Autónomo: SIN OpenStreetMap ni Google Maps.
  * Vista 100% Cenital (Top-Down / Ortogonal Plana) con las más de 2.100 manzanas
  * catastrales reales de Hurlingham, Villa Tesei y William Morris.
+ * Proyección Métrica Conforme 1:1 (EPSG:3857): 1 metro horizontal = 1 metro vertical.
  */
 
-// Parámetros de proyección matemática idénticos al generador del SVG
+// Parámetros de proyección métrica idénticos al generador del SVG (1:1 conforme)
 const CADASTRAL_GEO = {
-  minLng: -58.695798065,
-  maxLng: -58.614098035,
-  minLat: -34.634513999,
-  maxLat: -34.560904101,
-  width: 3800,
-  height: 2850,
-  marginX: 180,
-  marginY: 220,
-  canvasW: 3440,
-  canvasH: 2410,
+  originShift: 20037508.342789244,
+  bboxMinX: -6534078.952,
+  bboxMaxX: -6524798.947,
+  bboxMinY: -4114391.460,
+  bboxMaxY: -4104300.330,
+  scale: 0.2774713,
+  marginLeft: 150,
+  marginTop: 200,
+  width: 2875,
+  height: 3150,
 };
 
 class ArtisanalPosterMap {
@@ -25,8 +26,7 @@ class ArtisanalPosterMap {
     this.container = document.getElementById(containerId);
     if (!this.container) return;
 
-    this.currentMode = 'cadastral'; // Vista Cenital Catastral por defecto
-    this.scale = 0.32;
+    this.scale = 0.35;
     this.panX = 0;
     this.panY = 0;
     this.isDragging = false;
@@ -34,10 +34,6 @@ class ArtisanalPosterMap {
     this.startY = 0;
     this.pinsData = { landmarks: [], businesses: [], messages: [] };
     this.activeFilter = 'all';
-
-    // Dimensiones de la lámina ilustrada opcional
-    this.posterWidth = 896;
-    this.posterHeight = 1200;
 
     this.init();
   }
@@ -50,77 +46,39 @@ class ArtisanalPosterMap {
     this.viewport.className = 'absolute top-0 left-0 w-full h-full cursor-grab active:cursor-grabbing origin-top-left';
     this.container.appendChild(this.viewport);
 
-    this.loadCurrentMode();
+    this.loadCadastralMap();
     this.setupEvents();
     this.loadData();
   }
 
-  loadCurrentMode() {
+  loadCadastralMap() {
     this.viewport.innerHTML = '';
 
-    if (this.currentMode === 'cadastral') {
-      // 1. MODO PLANO CATASTRAL CENITAL VECTORIAL (POR DEFECTO)
-      fetch('/static/img/hurlingham_detailed_map.svg')
-        .then(res => res.text())
-        .then(svgText => {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(svgText, 'image/svg+xml');
-          this.svg = doc.documentElement;
-          this.svg.style.width = `${CADASTRAL_GEO.width}px`;
-          this.svg.style.height = `${CADASTRAL_GEO.height}px`;
+    // Carga del plano catastral cenital vectorial SVG
+    fetch('/static/img/hurlingham_detailed_map.svg?v=' + Date.now())
+      .then(res => res.text())
+      .then(svgText => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgText, 'image/svg+xml');
+        this.svg = doc.documentElement;
+        this.svg.style.width = `${CADASTRAL_GEO.width}px`;
+        this.svg.style.height = `${CADASTRAL_GEO.height}px`;
 
-          this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          this.pinsGroup.setAttribute('id', 'interactive-pins-group');
-          this.svg.appendChild(this.pinsGroup);
+        this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        this.pinsGroup.setAttribute('id', 'interactive-pins-group');
+        this.svg.appendChild(this.pinsGroup);
 
-          this.viewport.appendChild(this.svg);
-          this.centerView(CADASTRAL_GEO.width, CADASTRAL_GEO.height);
-          this.renderPins();
-        })
-        .catch(err => console.error('Error cargando plano catastral:', err));
-    } else {
-      // 2. MODO LÁMINA ILUSTRADA
-      this.posterWrapper = document.createElement('div');
-      this.posterWrapper.style.width = `${this.posterWidth}px`;
-      this.posterWrapper.style.height = `${this.posterHeight}px`;
-      this.posterWrapper.style.position = 'relative';
-
-      const img = document.createElement('img');
-      img.src = '/static/img/hurlingham_poster_90s.jpg';
-      img.alt = 'Plano Ilustrado de Hurlingham';
-      img.className = 'w-full h-full object-contain pointer-events-none rounded-xl shadow-lg';
-      this.posterWrapper.appendChild(img);
-
-      this.pinsSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      this.pinsSvg.setAttribute('viewBox', `0 0 ${this.posterWidth} ${this.posterHeight}`);
-      this.pinsSvg.style.position = 'absolute';
-      this.pinsSvg.style.top = '0';
-      this.pinsSvg.style.left = '0';
-      this.pinsSvg.style.width = '100%';
-      this.pinsSvg.style.height = '100%';
-
-      this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      this.pinsGroup.setAttribute('id', 'interactive-pins-group');
-      this.pinsSvg.appendChild(this.pinsGroup);
-
-      this.posterWrapper.appendChild(this.pinsSvg);
-      this.viewport.appendChild(this.posterWrapper);
-
-      this.centerView(this.posterWidth, this.posterHeight);
-      this.renderPins();
-    }
-  }
-
-  setMode(mode) {
-    if (this.currentMode === mode) return;
-    this.currentMode = mode;
-    this.loadCurrentMode();
+        this.viewport.appendChild(this.svg);
+        this.centerView(CADASTRAL_GEO.width, CADASTRAL_GEO.height);
+        this.renderPins();
+      })
+      .catch(err => console.error('Error cargando plano catastral:', err));
   }
 
   centerView(contentW, contentH) {
     const rect = this.container.getBoundingClientRect();
     this.scale = rect.height / (contentH * 1.05);
-    if (this.scale < 0.22) this.scale = 0.22;
+    if (this.scale < 0.2) this.scale = 0.2;
     if (this.scale > 0.8) this.scale = 0.8;
 
     this.panX = (rect.width - contentW * this.scale) / 2;
@@ -144,49 +102,23 @@ class ArtisanalPosterMap {
   }
 
   projectToCoords(lat, lng) {
-    if (this.currentMode === 'cadastral') {
-      // Proyección matemática ortogonal sobre el Plano Catastral Cenital (3800 x 2850)
-      const normX = (lng - CADASTRAL_GEO.minLng) / (CADASTRAL_GEO.maxLng - CADASTRAL_GEO.minLng);
-      const normY = (CADASTRAL_GEO.maxLat - lat) / (CADASTRAL_GEO.maxLat - CADASTRAL_GEO.minLat);
-      const x = CADASTRAL_GEO.marginX + normX * CADASTRAL_GEO.canvasW;
-      const y = CADASTRAL_GEO.marginY + normY * CADASTRAL_GEO.canvasH;
-      return { x: Math.round(x), y: Math.round(y) };
-    } else {
-      const minLng = -58.685;
-      const maxLng = -58.615;
-      const minLat = -34.625;
-      const maxLat = -34.568;
-      const x = ((lng - minLng) / (maxLng - minLng)) * (this.posterWidth - 140) + 70;
-      const y = ((maxLat - lat) / (maxLat - minLat)) * (this.posterHeight - 200) + 120;
-      return { x: Math.round(x), y: Math.round(y) };
-    }
-  }
+    // Proyección métrica conforme 1:1 EPSG:3857 idéntica al SVG
+    const originShift = CADASTRAL_GEO.originShift;
+    const xm = (lng * originShift) / 180.0;
+    let ym = Math.log(Math.tan(((90.0 + lat) * Math.PI) / 360.0)) / (Math.PI / 180.0);
+    ym = (ym * originShift) / 180.0;
 
-  canvasToGeo(x, y) {
-    if (this.currentMode === 'cadastral') {
-      const normX = (x - CADASTRAL_GEO.marginX) / CADASTRAL_GEO.canvasW;
-      const normY = (y - CADASTRAL_GEO.marginY) / CADASTRAL_GEO.canvasH;
-      const lng = CADASTRAL_GEO.minLng + normX * (CADASTRAL_GEO.maxLng - CADASTRAL_GEO.minLng);
-      const lat = CADASTRAL_GEO.maxLat - normY * (CADASTRAL_GEO.maxLat - CADASTRAL_GEO.minLat);
-      return { lat, lng };
-    } else {
-      const minLng = -58.685;
-      const maxLng = -58.615;
-      const minLat = -34.625;
-      const maxLat = -34.568;
-      const lng = minLng + ((x - 70) / (this.posterWidth - 140)) * (maxLng - minLng);
-      const lat = maxLat - ((y - 120) / (this.posterHeight - 200)) * (maxLat - minLat);
-      return { lat, lng };
-    }
+    const x = CADASTRAL_GEO.marginLeft + (xm - CADASTRAL_GEO.bboxMinX) * CADASTRAL_GEO.scale;
+    const y = CADASTRAL_GEO.marginTop + (CADASTRAL_GEO.bboxMaxY - ym) * CADASTRAL_GEO.scale;
+    return { x: Math.round(x), y: Math.round(y) };
   }
 
   renderPins() {
     if (!this.pinsGroup) return;
     this.pinsGroup.innerHTML = '';
 
-    const isCadastral = this.currentMode === 'cadastral';
-    const pinRadius = isCadastral ? 15 : 10;
-    const fontSize = isCadastral ? 13 : 10;
+    const pinRadius = 14;
+    const fontSize = 12;
 
     // 1. Mensajes Vecinales (Chincheta roja)
     if (this.activeFilter === 'all' || this.activeFilter === 'messages') {
@@ -196,11 +128,11 @@ class ArtisanalPosterMap {
         pin.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
         pin.setAttribute('class', 'cursor-pointer hover:scale-125 transition-transform');
         pin.innerHTML = `
-          <circle cx="0" cy="0" r="${pinRadius}" fill="#dc2626" stroke="#ffffff" stroke-width="3" filter="url(#plaque-shadow)"/>
-          <circle cx="-4" cy="-4" r="4" fill="#ffffff" opacity="0.6"/>
-          <g transform="translate(18, -14)">
-            <rect x="0" y="0" width="${Math.min(m.author.length * 10 + 40, 220)}" height="28" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" filter="url(#plaque-shadow)"/>
-            <text x="10" y="19" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#78350f">💬 ${m.author}</text>
+          <circle cx="0" cy="0" r="${pinRadius}" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" filter="url(#plaque-shadow)"/>
+          <circle cx="-3" cy="-3" r="3.5" fill="#ffffff" opacity="0.6"/>
+          <g transform="translate(18, -13)">
+            <rect x="0" y="0" width="${Math.min(m.author.length * 9 + 36, 220)}" height="26" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.8" filter="url(#plaque-shadow)"/>
+            <text x="9" y="17" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#78350f">💬 ${m.author}</text>
           </g>
         `;
         pin.addEventListener('click', (e) => {
@@ -221,11 +153,11 @@ class ArtisanalPosterMap {
         
         const pinColor = b.is_featured ? '#d97706' : '#059669';
         pin.innerHTML = `
-          <circle cx="0" cy="0" r="${pinRadius}" fill="${pinColor}" stroke="#ffffff" stroke-width="3" filter="url(#plaque-shadow)"/>
-          <text x="0" y="5" font-size="${fontSize}" text-anchor="middle" fill="#ffffff">${b.is_featured ? '⭐' : '🛍️'}</text>
-          <g transform="translate(18, -14)">
-            <rect x="0" y="0" width="${Math.min(b.name.length * 10 + 30, 240)}" height="28" rx="8" fill="#ffffff" stroke="${pinColor}" stroke-width="2" filter="url(#plaque-shadow)"/>
-            <text x="10" y="19" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#1e293b">${b.name}</text>
+          <circle cx="0" cy="0" r="${pinRadius}" fill="${pinColor}" stroke="#ffffff" stroke-width="2.5" filter="url(#plaque-shadow)"/>
+          <text x="0" y="4" font-size="${fontSize}" text-anchor="middle" fill="#ffffff">${b.is_featured ? '⭐' : '🛍️'}</text>
+          <g transform="translate(18, -13)">
+            <rect x="0" y="0" width="${Math.min(b.name.length * 9 + 28, 230)}" height="26" rx="7" fill="#ffffff" stroke="${pinColor}" stroke-width="1.8" filter="url(#plaque-shadow)"/>
+            <text x="9" y="17" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#1e293b">${b.name}</text>
           </g>
         `;
         pin.addEventListener('click', (e) => {
@@ -283,6 +215,7 @@ class ArtisanalPosterMap {
   }
 
   setupEvents() {
+    // 1. Arrastre del mapa (Pan)
     this.container.addEventListener('mousedown', (e) => {
       if (e.target.closest('#poster-popup')) return;
       this.isDragging = true;
@@ -303,6 +236,7 @@ class ArtisanalPosterMap {
       this.isDragging = false;
     });
 
+    // 2. Zoom con la rueda del ratón
     this.container.addEventListener('wheel', (e) => {
       e.preventDefault();
       const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
@@ -320,25 +254,8 @@ class ArtisanalPosterMap {
       if (pop) pop.remove();
     }, { passive: false });
 
-    this.viewport.addEventListener('click', (e) => {
-      if (e.target.closest('g[class*="cursor-pointer"]') || e.target.closest('#poster-popup')) return;
-
-      const rect = this.viewport.getBoundingClientRect();
-      const clickX = (e.clientX - rect.left) / this.scale;
-      const clickY = (e.clientY - rect.top) / this.scale;
-
-      const geo = this.canvasToGeo(clickX, clickY);
-
-      document.getElementById('pin-lat').value = geo.lat.toFixed(6);
-      document.getElementById('pin-lng').value = geo.lng.toFixed(6);
-      document.getElementById('coords-preview').innerText = `${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)}`;
-
-      const modal = document.getElementById('pin-message-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    });
+    // NOTA: El evento de clic para abrir el modal de crear mensaje fue retirado
+    // según instrucción del usuario ("eso de hacer click quitalo por ahora").
   }
 
   zoomIn() {
@@ -352,9 +269,7 @@ class ArtisanalPosterMap {
   }
 
   resetView() {
-    const contentW = this.currentMode === 'cadastral' ? CADASTRAL_GEO.width : this.posterWidth;
-    const contentH = this.currentMode === 'cadastral' ? CADASTRAL_GEO.height : this.posterHeight;
-    this.centerView(contentW, contentH);
+    this.centerView(CADASTRAL_GEO.width, CADASTRAL_GEO.height);
   }
 
   filterPins(type) {
