@@ -1,47 +1,19 @@
 /**
- * Hurlingham.xyz — Visor Interactivo de la Cartografía Oficial Vectorial (SVG)
+ * Hurlingham.xyz — Visor Interactivo de la Lámina Ilustrada Años 90 y Plano Catastral
  *
- * Utiliza el SVG ultra detallado generado a partir de la geometría real de Hurlingham:
- * 1.842 calles residenciales, todas las arterias principales, ferrocarriles San Martín y Urquiza,
- * Río Reconquista, y los predios del Hurlingham Club, UNAHUR y plazas.
+ * 100% Autónomo: SIN OpenStreetMap ni Google Maps.
+ * Soporta dos vistas:
+ *   1. 'illustrated': La lámina artística estilo póster de los 90 generada con IA.
+ *   2. 'cadastral': El plano vectorial SVG de alta precisión con las 1.800+ calles reales.
  */
-
-// Parámetros de calibración cartográfica idénticos al generador del SVG
-const GEO_CALIB = {
-  minLng: -58.6964858,
-  maxLng: -58.6134103,
-  minLat: -34.6354307,
-  maxLat: -34.5599874,
-  width: 3600,
-  height: 2700,
-  marginX: 180,
-  marginY: 200,
-  canvasW: 3240,
-  canvasH: 2300,
-};
-
-function geoToCanvas(lat, lng) {
-  const normX = (lng - GEO_CALIB.minLng) / (GEO_CALIB.maxLng - GEO_CALIB.minLng);
-  const normY = (GEO_CALIB.maxLat - lat) / (GEO_CALIB.maxLat - GEO_CALIB.minLat);
-  const x = GEO_CALIB.marginX + normX * GEO_CALIB.canvasW;
-  const y = GEO_CALIB.marginY + normY * GEO_CALIB.canvasH;
-  return { x: Math.round(x), y: Math.round(y) };
-}
-
-function canvasToGeo(x, y) {
-  const normX = (x - GEO_CALIB.marginX) / GEO_CALIB.canvasW;
-  const normY = (y - GEO_CALIB.marginY) / GEO_CALIB.canvasH;
-  const lng = GEO_CALIB.minLng + normX * (GEO_CALIB.maxLng - GEO_CALIB.minLng);
-  const lat = GEO_CALIB.maxLat - normY * (GEO_CALIB.maxLat - GEO_CALIB.minLat);
-  return { lat, lng };
-}
 
 class ArtisanalPosterMap {
   constructor(containerId) {
     this.container = document.getElementById(containerId);
     if (!this.container) return;
 
-    this.scale = 0.35;
+    this.currentMode = 'illustrated'; // 'illustrated' o 'cadastral'
+    this.scale = 0.65;
     this.panX = 0;
     this.panY = 0;
     this.isDragging = false;
@@ -50,64 +22,97 @@ class ArtisanalPosterMap {
     this.pinsData = { landmarks: [], businesses: [], messages: [] };
     this.activeFilter = 'all';
 
+    // Dimensiones de la lámina ilustrada (896 x 1200)
+    this.posterWidth = 896;
+    this.posterHeight = 1200;
+
     this.init();
   }
 
   init() {
-    this.container.innerHTML = `
-      <div id="poster-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-[#f6f0e2] z-50 transition-opacity duration-300">
-        <span class="text-3xl animate-spin mb-3">🧭</span>
-        <span class="font-serif font-bold text-lg text-[#654321]">Cargando Plano Oficial de Hurlingham...</span>
-        <span class="text-xs text-[#8c6b48] mt-1">Renderizando más de 1.800 calles, ferrocarriles e hitos vectoriales</span>
-      </div>
-    `;
-    this.container.className = 'relative w-full h-[720px] overflow-hidden select-none bg-[#f6f0e2] rounded-3xl border-4 border-[#654321]/80 shadow-2xl';
+    this.container.innerHTML = '';
+    this.container.className = 'relative w-full h-[750px] overflow-hidden select-none bg-[#f4eee1] rounded-3xl border-4 border-[#654321]/80 shadow-2xl';
 
     this.viewport = document.createElement('div');
     this.viewport.className = 'absolute top-0 left-0 w-full h-full cursor-grab active:cursor-grabbing origin-top-left';
     this.container.appendChild(this.viewport);
 
-    // Cargar el SVG vectorial detallado
-    fetch('/static/img/hurlingham_detailed_map.svg')
-      .then(res => res.text())
-      .then(svgText => {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(svgText, 'image/svg+xml');
-        this.svg = doc.documentElement;
-        this.svg.setAttribute('id', 'hurlingham-vector-svg');
-        this.svg.style.width = `${GEO_CALIB.width}px`;
-        this.svg.style.height = `${GEO_CALIB.height}px`;
-
-        // Capa interactiva de chinchetas
-        this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        this.pinsGroup.setAttribute('id', 'interactive-pins-group');
-        this.svg.appendChild(this.pinsGroup);
-
-        this.viewport.appendChild(this.svg);
-
-        // Ocultar loader
-        const loader = document.getElementById('poster-loading');
-        if (loader) loader.classList.add('opacity-0', 'pointer-events-none');
-
-        // Configurar centrado y eventos
-        this.centerPoster();
-        this.setupEvents();
-        this.loadData();
-      })
-      .catch(err => {
-        console.error('Error cargando SVG de Hurlingham:', err);
-      });
+    this.loadCurrentMode();
+    this.setupEvents();
+    this.loadData();
   }
 
-  centerPoster() {
-    const rect = this.container.getBoundingClientRect();
-    // Ajustar escala para que todo el partido sea visible inicialmente
-    this.scale = rect.width / GEO_CALIB.width;
-    if (this.scale < 0.22) this.scale = 0.22;
-    if (this.scale > 0.45) this.scale = 0.45;
+  loadCurrentMode() {
+    this.viewport.innerHTML = '';
 
-    this.panX = (rect.width - GEO_CALIB.width * this.scale) / 2;
-    this.panY = (rect.height - GEO_CALIB.height * this.scale) / 2;
+    if (this.currentMode === 'illustrated') {
+      // 1. MODO LÁMINA ILUSTRADA AÑOS 90
+      this.posterWrapper = document.createElement('div');
+      this.posterWrapper.style.width = `${this.posterWidth}px`;
+      this.posterWrapper.style.height = `${this.posterHeight}px`;
+      this.posterWrapper.style.position = 'relative';
+
+      // Imagen del póster
+      const img = document.createElement('img');
+      img.src = '/static/img/hurlingham_poster_90s.jpg';
+      img.alt = 'Plano Ilustrado de Hurlingham';
+      img.className = 'w-full h-full object-contain pointer-events-none rounded-xl shadow-lg';
+      this.posterWrapper.appendChild(img);
+
+      // Capa SVG para chinchetas sobre la imagen
+      this.pinsSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      this.pinsSvg.setAttribute('viewBox', `0 0 ${this.posterWidth} ${this.posterHeight}`);
+      this.pinsSvg.style.position = 'absolute';
+      this.pinsSvg.style.top = '0';
+      this.pinsSvg.style.left = '0';
+      this.pinsSvg.style.width = '100%';
+      this.pinsSvg.style.height = '100%';
+
+      this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      this.pinsGroup.setAttribute('id', 'interactive-pins-group');
+      this.pinsSvg.appendChild(this.pinsGroup);
+
+      this.posterWrapper.appendChild(this.pinsSvg);
+      this.viewport.appendChild(this.posterWrapper);
+
+      this.centerView(this.posterWidth, this.posterHeight);
+      this.renderPins();
+    } else {
+      // 2. MODO PLANO CATASTRAL VECTORIAL SVG
+      fetch('/static/img/hurlingham_detailed_map.svg')
+        .then(res => res.text())
+        .then(svgText => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(svgText, 'image/svg+xml');
+          this.svg = doc.documentElement;
+          this.svg.style.width = '3600px';
+          this.svg.style.height = '2700px';
+
+          this.pinsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          this.pinsGroup.setAttribute('id', 'interactive-pins-group');
+          this.svg.appendChild(this.pinsGroup);
+
+          this.viewport.appendChild(this.svg);
+          this.centerView(3600, 2700);
+          this.renderPins();
+        });
+    }
+  }
+
+  setMode(mode) {
+    if (this.currentMode === mode) return;
+    this.currentMode = mode;
+    this.loadCurrentMode();
+  }
+
+  centerView(contentW, contentH) {
+    const rect = this.container.getBoundingClientRect();
+    this.scale = rect.height / (contentH * 1.05);
+    if (this.scale < 0.2) this.scale = 0.2;
+    if (this.scale > 0.8) this.scale = 0.8;
+
+    this.panX = (rect.width - contentW * this.scale) / 2;
+    this.panY = (rect.height - contentH * this.scale) / 2;
     this.updateTransform();
   }
 
@@ -123,28 +128,72 @@ class ArtisanalPosterMap {
         this.pinsData = data;
         this.renderPins();
       })
-      .catch(err => console.error('Error cargando datos:', err));
+      .catch(err => console.error('Error cargando chinchetas:', err));
+  }
+
+  projectToCoords(lat, lng) {
+    if (this.currentMode === 'illustrated') {
+      // Proyección relativa sobre el póster artístico (896 x 1200)
+      const minLng = -58.685;
+      const maxLng = -58.615;
+      const minLat = -34.625;
+      const maxLat = -34.568;
+      const x = ((lng - minLng) / (maxLng - minLng)) * (this.posterWidth - 140) + 70;
+      const y = ((maxLat - lat) / (maxLat - minLat)) * (this.posterHeight - 200) + 120;
+      return { x: Math.round(x), y: Math.round(y) };
+    } else {
+      // Proyección vectorial exacta sobre el SVG catastral (3600 x 2700)
+      const minLng = -58.6964858;
+      const maxLng = -58.6134103;
+      const minLat = -34.6354307;
+      const maxLat = -34.5599874;
+      const x = 180 + ((lng - minLng) / (maxLng - minLng)) * 3240;
+      const y = 200 + ((maxLat - lat) / (maxLat - minLat)) * 2300;
+      return { x: Math.round(x), y: Math.round(y) };
+    }
+  }
+
+  canvasToGeo(x, y) {
+    if (this.currentMode === 'illustrated') {
+      const minLng = -58.685;
+      const maxLng = -58.615;
+      const minLat = -34.625;
+      const maxLat = -34.568;
+      const lng = minLng + ((x - 70) / (this.posterWidth - 140)) * (maxLng - minLng);
+      const lat = maxLat - ((y - 120) / (this.posterHeight - 200)) * (maxLat - minLat);
+      return { lat, lng };
+    } else {
+      const minLng = -58.6964858;
+      const maxLng = -58.6134103;
+      const minLat = -34.6354307;
+      const maxLat = -34.5599874;
+      const lng = minLng + ((x - 180) / 3240) * (maxLng - minLng);
+      const lat = maxLat - ((y - 200) / 2300) * (maxLat - minLat);
+      return { lat, lng };
+    }
   }
 
   renderPins() {
     if (!this.pinsGroup) return;
     this.pinsGroup.innerHTML = '';
 
-    // 1. Mensajes Vecinales (Chincheta roja con globito de autor)
+    const isIll = this.currentMode === 'illustrated';
+    const pinRadius = isIll ? 9 : 14;
+    const fontSize = isIll ? 10 : 12;
+
+    // 1. Mensajes Vecinales (Chincheta roja)
     if (this.activeFilter === 'all' || this.activeFilter === 'messages') {
       this.pinsData.messages.forEach(m => {
-        const pt = geoToCanvas(m.lat, m.lng);
+        const pt = this.projectToCoords(m.lat, m.lng);
         const pin = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         pin.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
         pin.setAttribute('class', 'cursor-pointer hover:scale-125 transition-transform');
         pin.innerHTML = `
-          <!-- Chincheta 3D roja -->
-          <circle cx="0" cy="0" r="14" fill="#dc2626" stroke="#991b1b" stroke-width="3" filter="url(#shadow)"/>
-          <circle cx="-4" cy="-4" r="4" fill="#ffffff" opacity="0.6"/>
-          <!-- Cartel con autor -->
-          <g transform="translate(18, -14)">
-            <rect x="0" y="0" width="${Math.min(m.author.length * 10 + 40, 220)}" height="28" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" filter="url(#shadow)"/>
-            <text x="10" y="19" font-family="'Outfit', sans-serif" font-weight="bold" font-size="12" fill="#78350f">💬 ${m.author}</text>
+          <circle cx="0" cy="0" r="${pinRadius}" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.6"/>
+          <g transform="translate(14, -10)">
+            <rect x="0" y="0" width="${Math.min(m.author.length * 8 + 30, 160)}" height="22" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+            <text x="6" y="15" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#78350f">💬 ${m.author}</text>
           </g>
         `;
         pin.addEventListener('click', (e) => {
@@ -158,19 +207,18 @@ class ArtisanalPosterMap {
     // 2. Comercios Locales (Sello dorado / verde)
     if (this.activeFilter === 'all' || this.activeFilter === 'businesses') {
       this.pinsData.businesses.forEach(b => {
-        const pt = geoToCanvas(b.lat, b.lng);
+        const pt = this.projectToCoords(b.lat, b.lng);
         const pin = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         pin.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
         pin.setAttribute('class', 'cursor-pointer hover:scale-125 transition-transform');
         
         const pinColor = b.is_featured ? '#d97706' : '#059669';
         pin.innerHTML = `
-          <!-- Sello comercial -->
-          <circle cx="0" cy="0" r="15" fill="${pinColor}" stroke="#ffffff" stroke-width="3" filter="url(#shadow)"/>
-          <text x="0" y="5" font-size="14" text-anchor="middle" fill="#ffffff">${b.is_featured ? '⭐' : '🛍️'}</text>
-          <g transform="translate(20, -14)">
-            <rect x="0" y="0" width="${Math.min(b.name.length * 9 + 30, 240)}" height="28" rx="8" fill="#ffffff" stroke="${pinColor}" stroke-width="2" filter="url(#shadow)"/>
-            <text x="10" y="19" font-family="'Outfit', sans-serif" font-weight="bold" font-size="12" fill="#1e293b">${b.name}</text>
+          <circle cx="0" cy="0" r="${pinRadius}" fill="${pinColor}" stroke="#ffffff" stroke-width="2"/>
+          <text x="0" y="4" font-size="${fontSize}" text-anchor="middle" fill="#ffffff">${b.is_featured ? '⭐' : '🛍️'}</text>
+          <g transform="translate(14, -10)">
+            <rect x="0" y="0" width="${Math.min(b.name.length * 8 + 25, 170)}" height="22" rx="6" fill="#ffffff" stroke="${pinColor}" stroke-width="1.5"/>
+            <text x="6" y="15" font-family="'Outfit', sans-serif" font-weight="bold" font-size="${fontSize}" fill="#1e293b">${b.name}</text>
           </g>
         `;
         pin.addEventListener('click', (e) => {
@@ -192,8 +240,8 @@ class ArtisanalPosterMap {
     
     const screenX = this.panX + canvasX * this.scale;
     const screenY = this.panY + canvasY * this.scale;
-    popup.style.left = `${screenX + 20}px`;
-    popup.style.top = `${screenY - 40}px`;
+    popup.style.left = `${screenX + 15}px`;
+    popup.style.top = `${screenY - 30}px`;
 
     if (type === 'message') {
       popup.innerHTML = `
@@ -248,11 +296,10 @@ class ArtisanalPosterMap {
       this.isDragging = false;
     });
 
-    // Zoom con rueda
     this.container.addEventListener('wheel', (e) => {
       e.preventDefault();
       const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
-      const newScale = Math.min(Math.max(this.scale * zoomFactor, 0.18), 1.6);
+      const newScale = Math.min(Math.max(this.scale * zoomFactor, 0.18), 1.8);
       
       const rect = this.container.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
@@ -266,16 +313,16 @@ class ArtisanalPosterMap {
       if (pop) pop.remove();
     }, { passive: false });
 
-    // Clic sobre el SVG para clavar chincheta
-    this.svg.addEventListener('click', (e) => {
-      if (e.target.closest('g[class*="cursor-pointer"]')) return;
-      const rect = this.svg.getBoundingClientRect();
+    // Clic sobre el póster para clavar chincheta
+    this.viewport.addEventListener('click', (e) => {
+      if (e.target.closest('g[class*="cursor-pointer"]') || e.target.closest('#poster-popup')) return;
+
+      const rect = this.viewport.getBoundingClientRect();
       const clickX = (e.clientX - rect.left) / this.scale;
       const clickY = (e.clientY - rect.top) / this.scale;
 
-      const geo = canvasToGeo(clickX, clickY);
+      const geo = this.canvasToGeo(clickX, clickY);
 
-      // Abrir modal con coordenadas
       document.getElementById('pin-lat').value = geo.lat.toFixed(6);
       document.getElementById('pin-lng').value = geo.lng.toFixed(6);
       document.getElementById('coords-preview').innerText = `${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)}`;
@@ -289,17 +336,19 @@ class ArtisanalPosterMap {
   }
 
   zoomIn() {
-    this.scale = Math.min(this.scale * 1.3, 1.6);
+    this.scale = Math.min(this.scale * 1.25, 1.8);
     this.updateTransform();
   }
 
   zoomOut() {
-    this.scale = Math.max(this.scale * 0.75, 0.18);
+    this.scale = Math.max(this.scale * 0.8, 0.18);
     this.updateTransform();
   }
 
   resetView() {
-    this.centerPoster();
+    const contentW = this.currentMode === 'illustrated' ? this.posterWidth : 3600;
+    const contentH = this.currentMode === 'illustrated' ? this.posterHeight : 2700;
+    this.centerView(contentW, contentH);
   }
 
   filterPins(type) {
