@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Guía Comercial de Hurlingham | Comercios, Delivery y Servicios{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <span class="text-xs uppercase font-bold tracking-wider text-brand-600 dark:text-brand-400">Directorio Oficial</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+      Comercios y Servicios en Hurlingham
+    </h1>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+      Encontrá negocios de cercanía en Hurlingham Centro, Villa Tesei y William Morris con contacto directo por WhatsApp.
+    </p>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <form method="get" class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      
+      <!-- Text query -->
+      <div class="md:col-span-2">
+        <label for="q" class="block text-xs font-semibold text-slate-500 mb-1">Buscar por nombre o producto</label>
+        <input type="text" name="q" id="q" value="{{ query }}" placeholder="Ej: pizza, veterinaria, tortas..." class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+      </div>
+
+      <!-- Category Filter -->
+      <div>
+        <label for="categoria" class="block text-xs font-semibold text-slate-500 mb-1">Rubro</label>
+        <select name="categoria" id="categoria" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="">Todos los rubros</option>
+          {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Zone Filter -->
+      <div>
+        <label for="zona" class="block text-xs font-semibold text-slate-500 mb-1">Barrio / Localidad</label>
+        <select name="zona" id="zona" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="">Todas las zonas</option>
+          {% for z in zones %}
+          <option value="{{ z.slug }}" {% if selected_zone == z.slug %}selected{% endif %}>{{ z.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+    </div>
+
+    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap gap-2">
+      <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+        <input type="checkbox" name="delivery" value="1" {% if only_delivery %}checked{% endif %} class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+        Solo con opción de Delivery
+      </label>
+
+      <div class="flex items-center gap-2">
+        <a href="{% url 'directory:list' %}" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition">
+          Limpiar filtros
+        </a>
+        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white transition">
+          Filtrar
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Business Cards Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for b in businesses %}
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-brand-500/50 transition">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            {{ b.category.name }}
+          </span>
+          {% if b.has_delivery %}
+          <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+            <span>🛵</span> Delivery
+          </span>
+          {% endif %}
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+          <a href="{% url 'directory:detail' b.slug %}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">{{ b.name }}</a>
+        </h3>
+
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
+          {{ b.description }}
+        </p>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p class="flex items-center gap-1.5">
+            <span>📍</span> {{ b.address }} ({{ b.zone.name }})
+          </p>
+          {% if b.hours_text %}
+          <p class="flex items-center gap-1.5">
+            <span>🕒</span> {{ b.hours_text }}
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        {% if b.whatsapp_url %}
+        <a href="{{ b.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>💬</span> Pedir por WhatsApp
+        </a>
+        {% endif %}
+        {% if b.subsite_url %}
+        <a href="{{ b.subsite_url }}" target="_blank" rel="noopener" class="flex-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>🍰</span> Sitio Oficial
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-span-3 text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+      <span class="text-3xl">🔍</span>
+      <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mt-2">No se encontraron comercios</h3>
+      <p class="text-xs text-slate-500 mt-1">Probá cambiando los filtros o la búsqueda.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

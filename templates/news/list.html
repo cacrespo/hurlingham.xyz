@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Noticias Locales de Hurlingham | Actualidad, Obras y Sociedad{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs uppercase font-bold tracking-wider text-sky-600 dark:text-sky-400">Portal de Actualidad</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+        Noticias de Hurlingham
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+        Novedades comunitarias, obras y eventos de Hurlingham, Villa Tesei y William Morris.
+      </p>
+    </div>
+
+    <!-- Locality filter pills -->
+    <div class="flex items-center gap-2 flex-wrap text-xs font-semibold">
+      <a href="{% url 'news:list' %}" class="px-3 py-1.5 rounded-xl {% if not selected_zone %}bg-sky-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
+        Todas las zonas
+      </a>
+      {% for z in zones %}
+      <a href="?zona={{ z.slug }}" class="px-3 py-1.5 rounded-xl {% if selected_zone == z.slug %}bg-sky-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
+        {{ z.name }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- News Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for n in articles %}
+    <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+      <div>
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+          <span class="font-bold text-sky-600 dark:text-sky-400">{{ n.source_name }}</span>
+          <span>{{ n.published_at|date:"d M Y" }}</span>
+        </div>
+        
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white hover:text-sky-600 transition">
+          <a href="{% url 'news:detail' n.slug %}">{{ n.title }}</a>
+        </h2>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+          {{ n.summary }}
+        </p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        {% if n.zone %}
+        <span class="text-[11px] text-slate-500 font-medium">📍 {{ n.zone.name }}</span>
+        {% else %}
+        <span></span>
+        {% endif %}
+        <a href="{% url 'news:detail' n.slug %}" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+          Leer nota →
+        </a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="col-span-3 text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+      <p class="text-sm text-slate-500">No hay noticias en esta sección todavía.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

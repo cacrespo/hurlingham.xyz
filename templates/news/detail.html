@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} | Hurlingham.xyz{% endblock %}
+
+{% block content %}
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+  <!-- Breadcrumbs -->
+  <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+    <a href="{% url 'core:home' %}" class="hover:text-brand-600">Inicio</a>
+    <span>/</span>
+    <a href="{% url 'news:list' %}" class="hover:text-brand-600">Noticias</a>
+    <span>/</span>
+    <span class="text-slate-800 dark:text-slate-200 font-semibold truncate">{{ article.title|truncatechars:35 }}</span>
+  </nav>
+
+  <!-- Article Header -->
+  <header class="mb-8">
+    <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-3">
+      <span class="text-sky-600 dark:text-sky-400 font-bold">{{ article.source_name }}</span>
+      <span>•</span>
+      <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d \d\e F, Y - H:i" }} hs</time>
+      {% if article.zone %}
+      <span>•</span>
+      <span class="text-slate-600 dark:text-slate-300">📍 {{ article.zone.name }}</span>
+      {% endif %}
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+      {{ article.title }}
+    </h1>
+
+    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium leading-relaxed border-l-4 border-brand-500 pl-4 py-1 italic bg-slate-100/50 dark:bg-slate-800/40 rounded-r-xl">
+      {{ article.summary }}
+    </p>
+  </header>
+
+  <!-- Article Body -->
+  <div class="prose dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 leading-relaxed space-y-4">
+    {% if article.content %}
+    <p class="text-base leading-relaxed">{{ article.content|linebreaks }}</p>
+    {% endif %}
+
+    {% if article.source_url %}
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+      <span>Fuente original: <strong>{{ article.source_name }}</strong></span>
+      <a href="{{ article.source_url }}" target="_blank" rel="noopener" class="text-brand-600 hover:underline font-semibold flex items-center gap-1">
+        Visitar sitio fuente ↗
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Related News -->
+  {% if recent %}
+  <div class="mt-16 pt-10 border-t border-slate-200 dark:border-slate-800">
+    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Otras noticias de la zona</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for r in recent %}
+      <a href="{% url 'news:detail' r.slug %}" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition block">
+        <span class="text-[10px] text-sky-600 font-semibold block mb-1">{{ r.source_name }} • {{ r.published_at|date:"d M" }}</span>
+        <h4 class="font-bold text-slate-900 dark:text-white text-sm line-clamp-2">{{ r.title }}</h4>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</article>
+{% endblock %}

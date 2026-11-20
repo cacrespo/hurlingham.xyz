@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mapa Estilizado de Hurlingham | Hitos, Comercios y Mensajes Vecinales{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+  <!-- Header & Toolbar -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🗺️</span> Mapa Comunitario de Hurlingham
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        Explorá el partido, encontrá comercios locales y hacé clic en cualquier rincón para dejar tu mensaje o recuerdo anclado.
+      </p>
+    </div>
+
+    <!-- Quick Zone Jump Buttons -->
+    <div class="flex items-center gap-2 flex-wrap text-xs font-semibold">
+      <span class="text-slate-400 dark:text-slate-500 mr-1">Ir a:</span>
+      <button onclick="jumpToZone('hurlingham')" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
+        Hurlingham Centro
+      </button>
+      <button onclick="jumpToZone('tesei')" class="px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 transition">
+        Villa Tesei
+      </button>
+      <button onclick="jumpToZone('morris')" class="px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 transition">
+        William Morris
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-4 flex-wrap">
+    
+    <!-- Filter Pills -->
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <button onclick="filterMapLayer('all', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">
+        🌐 Todos
+      </button>
+      <button onclick="filterMapLayer('businesses', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
+        🛍️ Comercios & Servicios
+      </button>
+      <button onclick="filterMapLayer('landmarks', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
+        🏛️ Hitos Emblemáticos
+      </button>
+      <button onclick="filterMapLayer('messages', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
+        💬 Mensajes Vecinales
+      </button>
+    </div>
+
+    <!-- Instruction Badge -->
+    <div class="text-xs text-brand-700 dark:text-brand-400 font-medium flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/40">
+      <span>💡</span> Hacé clic en cualquier punto del mapa para anclar tu mensaje
+    </div>
+  </div>
+
+  <!-- Map Container -->
+  <div class="relative w-full h-[650px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
+    <div id="hurlingham-map" class="w-full h-full z-10"></div>
+  </div>
+
+  <!-- Activity & Legend Grid below Map -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+    
+    <!-- Column 1: Featured Landmarks -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+        <span>🏛️</span> Hitos de Hurlingham
+      </h3>
+      <div class="space-y-3">
+        {% for l in landmarks %}
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-200">{{ l.name }}</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 font-medium">{{ l.get_landmark_type_display }}</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ l.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Column 2 & 3: Recent Visitor Pins on the Map -->
+    <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <span>💬</span> El Muro del Mapa (Mensajes Recientes)
+        </h3>
+        <span class="text-xs text-slate-500">Actualizado en vivo</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {% for m in recent_messages %}
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="font-bold text-brand-600 dark:text-brand-400">{{ m.get_category_display }}</span>
+              <span class="text-slate-400">{{ m.created_at|date:"d/m/Y H:i" }}</span>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
+              "{{ m.message }}"
+            </p>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-3 text-right">
+            — {{ m.author_name }}
+          </p>
+        </div>
+        {% empty %}
+        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Sé el primero en hacer clic en el mapa y dejar un mensaje en el barrio.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal: Pin Community Message -->
+<div id="pin-message-modal" class="fixed inset-0 z-[99999] bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-md rounded-3xl p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+    
+    <!-- Close button -->
+    <button onclick="closePinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      ✕
+    </button>
+
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center text-lg">
+        📍
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Dejá tu mensaje en el mapa</h3>
+    </div>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+      Anclá un saludo, un recuerdo de tu infancia o una recomendación para los vecinos de Hurlingham.
+    </p>
+
+    <form onsubmit="submitCommunityPin(event)" class="space-y-4">
+      {% csrf_token %}
+      <input type="hidden" id="pin-lat" name="latitude">
+      <input type="hidden" id="pin-lng" name="longitude">
+
+      <!-- Coords display -->
+      <div class="text-[11px] text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-lg flex items-center justify-between">
+        <span>Coordenadas seleccionadas:</span>
+        <span id="coords-preview" class="font-mono text-slate-600 dark:text-slate-300 font-semibold">-</span>
+      </div>
+
+      <!-- Author -->
+      <div>
+        <label for="pin-author" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          Tu Nombre o Apodo
+        </label>
+        <input type="text" id="pin-author" maxlength="60" placeholder="Ej: Vecino de Morris / Mariana" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white">
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label for="pin-category" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          Tipo de Mensaje
+        </label>
+        <select id="pin-category" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white">
+          <option value="saludo">💬 Saludo / Comentario</option>
+          <option value="recuerdo">📜 Recuerdo o Historia Local</option>
+          <option value="recomendacion">💡 Recomendación / Tip Vecinal</option>
+          <option value="aviso">📢 Aviso Comunitario</option>
+        </select>
+      </div>
+
+      <!-- Message Text -->
+      <div>
+        <label for="pin-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          Mensaje (máx. 500 caracteres)
+        </label>
+        <textarea id="pin-message" rows="3" maxlength="500" required placeholder="Escribí acá tu mensaje..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Cancelar
+        </button>
+        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-600/20 transition">
+          Anclar en el Mapa
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/map.js' %}"></script>
+{% endblock %}

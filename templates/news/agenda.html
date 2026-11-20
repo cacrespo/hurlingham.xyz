@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Agenda de Actividades en Hurlingham | Recitales, Ferias, Talleres y Teatro{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs uppercase font-bold tracking-wider text-amber-600 dark:text-amber-400">Qué hacer en el barrio</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+        Agenda de Actividades y Eventos
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+        Ferias, talleres universitarios, obras de teatro y recitales en plazas de Hurlingham.
+      </p>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="flex items-center gap-2 text-xs font-semibold">
+      <a href="{% url 'news:agenda' %}?tipo=todos" class="px-3.5 py-2 rounded-xl {% if selected_filter == 'todos' %}bg-amber-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
+        Todos los eventos
+      </a>
+      <a href="{% url 'news:agenda' %}?tipo=gratis" class="px-3.5 py-2 rounded-xl {% if selected_filter == 'gratis' %}bg-amber-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
+        🎉 Solo Gratuitos
+      </a>
+    </div>
+  </div>
+
+  <!-- Event Feed -->
+  <div class="space-y-6">
+    {% for e in events %}
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row gap-6 items-start hover:border-amber-500/50 transition">
+      
+      <!-- Date Column -->
+      <div class="w-full sm:w-28 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-4 text-center flex-shrink-0">
+        <span class="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 block">{{ e.date_start|date:"l" }}</span>
+        <span class="text-3xl font-extrabold text-slate-900 dark:text-white leading-none block my-1">{{ e.date_start|date:"d" }}</span>
+        <span class="text-xs uppercase font-semibold text-slate-500 block">{{ e.date_start|date:"F" }}</span>
+      </div>
+
+      <!-- Info Column -->
+      <div class="flex-grow">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+          <span class="text-xs uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            {{ e.zone.name|default:"Hurlingham" }}
+          </span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            {{ e.get_price_type_display }}
+          </span>
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">
+          {{ e.title }}
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2 flex-wrap">
+          <span>📍 <strong>{{ e.location_name }}</strong></span>
+          {% if e.address %}<span>({{ e.address }})</span>{% endif %}
+          <span>•</span>
+          <span>🕒 {{ e.time_str }}</span>
+        </p>
+
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+          {{ e.description }}
+        </p>
+
+        {% if e.price_detail %}
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-3 bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 rounded-lg inline-block">
+          🎟️ {{ e.price_detail }}
+        </p>
+        {% endif %}
+
+        {% if e.organizer %}
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">
+          Organiza: <strong>{{ e.organizer }}</strong>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+    {% empty %}
+    <div class="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+      <span class="text-3xl">📅</span>
+      <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mt-2">No hay actividades programadas por el momento</h3>
+      <p class="text-xs text-slate-500 mt-1">¡Volvé a consultar pronto para los eventos del fin de semana!</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

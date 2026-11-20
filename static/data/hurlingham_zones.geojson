@@ -1,0 +1,98 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "hurlingham-centro",
+      "properties": {
+        "name": "Hurlingham Centro",
+        "locality": "hurlingham",
+        "color": "#059669",
+        "description": "Casco histórico, polo gastronómico de Av. Jauretche y Av. Roca, Estación San Martín y Plaza Ravenscroft."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-58.6480, -34.5820],
+            [-58.6320, -34.5800],
+            [-58.6250, -34.5900],
+            [-58.6300, -34.6000],
+            [-58.6430, -34.5990],
+            [-58.6490, -34.5910],
+            [-58.6480, -34.5820]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "barrio-ingles-club",
+      "properties": {
+        "name": "Barrio Inglés & Hurlingham Club",
+        "locality": "hurlingham",
+        "color": "#10b981",
+        "description": "Histórica zona residencial con el predio del Hurlingham Club, arboledas añejas y arquitectura tradicional."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-58.6490, -34.5910],
+            [-58.6430, -34.5990],
+            [-58.6500, -34.6050],
+            [-58.6570, -34.5980],
+            [-58.6540, -34.5910],
+            [-58.6490, -34.5910]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "villa-tesei",
+      "properties": {
+        "name": "Villa Tesei",
+        "locality": "tesei",
+        "color": "#0284c7",
+        "description": "Importante polo comercial e industrial sobre Av. Vergara, Centro Marechal y Barrio San Alberto."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-58.6300, -34.6000],
+            [-58.6200, -34.6020],
+            [-58.6180, -34.6250],
+            [-58.6420, -34.6220],
+            [-58.6450, -34.6100],
+            [-58.6300, -34.6000]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "william-morris",
+      "properties": {
+        "name": "William Morris",
+        "locality": "morris",
+        "color": "#f59e0b",
+        "description": "Localidad ferroviaria y pujante, delimitada por el Camino del Buen Ayre, Av. Villegas y Barrio San Damián."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-58.6750, -34.5680],
+            [-58.6500, -34.5690],
+            [-58.6480, -34.5820],
+            [-58.6540, -34.5910],
+            [-58.6700, -34.5900],
+            [-58.6750, -34.5680]
+          ]
+        ]
+      }
+    }
+  ]
+}

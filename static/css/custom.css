@@ -1,0 +1,87 @@
+/* Custom styles for Hurlingham.xyz */
+
+/* Smooth scroll and modern typography */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Leaflet Styling */
+.leaflet-container {
+  font-family: inherit;
+  background-color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .leaflet-container {
+  background-color: #0f172a;
+}
+
+/* Stylized Map Popup */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 0.25rem;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+[data-bs-theme="dark"] .custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(51, 65, 85, 0.8);
+  color: #f1f5f9;
+}
+
+.custom-leaflet-popup .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-bs-theme="dark"] .custom-leaflet-popup .leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Custom Marker Pins */
+.custom-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.custom-pin:hover {
+  transform: scale(1.15) translateY(-3px);
+  z-index: 9999 !important;
+}
+
+/* Message Bubble Pin */
+.message-bubble-pin {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #059669;
+  border-radius: 1rem;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #065f46;
+  white-space: nowrap;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+[data-bs-theme="dark"] .message-bubble-pin {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #ecfdf5;
+}
+
+/* Pulse animation for newly placed pins */
+@keyframes pin-drop {
+  0% { transform: translateY(-30px); opacity: 0; }
+  60% { transform: translateY(5px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-pin-drop {
+  animation: pin-drop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}

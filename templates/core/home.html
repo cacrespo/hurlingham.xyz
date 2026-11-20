@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Hurlingham.xyz | Portal Comunitario, Guía & Mapa de Hurlingham{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-brand-50/40 via-transparent to-transparent dark:from-brand-950/20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    
+    <!-- Top badge -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-300 text-xs font-semibold mb-6">
+      <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+      Hurlingham Centro • Villa Tesei • William Morris
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-tight">
+      El punto de encuentro digital de <span class="text-brand-600 dark:text-brand-500 font-serif italic">Hurlingham</span>
+    </h1>
+
+    <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+      Descubrí comercios locales, enterate de las actividades del fin de semana y explorá nuestro mapa estilizado donde podés anclar recuerdos y mensajes en tu barrio.
+    </p>
+
+    <!-- Hero Actions -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg shadow-brand-600/25 transition group">
+        <span>🗺️</span> Explorar el Mapa de Hurlingham
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+      <a href="{% url 'directory:list' %}" class="inline-flex items-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold px-6 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition">
+        <span>🛍️</span> Guía de Comercios
+      </a>
+    </div>
+
+    <!-- Live Stats Bar -->
+    <div class="mt-14 max-w-3xl mx-auto grid grid-cols-3 gap-4 border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-sm">
+      <div class="text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">{{ stats.businesses }}</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Comercios Activos</div>
+      </div>
+      <div class="text-center border-x border-slate-200 dark:border-slate-800">
+        <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">{{ stats.messages }}</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mensajes Anclados</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold text-sky-500">{{ stats.landmarks }}</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hitos Históricos</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Section: The Flagship Interactive Map Highlight -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+    
+    <div class="max-w-2xl relative z-10">
+      <span class="text-xs uppercase font-bold tracking-widest text-emerald-400">Exclusivo de Hurlingham.xyz</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 tracking-tight">
+        Un mapa estilizado y vivo de todo el partido
+      </h2>
+      <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+        Olvidate de los mapas genéricos. Diseñamos una cartografía editorial limpia con la delimitación de cada barrio (Hurlingham Centro, Villa Tesei, William Morris) y una cartelera comunitaria donde cualquier vecino puede anclar un mensaje, recomendación o memoria.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4 items-center">
+        <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 transition">
+          <span>📍</span> Abrir Mapa Interactivo
+        </a>
+        <span class="text-xs text-slate-400">Totalmente libre y participativo</span>
+      </div>
+    </div>
+
+    <!-- Decorative Badges Floating in Background -->
+    <div class="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-80 space-y-3 opacity-90">
+      <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-xs">
+        <span class="text-emerald-400 font-bold">🏛️ Hurlingham Club</span>
+        <p class="text-slate-300 text-[11px] mt-1">Cuna del polo y el golf en Argentina (1888)</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-xs translate-x-4">
+        <span class="text-amber-300 font-bold">🍰 Facu Pastelería</span>
+        <p class="text-slate-300 text-[11px] mt-1">Av. Jauretche • Pedidos directos por WhatsApp</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-xs">
+        <span class="text-sky-300 font-bold">🎓 UNAHUR</span>
+        <p class="text-slate-300 text-[11px] mt-1">Universidad Nacional de Hurlingham • 30.000 alumnos</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Section: Featured Businesses & The Facu Showcase -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs uppercase font-bold tracking-wider text-brand-600 dark:text-brand-400">Comercio Local</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+        Comercios Destacados de Hurlingham
+      </h2>
+    </div>
+    <a href="{% url 'directory:list' %}" class="text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 flex items-center gap-1">
+      Ver todos los comercios →
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for b in featured_businesses %}
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-brand-500/50 transition group">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800">
+            {{ b.category.name }}
+          </span>
+          {% if b.subsite_url %}
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+            Web Propia
+          </span>
+          {% endif %}
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+          <a href="{% url 'directory:detail' b.slug %}">{{ b.name }}</a>
+        </h3>
+
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+          {{ b.description }}
+        </p>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p class="flex items-center gap-1.5">
+            <span>📍</span> {{ b.address }}
+          </p>
+          {% if b.hours_text %}
+          <p class="flex items-center gap-1.5">
+            <span>🕒</span> {{ b.hours_text }}
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        {% if b.whatsapp_url %}
+        <a href="{{ b.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>💬</span> WhatsApp
+        </a>
+        {% endif %}
+        {% if b.subsite_url %}
+        <a href="{{ b.subsite_url }}" target="_blank" rel="noopener" class="flex-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>🍰</span> Sitio Oficial
+        </a>
+        {% endif %}
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+</section>
+
+<!-- Section: Weekend Agenda & Local News (2 Columns) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Left Column: Upcoming Events / Agenda -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-wider text-amber-600 dark:text-amber-400">Agenda Cultural</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+            ¿Qué hacer en Hurlingham?
+          </h2>
+        </div>
+        <a href="{% url 'news:agenda' %}" class="text-xs font-semibold text-amber-600 hover:underline">
+          Ver agenda completa →
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        {% for e in upcoming_events %}
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 flex gap-4 items-start">
+          <!-- Date badge -->
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 flex flex-col items-center justify-center flex-shrink-0 border border-amber-200 dark:border-amber-800 font-bold">
+            <span class="text-lg leading-none">{{ e.date_start|date:"d" }}</span>
+            <span class="text-[10px] uppercase font-semibold">{{ e.date_start|date:"M" }}</span>
+          </div>
+
+          <!-- Event info -->
+          <div class="flex-grow">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white">{{ e.title }}</h3>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                {{ e.get_price_type_display }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              📍 {{ e.location_name }} • {{ e.time_str }}
+            </p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
+              {{ e.description }}
+            </p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right Column: Latest Local News -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-wider text-sky-600 dark:text-sky-400">Actualidad</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">
+            Noticias de la Comunidad
+          </h2>
+        </div>
+        <a href="{% url 'news:list' %}" class="text-xs font-semibold text-sky-600 hover:underline">
+          Ver todas las noticias →
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        {% for n in latest_news %}
+        <article class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <span class="font-semibold text-sky-600 dark:text-sky-400">{{ n.source_name }}</span>
+            <span>{{ n.published_at|date:"d M Y" }}</span>
+          </div>
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white hover:text-sky-600 transition">
+            <a href="{% url 'news:detail' n.slug %}">{{ n.title }}</a>
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-2 leading-relaxed">
+            {{ n.summary }}
+          </p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
