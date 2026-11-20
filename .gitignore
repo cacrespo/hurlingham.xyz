@@ -34,6 +34,9 @@ ENV/
 *.sqlite3
 db.sqlite3-journal
 
+# Large Raw GIS files
+*.osm
+
 # Django static and media
 staticfiles/
 media/
