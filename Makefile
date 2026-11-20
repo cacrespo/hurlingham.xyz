@@ -3,9 +3,11 @@ DJANGO=python manage.py
 
 .PHONY: help run seed crawl test lint format migrate makemigrations
 
+PORT ?= 8001
+
 help:
 	@echo "Hurlingham.xyz — Comandos disponibles:"
-	@echo "  make run             -- Inicia el servidor de desarrollo en http://127.0.0.1:8000"
+	@echo "  make run             -- Inicia el servidor de desarrollo en http://127.0.0.1:$(PORT)"
 	@echo "  make seed            -- Carga datos iniciales reales y detallados de Hurlingham"
 	@echo "  make crawl           -- Ejecuta el crawler de noticias locales"
 	@echo "  make test            -- Ejecuta la suite de pruebas unitarias con pytest"
@@ -15,7 +17,7 @@ help:
 	@echo "  make makemigrations  -- Genera nuevas migraciones"
 
 run:
-	$(UVR) $(DJANGO) runserver 0.0.0.0:8000
+	$(UVR) $(DJANGO) runserver 0.0.0.0:$(PORT)
 
 seed:
 	$(UVR) $(DJANGO) seed_hurlingham_data
