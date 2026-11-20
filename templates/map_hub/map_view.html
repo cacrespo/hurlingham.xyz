@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Mapa Estilizado de Hurlingham | Hitos, Comercios y Mensajes Vecinales{% endblock %}
+{% block title %}Plano Turístico y Comunitario de Hurlingham | Hurlingham.xyz{% endblock %}
 
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -9,25 +9,27 @@
   <!-- Header & Toolbar -->
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>🗺️</span> Mapa Comunitario de Hurlingham
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-xs font-semibold mb-2 border border-amber-300 dark:border-amber-800">
+        <span>🎨</span> Plano Ilustrado de Autor • Exclusivo Partido de Hurlingham
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 font-serif">
+        Plano Turístico & Vecinal de Hurlingham
       </h1>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-        Explorá el partido, encontrá comercios locales y hacé clic en cualquier rincón para dejar tu mensaje o recuerdo anclado.
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+        Inspirado en los pósters y láminas turísticas de los 90. Recorré las manzanas, avenidas, ferrocarriles y hacé clic para clavar una chincheta con tu mensaje.
       </p>
     </div>
 
-    <!-- Quick Zone Jump Buttons -->
-    <div class="flex items-center gap-2 flex-wrap text-xs font-semibold">
-      <span class="text-slate-400 dark:text-slate-500 mr-1">Ir a:</span>
-      <button onclick="jumpToZone('hurlingham')" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
-        Hurlingham Centro
+    <!-- Map controls: Zoom and Reset -->
+    <div class="flex items-center gap-2">
+      <button onclick="if(posterMapInstance) posterMapInstance.zoomIn()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm text-lg transition" title="Acercar plano">
+        +
       </button>
-      <button onclick="jumpToZone('tesei')" class="px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 transition">
-        Villa Tesei
+      <button onclick="if(posterMapInstance) posterMapInstance.zoomOut()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm text-lg transition" title="Alejar plano">
+        −
       </button>
-      <button onclick="jumpToZone('morris')" class="px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 transition">
-        William Morris
+      <button onclick="if(posterMapInstance) posterMapInstance.resetView()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm transition">
+        Centrar Plano
       </button>
     </div>
   </div>
@@ -37,45 +39,42 @@
     
     <!-- Filter Pills -->
     <div class="flex items-center gap-1.5 flex-wrap">
-      <button onclick="filterMapLayer('all', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">
-        🌐 Todos
+      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('all'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-sm transition">
+        🗺️ Todo el Plano
       </button>
-      <button onclick="filterMapLayer('businesses', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
-        🛍️ Comercios & Servicios
+      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('businesses'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
+        🛍️ Comercios Locales
       </button>
-      <button onclick="filterMapLayer('landmarks', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
-        🏛️ Hitos Emblemáticos
-      </button>
-      <button onclick="filterMapLayer('messages', this)" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
-        💬 Mensajes Vecinales
+      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('messages'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
+        💬 Chinchetas de Vecinos
       </button>
     </div>
 
     <!-- Instruction Badge -->
-    <div class="text-xs text-brand-700 dark:text-brand-400 font-medium flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/40">
-      <span>💡</span> Hacé clic en cualquier punto del mapa para anclar tu mensaje
+    <div class="text-xs text-amber-800 dark:text-amber-300 font-medium flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
+      <span>📌</span> Podés arrastrar, hacer zoom y tocar cualquier punto para clavar tu chincheta
     </div>
   </div>
 
-  <!-- Map Container -->
-  <div class="relative w-full h-[650px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg">
-    <div id="hurlingham-map" class="w-full h-full z-10"></div>
+  <!-- Artisanal Poster Container (Autonomous SVG, NO OSM/Google) -->
+  <div class="relative w-full">
+    <div id="hurlingham-poster-container"></div>
   </div>
 
   <!-- Activity & Legend Grid below Map -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
     
-    <!-- Column 1: Featured Landmarks -->
+    <!-- Column 1: Featured Landmarks in the Poster -->
     <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-      <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-        <span>🏛️</span> Hitos de Hurlingham
+      <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3 font-serif">
+        <span>🏛️</span> Hitos Ilustrados en el Plano
       </h3>
       <div class="space-y-3">
         {% for l in landmarks %}
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
           <div class="flex items-center justify-between">
             <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-200">{{ l.name }}</h4>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 font-medium">{{ l.get_landmark_type_display }}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-medium">{{ l.get_landmark_type_display }}</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ l.description }}</p>
         </div>
@@ -83,11 +82,11 @@
       </div>
     </div>
 
-    <!-- Column 2 & 3: Recent Visitor Pins on the Map -->
+    <!-- Column 2 & 3: Recent Visitor Pins on the Poster -->
     <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-          <span>💬</span> El Muro del Mapa (Mensajes Recientes)
+        <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 font-serif">
+          <span>📌</span> Mensajes Clavados en el Plano
         </h3>
         <span class="text-xs text-slate-500">Actualizado en vivo</span>
       </div>
@@ -97,7 +96,7 @@
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-bold text-brand-600 dark:text-brand-400">{{ m.get_category_display }}</span>
+              <span class="font-bold text-amber-700 dark:text-amber-400">{{ m.get_category_display }}</span>
               <span class="text-slate-400">{{ m.created_at|date:"d/m/Y H:i" }}</span>
             </div>
             <p class="text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
@@ -109,7 +108,7 @@
           </p>
         </div>
         {% empty %}
-        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Sé el primero en hacer clic en el mapa y dejar un mensaje en el barrio.</p>
+        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Hacé clic en el plano y sé el primero en clavar tu mensaje en el barrio.</p>
         {% endfor %}
       </div>
     </div>
@@ -128,13 +127,13 @@
     </button>
 
     <div class="flex items-center gap-2 mb-2">
-      <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center text-lg">
-        📍
+      <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 flex items-center justify-center text-lg">
+        📌
       </div>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Dejá tu mensaje en el mapa</h3>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif">Clavar chincheta en el plano</h3>
     </div>
     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-      Anclá un saludo, un recuerdo de tu infancia o una recomendación para los vecinos de Hurlingham.
+      Dejá un saludo, un recuerdo de tu infancia o una recomendación en esta esquina de Hurlingham.
     </p>
 
     <form onsubmit="submitCommunityPin(event)" class="space-y-4">
@@ -142,9 +141,8 @@
       <input type="hidden" id="pin-lat" name="latitude">
       <input type="hidden" id="pin-lng" name="longitude">
 
-      <!-- Coords display -->
       <div class="text-[11px] text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-lg flex items-center justify-between">
-        <span>Coordenadas seleccionadas:</span>
+        <span>Ubicación en el plano:</span>
         <span id="coords-preview" class="font-mono text-slate-600 dark:text-slate-300 font-semibold">-</span>
       </div>
 
@@ -153,7 +151,7 @@
         <label for="pin-author" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
           Tu Nombre o Apodo
         </label>
-        <input type="text" id="pin-author" maxlength="60" placeholder="Ej: Vecino de Morris / Mariana" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white">
+        <input type="text" id="pin-author" maxlength="60" placeholder="Ej: Vecino de Morris / Mariana" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white">
       </div>
 
       <!-- Category -->
@@ -161,7 +159,7 @@
         <label for="pin-category" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
           Tipo de Mensaje
         </label>
-        <select id="pin-category" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white">
+        <select id="pin-category" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white">
           <option value="saludo">💬 Saludo / Comentario</option>
           <option value="recuerdo">📜 Recuerdo o Historia Local</option>
           <option value="recomendacion">💡 Recomendación / Tip Vecinal</option>
@@ -174,7 +172,7 @@
         <label for="pin-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
           Mensaje (máx. 500 caracteres)
         </label>
-        <textarea id="pin-message" rows="3" maxlength="500" required placeholder="Escribí acá tu mensaje..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"></textarea>
+        <textarea id="pin-message" rows="3" maxlength="500" required placeholder="Escribí acá tu mensaje para el plano..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white"></textarea>
       </div>
 
       <!-- Actions -->
@@ -182,16 +180,83 @@
         <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           Cancelar
         </button>
-        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-600/20 transition">
-          Anclar en el Mapa
+        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20 transition">
+          Clavar en el Plano
         </button>
       </div>
     </form>
 
   </div>
 </div>
+
+<script>
+function updateActiveBtn(activeBtn) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('bg-amber-600', 'text-white');
+    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+  });
+  activeBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+  activeBtn.classList.add('bg-amber-600', 'text-white');
+}
+
+function closePinModal() {
+  const modal = document.getElementById('pin-message-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+}
+
+function submitCommunityPin(event) {
+  event.preventDefault();
+  const authorName = document.getElementById('pin-author').value.trim() || 'Vecino/a anónimo/a';
+  const category = document.getElementById('pin-category').value;
+  const message = document.getElementById('pin-message').value.trim();
+  const lat = parseFloat(document.getElementById('pin-lat').value);
+  const lng = parseFloat(document.getElementById('pin-lng').value);
+
+  if (!message) {
+    alert('Por favor escribí un mensaje para el plano.');
+    return;
+  }
+
+  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+
+  fetch('/mapa/api/post-message/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': csrfToken,
+    },
+    body: JSON.stringify({
+      author_name: authorName,
+      category: category,
+      message: message,
+      latitude: lat,
+      longitude: lng,
+    }),
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        closePinModal();
+        document.getElementById('pin-message').value = '';
+        if (posterMapInstance) {
+          posterMapInstance.loadData();
+        }
+        alert('¡Tu chincheta con el mensaje fue clavada con éxito en el plano!');
+      } else {
+        alert(data.message || 'Error al guardar el mensaje.');
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert('Error de conexión al enviar el mensaje.');
+    });
+}
+</script>
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/map.js' %}"></script>
+<script src="{% static 'js/artisanal_poster.js' %}"></script>
 {% endblock %}

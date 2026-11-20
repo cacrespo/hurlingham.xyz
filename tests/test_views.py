@@ -88,7 +88,7 @@ def test_map_view_and_api(client, sample_data):
     # Test HTML view
     response = client.get(reverse("map_hub:view"))
     assert response.status_code == 200
-    assert "hurlingham-map" in response.content.decode("utf-8")
+    assert "hurlingham-poster-container" in response.content.decode("utf-8")
 
     # Test Data API
     api_resp = client.get(reverse("map_hub:data_api"))
