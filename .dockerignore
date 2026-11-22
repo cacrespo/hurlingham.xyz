@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+staticfiles
+media
+db.sqlite3
+hurlingham_raw.osm
+*.log
+.env
