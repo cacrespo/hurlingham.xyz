@@ -155,3 +155,35 @@ def test_news_views(client, sample_data):
     art_resp = client.get(reverse("news:detail", kwargs={"slug": sample_data["article"].slug}))
     assert art_resp.status_code == 200
     assert "Resumen de la noticia" in art_resp.content.decode("utf-8")
+
+
+@pytest.mark.django_db
+def test_google_search_views(client, sample_data):
+    # 1. Search home page elements
+    home_resp = client.get(reverse("core:home"))
+    assert home_resp.status_code == 200
+    home_html = home_resp.content.decode("utf-8")
+    assert "Buscar en Hurlingham" in home_html
+    assert "Voy a tener suerte" in home_html
+    assert "search-input" in home_html
+
+    # 2. Search query results
+    search_resp = client.get(reverse("core:search") + "?q=facu")
+    assert search_resp.status_code == 200
+    search_html = search_resp.content.decode("utf-8")
+    assert "Facu Juárez Downes" in search_html
+    assert "resultado" in search_html
+
+    # 3. Lucky redirect
+    lucky_resp = client.get(reverse("core:lucky") + "?q=facu")
+    assert lucky_resp.status_code == 302
+    assert sample_data["business"].slug in lucky_resp["Location"]
+
+    # 4. Search autocomplete API
+    sugg_resp = client.get(reverse("core:suggestions_api") + "?q=fac")
+    assert sugg_resp.status_code == 200
+    sugg_data = sugg_resp.json()
+    assert sugg_data["status"] == "success"
+    assert len(sugg_data["suggestions"]) >= 1
+    assert "Facu Juárez Downes" in sugg_data["suggestions"][0]["title"]
+
