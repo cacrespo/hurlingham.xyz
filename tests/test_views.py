@@ -164,7 +164,7 @@ def test_google_search_views(client, sample_data):
     assert home_resp.status_code == 200
     home_html = home_resp.content.decode("utf-8")
     assert "Buscar en Hurlingham" in home_html
-    assert "Voy a tener suerte" in home_html
+    assert "Descubrir al azar" in home_html
     assert "search-input" in home_html
 
     # 2. Search query results

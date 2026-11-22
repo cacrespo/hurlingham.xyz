@@ -1,18 +1,23 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ query|default:"Buscar" }} - Búsqueda de Hurlingham{% endblock %}
+{% block title %}{{ query|default:"Búsqueda" }} | Hurlingham.xyz{% endblock %}
 
 {% block navbar %}
-<!-- Google-style SERP Header -->
-<header class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<!-- Clean Top SERP Header -->
+<header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
     
-    <!-- Left: Logo & Search Box -->
+    <!-- Left: Brand Logo & Search Box -->
     <div class="flex items-center gap-4 sm:gap-6 flex-grow max-w-4xl">
-      <!-- Mini Google Hurlingham Logo -->
-      <a href="{% url 'core:home' %}" class="flex-shrink-0 select-none font-bold text-2xl tracking-tight font-sans">
-        <span class="text-[#4285F4]">H</span><span class="text-[#EA4335]">u</span><span class="text-[#FBBC05]">r</span><span class="text-[#4285F4]">l</span><span class="text-[#34A853]">i</span><span class="text-[#EA4335]">n</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">h</span><span class="text-[#FBBC05]">a</span><span class="text-[#EA4335]">m</span>
+      <!-- Hurlingham Logo -->
+      <a href="{% url 'core:home' %}" class="flex items-center gap-2 group flex-shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+        </div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">hurlingham<span class="text-emerald-600 dark:text-emerald-400">.xyz</span></span>
       </a>
 
       <!-- Pill Search Box -->
@@ -24,7 +29,7 @@
         <input type="hidden" name="zona" value="{{ zona }}">
         {% endif %}
         
-        <div class="relative flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 rounded-full shadow-sm focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:shadow-md focus-within:border-transparent focus-within:ring-2 focus-within:ring-blue-500/40 px-3.5 py-2 transition-all">
+        <div class="relative flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-xl shadow-sm focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:shadow-md focus-within:border-emerald-600 dark:focus-within:border-emerald-500 px-3.5 py-2 transition-all">
           <input 
             type="text" 
             name="q" 
@@ -32,7 +37,7 @@
             placeholder="Buscar en Hurlingham..."
             class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none pr-8"
           >
-          <button type="submit" class="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1 flex-shrink-0">
+          <button type="submit" class="text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 p-1 flex-shrink-0" title="Buscar">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
@@ -43,10 +48,10 @@
 
     <!-- Right Controls: Map Link & Theme -->
     <div class="flex items-center gap-2 self-end md:self-auto">
-      <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 transition">
+      <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
         <span>🗺️</span> Plano Catastral
       </a>
-      <button id="theme-toggle-btn" class="p-2 rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
         <span id="theme-icon-light" class="hidden">🌙</span>
         <span id="theme-icon-dark" class="hidden">☀️</span>
       </button>
@@ -54,26 +59,26 @@
 
   </div>
 
-  <!-- Search Filter Tabs (Google Tabs) -->
+  <!-- Search Filter Tabs -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto text-xs font-medium border-t border-slate-100 dark:border-slate-800/80 pt-1">
     
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'todos' %}border-blue-600 text-blue-600 dark:text-blue-400 font-semibold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'todos' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🔍</span> Todo
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=comercios{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'comercios' %}border-blue-600 text-blue-600 dark:text-blue-400 font-semibold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=comercios{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'comercios' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🛍️</span> Comercios
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=lugares{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'lugares' %}border-blue-600 text-blue-600 dark:text-blue-400 font-semibold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=lugares{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'lugares' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🏛️</span> Lugares & Hitos
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=noticias{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'noticias' %}border-blue-600 text-blue-600 dark:text-blue-400 font-semibold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=noticias{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'noticias' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>📰</span> Noticias
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=agenda{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'agenda' %}border-blue-600 text-blue-600 dark:text-blue-400 font-semibold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=agenda{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'agenda' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>📅</span> Agenda
     </a>
 
@@ -99,46 +104,47 @@
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
   
-  <!-- Stats line (Google SERP: "Cerca de X resultados (0.02 segundos)") -->
+  <!-- Stats line -->
   <div class="text-xs text-slate-500 dark:text-slate-400 mb-6">
     {% if query %}
-      Aproximadamente {{ total_results }} resultado{{ total_results|pluralize:"s" }} ({{ elapsed_seconds }} segundos)
+      Se encontraron <strong>{{ total_results }}</strong> resultado{{ total_results|pluralize:"s" }} para "<strong>{{ query }}</strong>" en {{ elapsed_seconds }} segundos
     {% else %}
       Escribí una búsqueda para explorar negocios, lugares, noticias y actividades de Hurlingham.
     {% endif %}
   </div>
 
-  <!-- Main Content Grid (Results on left, Knowledge Graph Card on right) -->
+  <!-- Main Content Grid -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     
-    <!-- Left Column: Search Results List (span 7 or 8) -->
-    <div class="lg:col-span-7 xl:col-span-8 space-y-7">
+    <!-- Left Column: Search Results List -->
+    <div class="lg:col-span-7 xl:col-span-8 space-y-6">
       
       {% for r in results %}
-      <article class="group max-w-2xl">
-        <!-- URL / Breadcrumb line -->
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-          <div class="w-4 h-4 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[10px]">
-            {{ r.icon }}
+      <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition group">
+        
+        <!-- Breadcrumb & Tag -->
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+          <div class="flex items-center gap-1.5">
+            <span>{{ r.icon }}</span>
+            <span class="truncate font-mono text-[11px] text-slate-400">{{ r.breadcrumb }}</span>
           </div>
-          <span class="truncate">{{ r.breadcrumb }}</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800">
             {{ r.type_display }}
           </span>
         </div>
 
-        <!-- Result Title (Google Blue Link) -->
-        <h2 class="text-lg sm:text-xl font-normal text-[#1a0dab] dark:text-[#8ab4f8] group-hover:underline leading-snug">
+        <!-- Result Title -->
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug transition">
           <a href="{{ r.url }}">{{ r.title }}</a>
         </h2>
 
         <!-- Snippet / Description -->
-        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
           {{ r.description }}
         </p>
 
         <!-- Sitelinks / Action pills -->
-        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+        <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs">
           {% if r.address %}
           <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
             <span>📍</span> {{ r.address }}
@@ -146,7 +152,7 @@
           {% endif %}
 
           {% if r.whatsapp_url %}
-          <a href="{{ r.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold hover:bg-emerald-100 transition">
+          <a href="{{ r.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-sm">
             <span>💬</span> Pedir por WhatsApp
           </a>
           {% endif %}
@@ -157,72 +163,62 @@
           </a>
           {% endif %}
 
-          <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1 text-slate-400 hover:text-blue-600 transition">
-            <span>🗺️</span> Ver en mapa
+          <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1 text-slate-400 hover:text-emerald-600 transition ml-auto">
+            <span>🗺️</span> Ver en plano
           </a>
         </div>
       </article>
 
       {% empty %}
-      <div class="py-12 text-center sm:text-left max-w-xl">
+      <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center sm:text-left max-w-xl">
         <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">
           No se encontraron resultados para "{{ query }}"
         </h3>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-          Sugerencias:
+          Sugerencias para tu búsqueda:
         </p>
         <ul class="list-disc list-inside text-xs text-slate-500 dark:text-slate-400 mt-2 space-y-1">
-          <li>Asegurate de que todas las palabras estén escritas correctamente.</li>
-          <li>Probá con términos más generales (por ejemplo: "café", "club", "morris", "pizza").</li>
-          <li>Revisá la <a href="{% url 'directory:list' %}" class="text-blue-600 hover:underline">Guía Comercial completa</a> o el <a href="{% url 'map_hub:view' %}" class="text-blue-600 hover:underline">Plano Catastral</a>.</li>
+          <li>Revisá que no haya errores de tipeo.</li>
+          <li>Probá con términos más generales (ej: "pastelería", "club", "morris", "pizza").</li>
+          <li>Consultá la <a href="{% url 'directory:list' %}" class="text-emerald-600 hover:underline">Guía Comercial completa</a> o el <a href="{% url 'map_hub:view' %}" class="text-emerald-600 hover:underline">Plano Catastral</a>.</li>
         </ul>
       </div>
       {% endfor %}
 
-      <!-- Google Pagination ("Huuuurlingham") -->
+      <!-- Clean Numbered Pagination -->
       {% if results.paginator.num_pages > 1 %}
-      <div class="pt-10 pb-8 flex flex-col items-center justify-center">
-        <!-- Playful Huuuurlingham logo with pages -->
-        <div class="text-3xl font-bold font-sans tracking-tight mb-3 select-none flex items-center">
-          <span class="text-[#4285F4]">H</span>
-          {% for p in results.paginator.page_range %}
-          <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="{% if results.number == p %}text-[#EA4335] scale-125 font-extrabold{% else %}text-[#FBBC05] hover:text-[#EA4335]{% endif %} transition mx-0.5">
-            u
-          </a>
-          {% endfor %}
-          <span class="text-[#4285F4]">r</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">i</span><span class="text-[#4285F4]">n</span><span class="text-[#34A853]">g</span><span class="text-[#FBBC05]">h</span><span class="text-[#EA4335]">a</span><span class="text-[#4285F4]">m</span>
-        </div>
+      <div class="pt-8 pb-6 flex items-center justify-center gap-2 text-xs font-semibold">
+        {% if results.has_previous %}
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.previous_page_number }}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          ← Anterior
+        </a>
+        {% endif %}
 
-        <!-- Page numbers -->
-        <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-          {% if results.has_previous %}
-          <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.previous_page_number }}" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            Anterior
-          </a>
-          {% endif %}
+        {% for p in results.paginator.page_range %}
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="w-9 h-9 rounded-xl flex items-center justify-center transition {% if results.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
+          {{ p }}
+        </a>
+        {% endfor %}
 
-          <span class="px-2">Página {{ results.number }} de {{ results.paginator.num_pages }}</span>
-
-          {% if results.has_next %}
-          <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.next_page_number }}" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            Siguiente
-          </a>
-          {% endif %}
-        </div>
+        {% if results.has_next %}
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.next_page_number }}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          Siguiente →
+        </a>
+        {% endif %}
       </div>
       {% endif %}
 
     </div>
 
-    <!-- Right Column: Knowledge Panel (Ficha tipo Google Mi Negocio) -->
+    <!-- Right Column: Ficha Local Verificada -->
     {% if knowledge_panel %}
     <div class="lg:col-span-5 xl:col-span-4">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm sticky top-24 animate-in fade-in zoom-in duration-150">
         
         <!-- Header badge -->
         <div class="flex items-center justify-between mb-3">
-          <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-            Ficha de Información Local
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            Ficha Local Verificada
           </span>
           <span class="text-2xl">{{ knowledge_panel.icon }}</span>
         </div>
@@ -296,13 +292,13 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span>Argentina • Partido de Hurlingham, Buenos Aires</span>
+      <span>Partido de Hurlingham, Provincia de Buenos Aires, Argentina</span>
     </div>
     <div class="flex items-center gap-4 flex-wrap justify-center">
-      <a href="{% url 'directory:list' %}" class="hover:text-slate-800 dark:hover:text-slate-200">Guía Comercial</a>
-      <a href="{% url 'map_hub:view' %}" class="hover:text-slate-800 dark:hover:text-slate-200">Plano Catastral</a>
-      <a href="{% url 'news:list' %}" class="hover:text-slate-800 dark:hover:text-slate-200">Noticias</a>
-      <a href="{% url 'news:agenda' %}" class="hover:text-slate-800 dark:hover:text-slate-200">Agenda</a>
+      <a href="{% url 'directory:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Guía Comercial</a>
+      <a href="{% url 'map_hub:view' %}" class="hover:text-slate-900 dark:hover:text-white transition">Plano Catastral</a>
+      <a href="{% url 'news:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Noticias</a>
+      <a href="{% url 'news:agenda' %}" class="hover:text-slate-900 dark:hover:text-white transition">Agenda</a>
       <span>&copy; 2026 Hurlingham.xyz</span>
     </div>
   </div>

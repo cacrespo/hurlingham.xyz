@@ -1,121 +1,72 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Hurlingham — El buscador de Hurlingham{% endblock %}
+{% block title %}Hurlingham.xyz — El buscador de Hurlingham{% endblock %}
 
 {% block navbar %}
-<!-- Minimal Google-style Top Header -->
-<header class="w-full px-4 sm:px-6 py-3 flex items-center justify-between text-xs sm:text-sm z-50">
-  <div class="flex items-center gap-4 text-slate-600 dark:text-slate-400">
-    <span class="font-medium hidden sm:inline text-slate-500">📍 Partido de Hurlingham</span>
-    <a href="{% url 'map_hub:view' %}" class="hover:text-slate-900 dark:hover:text-white transition">Mapa Catastral</a>
-    <a href="{% url 'directory:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Guía Comercial</a>
+<!-- Minimal Clean Top Header -->
+<header class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-xs sm:text-sm z-50">
+  <div class="flex items-center gap-3 text-slate-600 dark:text-slate-400">
+    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Hurlingham, Buenos Aires</span>
+    </div>
   </div>
 
-  <div class="flex items-center gap-3">
-    <a href="{% url 'news:list' %}" class="text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline transition hidden md:inline">Noticias</a>
-    <a href="{% url 'news:agenda' %}" class="text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline transition hidden md:inline">Agenda</a>
+  <nav class="flex items-center gap-2 sm:gap-4 font-medium text-slate-700 dark:text-slate-300">
+    <a href="{% url 'directory:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline">Guía Comercial</a>
+    <a href="{% url 'map_hub:view' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline">Plano Catastral</a>
+    <a href="{% url 'news:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden md:inline">Noticias</a>
+    <a href="{% url 'news:agenda' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden md:inline">Agenda</a>
 
     <!-- Theme Toggle -->
-    <button id="theme-toggle-btn" class="p-2 rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Cambiar tema">
+    <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition" title="Cambiar tema">
       <span id="theme-icon-light" class="hidden">🌙</span>
       <span id="theme-icon-dark" class="hidden">☀️</span>
     </button>
 
-    <!-- Google 9-dots Apps Menu Button -->
-    <div class="relative">
-      <button id="apps-menu-btn" onclick="toggleAppsMenu()" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Aplicaciones de Hurlingham.xyz">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 14c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
-        </svg>
-      </button>
-
-      <!-- Apps Dropdown Grid -->
-      <div id="apps-menu-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in duration-150">
-        <div class="grid grid-cols-3 gap-3 text-center">
-          <a href="{% url 'directory:list' %}" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🛍️</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Comercios</span>
-          </a>
-          <a href="{% url 'map_hub:view' %}" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🗺️</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Plano Catastral</span>
-          </a>
-          <a href="{% url 'news:list' %}" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">📰</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Noticias</span>
-          </a>
-          <a href="{% url 'news:agenda' %}" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">📅</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Agenda</span>
-          </a>
-          <a href="{% url 'core:search' %}?q=Facu+Juarez+Downes" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🥐</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Facu Pastelería</span>
-          </a>
-          <a href="{% url 'core:search' %}?q=Hurlingham+Club" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🏇</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Hurlingham Club</span>
-          </a>
-          <a href="{% url 'core:search' %}?q=UNAHUR" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🎓</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">UNAHUR</span>
-          </a>
-          <a href="{% url 'core:search' %}?zona=tesei" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🏬</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Villa Tesei</span>
-          </a>
-          <a href="{% url 'core:search' %}?zona=morris" class="p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 flex flex-col items-center gap-1.5 transition">
-            <span class="text-2xl">🚂</span>
-            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">William Morris</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Community Avatar Button -->
-    <a href="/admin/" class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center justify-center text-xs shadow-sm transition" title="Comunidad Hurlingham">
-      H
+    <!-- Quick Access Hub -->
+    <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition">
+      <span>🗺️</span> <span>Mapa</span>
     </a>
-  </div>
+  </nav>
 </header>
 {% endblock navbar %}
 
 {% block content %}
-<div class="flex flex-col items-center justify-center flex-grow px-4 sm:px-6 pt-10 pb-16 max-w-4xl mx-auto w-full">
+<div class="flex flex-col items-center justify-center flex-grow px-4 sm:px-6 pt-12 pb-16 max-w-4xl mx-auto w-full select-none">
   
-  <!-- The Google-style Hurlingham Logo -->
-  <div class="text-center mb-6 sm:mb-8 select-none">
-    <a href="{% url 'core:home' %}" class="inline-block group">
-      <span class="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight font-sans inline-flex items-baseline">
-        <span class="text-[#4285F4]">H</span>
-        <span class="text-[#EA4335]">u</span>
-        <span class="text-[#FBBC05]">r</span>
-        <span class="text-[#4285F4]">l</span>
-        <span class="text-[#34A853]">i</span>
-        <span class="text-[#EA4335]">n</span>
-        <span class="text-[#4285F4]">g</span>
-        <span class="text-[#34A853]">h</span>
-        <span class="text-[#FBBC05]">a</span>
-        <span class="text-[#EA4335]">m</span>
-        <span class="text-xs sm:text-sm font-semibold text-slate-400 dark:text-slate-500 font-mono tracking-normal ml-0.5">.xyz</span>
-      </span>
+  <!-- Hurlingham Search Logo Branding (Original & Distinctive) -->
+  <div class="text-center mb-7 select-none">
+    <a href="{% url 'core:home' %}" class="inline-flex flex-col items-center group">
+      <!-- Icon Emblem -->
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-xl shadow-emerald-600/25 mb-3 group-hover:scale-105 transition transform">
+        <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/>
+        </svg>
+      </div>
+
+      <!-- Typography -->
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans flex items-baseline">
+        hurlingham<span class="text-emerald-600 dark:text-emerald-400 font-serif italic ml-0.5">.xyz</span>
+      </h1>
     </a>
-    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1 tracking-wide">
-      El motor de búsqueda local del partido de Hurlingham
+    
+    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-2 tracking-wide">
+      El motor de búsqueda y guía urbana del partido de Hurlingham
     </p>
   </div>
 
-  <!-- Search Box Form -->
+  <!-- Search Command Box -->
   <div class="w-full max-w-2xl relative">
-    <form id="google-search-form" action="{% url 'core:search' %}" method="GET" class="w-full">
+    <form id="hurlingham-search-form" action="{% url 'core:search' %}" method="GET" class="w-full">
       
-      <div class="relative flex items-center w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 rounded-full shadow-sm hover:shadow-md focus-within:shadow-md focus-within:border-transparent focus-within:ring-2 focus-within:ring-blue-500/40 transition-all duration-200 px-4 py-3 sm:py-3.5">
+      <div class="relative flex items-center w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-2xl shadow-sm hover:shadow-lg focus-within:shadow-xl focus-within:border-emerald-600 dark:focus-within:border-emerald-500 transition-all duration-200 px-4 py-3 sm:py-3.5">
         
         <!-- Search icon -->
-        <div class="text-slate-400 dark:text-slate-500 mr-3 flex-shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        <div class="text-emerald-600 dark:text-emerald-400 mr-3 flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
         </div>
 
@@ -130,15 +81,15 @@
           class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base focus:outline-none"
         >
 
-        <!-- Right Controls: Clear button & Map shortcut -->
+        <!-- Right Controls: Keyboard shortcut badge & Clear button -->
         <div class="flex items-center gap-2 ml-2 flex-shrink-0">
           <button type="button" id="clear-input-btn" class="hidden text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" title="Borrar búsqueda">
             ✕
           </button>
           
-          <a href="{% url 'map_hub:view' %}" class="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1 rounded-full transition" title="Ver en el mapa">
-            <span class="text-base">🗺️</span>
-          </a>
+          <kbd class="hidden sm:inline-block px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 select-none">
+            /
+          </kbd>
         </div>
 
       </div>
@@ -155,39 +106,39 @@
   <div class="flex items-center justify-center gap-3 mt-6">
     <button 
       type="button" 
-      onclick="document.getElementById('google-search-form').submit()" 
-      class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg border border-transparent hover:border-slate-300 dark:hover:border-slate-600 shadow-sm transition"
+      onclick="document.getElementById('hurlingham-search-form').submit()" 
+      class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 hover:shadow-emerald-600/30 transition flex items-center gap-2"
     >
-      Buscar en Hurlingham
+      <span>🔍</span> Buscar en Hurlingham
     </button>
     
     <button 
       type="button" 
       onclick="handleLuckyClick()" 
-      class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg border border-transparent hover:border-slate-300 dark:hover:border-slate-600 shadow-sm transition"
+      class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm transition flex items-center gap-2"
     >
-      Voy a tener suerte
+      <span>✨</span> Descubrir al azar
     </button>
   </div>
 
-  <!-- Locale / Zone offerings (like Google's "Ofrecido en...") -->
-  <div class="mt-7 text-xs text-slate-500 dark:text-slate-400 text-center">
-    Buscador disponible para: 
-    <a href="{% url 'core:search' %}?zona=hurlingham" class="text-blue-600 dark:text-blue-400 hover:underline mx-1">Hurlingham Centro</a> · 
-    <a href="{% url 'core:search' %}?zona=tesei" class="text-blue-600 dark:text-blue-400 hover:underline mx-1">Villa Tesei</a> · 
-    <a href="{% url 'core:search' %}?zona=morris" class="text-blue-600 dark:text-blue-400 hover:underline mx-1">William Morris</a>
+  <!-- Neighborhood Exploration Chips -->
+  <div class="mt-7 text-xs text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-2 flex-wrap">
+    <span>Explorá por localidad:</span>
+    <a href="{% url 'core:search' %}?zona=hurlingham" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">Hurlingham Centro</a>
+    <a href="{% url 'core:search' %}?zona=tesei" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">Villa Tesei</a>
+    <a href="{% url 'core:search' %}?zona=morris" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">William Morris</a>
   </div>
 
   <!-- Trending local shortcuts (chips) -->
   <div class="mt-8 pt-6 border-t border-slate-200/60 dark:border-slate-800/60 w-full max-w-2xl text-center">
     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
-      Búsquedas sugeridas en el barrio
+      Búsquedas populares en el barrio
     </div>
     <div class="flex flex-wrap items-center justify-center gap-2">
       {% for t in trending_queries %}
       <a 
         href="{% url 'core:search' %}?q={{ t.query|urlencode }}" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700 transition"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-800 transition"
       >
         <span>{{ t.icon }}</span>
         <span>{{ t.label }}</span>
@@ -207,34 +158,34 @@
 {% endblock content %}
 
 {% block footer %}
-<!-- Two-tier Google-style Footer -->
+<!-- Clean Modern Footer -->
 <footer class="w-full bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 mt-auto">
   
-  <!-- Location row -->
+  <!-- Location & Stats row -->
   <div class="px-6 py-3 border-b border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between flex-wrap gap-2">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span class="font-medium text-slate-700 dark:text-slate-300">Argentina</span>
+      <span class="font-medium text-slate-700 dark:text-slate-300">Partido de Hurlingham</span>
       <span>•</span>
-      <span>Partido de Hurlingham, Buenos Aires</span>
+      <span>Provincia de Buenos Aires, Argentina</span>
     </div>
     <div class="text-[11px] text-slate-400">
-      {{ stats.businesses }} comercios activos • {{ stats.landmarks }} hitos • {{ stats.news }} noticias
+      {{ stats.businesses }} comercios activos • {{ stats.landmarks }} hitos históricos • {{ stats.news }} noticias
     </div>
   </div>
 
   <!-- Links row -->
-  <div class="px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+  <div class="px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
     <div class="flex items-center gap-4 flex-wrap justify-center">
-      <a href="{% url 'directory:list' %}" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Guía Comercial</a>
-      <a href="{% url 'map_hub:view' %}" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Plano Catastral</a>
-      <a href="{% url 'news:list' %}" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Actualidad</a>
-      <a href="{% url 'news:agenda' %}" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Agenda Cultural</a>
+      <a href="{% url 'directory:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Guía Comercial</a>
+      <a href="{% url 'map_hub:view' %}" class="hover:text-slate-900 dark:hover:text-white transition">Plano Catastral</a>
+      <a href="{% url 'news:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Actualidad</a>
+      <a href="{% url 'news:agenda' %}" class="hover:text-slate-900 dark:hover:text-white transition">Agenda Cultural</a>
     </div>
 
     <div class="flex items-center gap-4 flex-wrap justify-center">
-      <a href="{% url 'core:search' %}?q=Hurlingham" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Cómo buscar</a>
-      <a href="/admin/" class="hover:text-slate-800 dark:hover:text-slate-200 transition">Administración</a>
+      <a href="{% url 'core:search' %}?q=Hurlingham" class="hover:text-slate-900 dark:hover:text-white transition">Cómo buscar</a>
+      <a href="/admin/" class="hover:text-slate-900 dark:hover:text-white transition">Administración</a>
       <span>&copy; 2026 Hurlingham.xyz</span>
     </div>
   </div>
@@ -242,22 +193,19 @@
 </footer>
 
 <script>
-// Toggle Google Apps 9-dots menu
-function toggleAppsMenu() {
-  const menu = document.getElementById('apps-menu-dropdown');
-  menu.classList.toggle('hidden');
-}
-
-// Close menu when clicking outside
-document.addEventListener('click', (e) => {
-  const btn = document.getElementById('apps-menu-btn');
-  const menu = document.getElementById('apps-menu-dropdown');
-  if (menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
-    menu.classList.add('hidden');
+// Hotkey: press "/" or Ctrl+K to focus search input
+document.addEventListener('keydown', (e) => {
+  if ((e.key === '/' || (e.ctrlKey && e.key === 'k') || (e.metaKey && e.key === 'k')) && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    const input = document.getElementById('search-input');
+    if (input) {
+      input.focus();
+      input.select();
+    }
   }
 });
 
-// "Voy a tener suerte" handler
+// "Descubrir al azar" handler
 function handleLuckyClick() {
   const input = document.getElementById('search-input');
   const q = encodeURIComponent(input.value.trim());
@@ -315,7 +263,7 @@ function fetchSuggestions(query) {
           <div class="flex items-center gap-3">
             <span class="text-base">${item.icon}</span>
             <div>
-              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                 ${item.title}
               </div>
               <div class="text-[11px] text-slate-400">
@@ -323,7 +271,7 @@ function fetchSuggestions(query) {
               </div>
             </div>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
             ${item.type}
           </span>
         `;
