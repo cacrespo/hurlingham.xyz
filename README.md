@@ -1,13 +1,13 @@
 # 🗺️ Hurlingham.xyz
 
-Hub digital comunitario, directorio comercial, mapa interactivo estilizado y agenda de actividades para el partido de Hurlingham (Hurlingham Centro, Villa Tesei y William Morris).
+Hub digital comunitario, directorio comercial, mapa interactivo estilizado y agenda de actividades para el partido de Hurlingham (Hurlingham, Villa Tesei y W. C. Morris).
 
 ---
 
 ## 📖 Especificación del Proyecto
 
 La especificación completa, arquitectura, modelos de monetización e integración con IA se encuentran documentados en detalle en:
-* [docs/SPECIFICATION.md](file:///home/carlos/Documents/github/hurlingham.xyz/docs/SPECIFICATION.md)
+* [docs/SPECIFICATION.md](docs/SPECIFICATION.md)
 
 ---
 
