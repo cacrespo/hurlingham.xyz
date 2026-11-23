@@ -4,24 +4,35 @@
 {% block title %}{{ query|default:"Búsqueda" }} | Hurlingham.xyz{% endblock %}
 
 {% block navbar %}
-<!-- Clean Top SERP Header -->
+<!-- Clean Top SERP Header (Mobile-optimized) -->
 <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3">
     
-    <!-- Left: Brand Logo & Search Box -->
-    <div class="flex items-center gap-4 sm:gap-6 flex-grow max-w-4xl">
-      <!-- Hurlingham Logo -->
-      <a href="{% url 'core:home' %}" class="flex items-center gap-2 group flex-shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-          </svg>
-        </div>
-        <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">hurlingham<span class="text-emerald-600 dark:text-emerald-400">.xyz</span></span>
-      </a>
+    <!-- Top Row on Mobile / Single Row on Desktop -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
+      
+      <!-- Brand Logo + Mobile Controls Row -->
+      <div class="flex items-center justify-between md:justify-start gap-3 w-full md:w-auto">
+        <!-- Hurlingham Logo -->
+        <a href="{% url 'core:home' %}" class="flex items-center gap-2 group flex-shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">hurlingham<span class="text-emerald-600 dark:text-emerald-400">.xyz</span></span>
+        </a>
 
-      <!-- Pill Search Box -->
-      <form action="{% url 'core:search' %}" method="GET" class="flex-grow max-w-2xl relative">
+        <!-- Mobile-only controls (Theme) -->
+        <div class="flex md:hidden items-center gap-2">
+          <button id="theme-toggle-btn-mobile" onclick="document.getElementById('theme-toggle-btn').click()" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800">
+            🌓
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Box (Full width on mobile, flexible on desktop) -->
+      <form action="{% url 'core:search' %}" method="GET" class="w-full md:max-w-2xl relative">
         {% if tipo and tipo != 'todos' %}
         <input type="hidden" name="tipo" value="{{ tipo }}">
         {% endif %}
@@ -44,56 +55,50 @@
           </button>
         </div>
       </form>
-    </div>
 
-    <!-- Right Controls: Map Link & Theme -->
-    <div class="flex items-center gap-2 self-end md:self-auto">
-      <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
-        <span>🗺️</span> Plano Catastral
-      </a>
-      <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
-        <span id="theme-icon-light" class="hidden">🌙</span>
-        <span id="theme-icon-dark" class="hidden">☀️</span>
-      </button>
+      <!-- Desktop-only Controls -->
+      <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+        <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition">
+          <span id="theme-icon-light" class="hidden">🌙</span>
+          <span id="theme-icon-dark" class="hidden">☀️</span>
+        </button>
+      </div>
+
     </div>
 
   </div>
 
-  <!-- Search Filter Tabs -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto text-xs font-medium border-t border-slate-100 dark:border-slate-800/80 pt-1">
+  <!-- Search Filter Tabs (Swipeable on mobile) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto text-xs font-medium border-t border-slate-100 dark:border-slate-800/80 pt-1 scrollbar-none">
     
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'todos' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}{% if zona %}&zona={{ zona }}{% endif %}" class="px-3 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition flex-shrink-0 {% if tipo == 'todos' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🔍</span> Todo
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=comercios{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'comercios' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=comercios{% if zona %}&zona={{ zona }}{% endif %}" class="px-3 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition flex-shrink-0 {% if tipo == 'comercios' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🛍️</span> Comercios
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=lugares{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'lugares' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=lugares{% if zona %}&zona={{ zona }}{% endif %}" class="px-3 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition flex-shrink-0 {% if tipo == 'lugares' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>🏛️</span> Lugares & Hitos
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=noticias{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'noticias' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=noticias{% if zona %}&zona={{ zona }}{% endif %}" class="px-3 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition flex-shrink-0 {% if tipo == 'noticias' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>📰</span> Noticias
     </a>
 
-    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=agenda{% if zona %}&zona={{ zona }}{% endif %}" class="px-3.5 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition {% if tipo == 'agenda' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
+    <a href="{% url 'core:search' %}?q={{ query|urlencode }}&tipo=agenda{% if zona %}&zona={{ zona }}{% endif %}" class="px-3 py-2.5 border-b-2 flex items-center gap-1.5 whitespace-nowrap transition flex-shrink-0 {% if tipo == 'agenda' %}border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold{% else %}border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %}">
       <span>📅</span> Agenda
     </a>
 
-    <a href="{% url 'map_hub:view' %}" class="px-3.5 py-2.5 border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 whitespace-nowrap transition">
-      <span>📍</span> En el Mapa
-    </a>
-
     <!-- Zone filter dropdown pill -->
-    <div class="ml-auto flex items-center gap-1 py-1">
+    <div class="ml-auto flex items-center gap-1 py-1 flex-shrink-0 pl-2">
       <span class="text-slate-400 text-[11px] hidden sm:inline">Zona:</span>
-      <select onchange="window.location.href = this.value" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none">
+      <select onchange="window.location.href = this.value" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none">
         <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}">Todas las zonas</option>
-        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=hurlingham" {% if zona == 'hurlingham' %}selected{% endif %}>Hurlingham Centro</option>
-        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=tesei" {% if zona == 'tesei' %}selected{% endif %}>Villa Tesei</option>
-        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=morris" {% if zona == 'morris' %}selected{% endif %}>William Morris</option>
+        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=hurlingham" {% if zona == 'hurlingham' %}selected{% endif %}>Hurlingham</option>
+        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=tesei" {% if zona == 'tesei' or zona == 'villa-tesei' %}selected{% endif %}>Villa Tesei</option>
+        <option value="{% url 'core:search' %}?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}&zona=morris" {% if zona == 'morris' or zona == 'william-morris' %}selected{% endif %}>W. C. Morris</option>
       </select>
     </div>
 
@@ -105,7 +110,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
   
   <!-- Stats line -->
-  <div class="text-xs text-slate-500 dark:text-slate-400 mb-6">
+  <div class="text-xs text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">
     {% if query %}
       Se encontraron <strong>{{ total_results }}</strong> resultado{{ total_results|pluralize:"s" }} para "<strong>{{ query }}</strong>" en {{ elapsed_seconds }} segundos
     {% else %}
@@ -114,95 +119,126 @@
   </div>
 
   <!-- Main Content Grid -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
     
+    <!-- Mobile Knowledge Panel (Shown at top on mobile for instant access) -->
+    {% if knowledge_panel %}
+    <div class="block lg:hidden w-full">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            Ficha Local Verificada
+          </span>
+          <span class="text-xl">{{ knowledge_panel.icon }}</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif">
+          {{ knowledge_panel.title }}
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          {{ knowledge_panel.type_display }} en {{ knowledge_panel.zone }}
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+          {% if knowledge_panel.whatsapp_url %}
+          <a href="{{ knowledge_panel.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+            <span>💬</span> WhatsApp
+          </a>
+          {% endif %}
+          {% if knowledge_panel.subsite_url %}
+          <a href="{{ knowledge_panel.subsite_url }}" target="_blank" rel="noopener" class="flex-1 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+            <span>🍰</span> Web
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
     <!-- Left Column: Search Results List -->
-    <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+    <div class="lg:col-span-7 xl:col-span-8 space-y-4 sm:space-y-6">
       
       {% for r in results %}
-      <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition group">
+      <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition group">
         
         <!-- Breadcrumb & Tag -->
-        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
-          <div class="flex items-center gap-1.5">
-            <span>{{ r.icon }}</span>
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5 sm:mb-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="flex-shrink-0">{{ r.icon }}</span>
             <span class="truncate font-mono text-[11px] text-slate-400">{{ r.breadcrumb }}</span>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800">
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800 flex-shrink-0 ml-2">
             {{ r.type_display }}
           </span>
         </div>
 
         <!-- Result Title -->
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug transition">
+        <h2 class="text-base sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug transition">
           <a href="{{ r.url }}">{{ r.title }}</a>
         </h2>
 
         <!-- Snippet / Description -->
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 sm:mt-1.5 leading-relaxed line-clamp-3 sm:line-clamp-none">
           {{ r.description }}
         </p>
 
         <!-- Sitelinks / Action pills -->
-        <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+        <div class="mt-3 pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs">
           {% if r.address %}
-          <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
-            <span>📍</span> {{ r.address }}
+          <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs">
+            <span>📍</span> <span class="truncate max-w-[200px] sm:max-w-none">{{ r.address }}</span>
           </span>
           {% endif %}
 
           {% if r.whatsapp_url %}
-          <a href="{{ r.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-sm">
-            <span>💬</span> Pedir por WhatsApp
+          <a href="{{ r.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-sm text-xs">
+            <span>💬</span> WhatsApp
           </a>
           {% endif %}
 
           {% if r.subsite_url %}
-          <a href="{{ r.subsite_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-semibold hover:bg-amber-100 transition">
+          <a href="{{ r.subsite_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-semibold hover:bg-amber-100 transition text-xs">
             <span>🍰</span> Sitio Oficial
           </a>
           {% endif %}
 
-          <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1 text-slate-400 hover:text-emerald-600 transition ml-auto">
-            <span>🗺️</span> Ver en plano
-          </a>
         </div>
       </article>
 
       {% empty %}
-      <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center sm:text-left max-w-xl">
-        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">
+      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center sm:text-left max-w-xl">
+        <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-200">
           No se encontraron resultados para "{{ query }}"
         </h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
           Sugerencias para tu búsqueda:
         </p>
         <ul class="list-disc list-inside text-xs text-slate-500 dark:text-slate-400 mt-2 space-y-1">
           <li>Revisá que no haya errores de tipeo.</li>
           <li>Probá con términos más generales (ej: "pastelería", "club", "morris", "pizza").</li>
-          <li>Consultá la <a href="{% url 'directory:list' %}" class="text-emerald-600 hover:underline">Guía Comercial completa</a> o el <a href="{% url 'map_hub:view' %}" class="text-emerald-600 hover:underline">Plano Catastral</a>.</li>
+          <li>Consultá la <a href="{% url 'directory:list' %}" class="text-emerald-600 hover:underline">Guía Comercial completa</a>.</li>
         </ul>
       </div>
       {% endfor %}
 
       <!-- Clean Numbered Pagination -->
       {% if results.paginator.num_pages > 1 %}
-      <div class="pt-8 pb-6 flex items-center justify-center gap-2 text-xs font-semibold">
+      <div class="pt-6 sm:pt-8 pb-6 flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold">
         {% if results.has_previous %}
-        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.previous_page_number }}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
-          ← Anterior
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.previous_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          ← Ant.
         </a>
         {% endif %}
 
         {% for p in results.paginator.page_range %}
-        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="w-9 h-9 rounded-xl flex items-center justify-center transition {% if results.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition {% if results.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
           {{ p }}
         </a>
         {% endfor %}
 
         {% if results.has_next %}
-        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.next_page_number }}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
-          Siguiente →
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.next_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          Sig. →
         </a>
         {% endif %}
       </div>
@@ -210,9 +246,9 @@
 
     </div>
 
-    <!-- Right Column: Ficha Local Verificada -->
+    <!-- Desktop Right Column: Ficha Local Verificada -->
     {% if knowledge_panel %}
-    <div class="lg:col-span-5 xl:col-span-4">
+    <div class="hidden lg:block lg:col-span-5 xl:col-span-4">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm sticky top-24 animate-in fade-in zoom-in duration-150">
         
         <!-- Header badge -->
@@ -244,10 +280,6 @@
             <span>🍰</span> Web
           </a>
           {% endif %}
-
-          <a href="{% url 'map_hub:view' %}" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1 transition">
-            <span>📍</span> Ubicación
-          </a>
         </div>
 
         <!-- Description -->
@@ -287,19 +319,15 @@
 {% endblock content %}
 
 {% block footer %}
-<!-- Minimal SERP Footer -->
-<footer class="w-full bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 mt-16 py-6">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="flex items-center gap-2">
+<!-- Minimal SERP Footer (Responsive) -->
+<footer class="w-full bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 mt-12 sm:mt-16 py-4 sm:py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-3">
+    <div class="flex items-center justify-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span>Partido de Hurlingham, Provincia de Buenos Aires, Argentina</span>
+      <span>Partido de Hurlingham, Buenos Aires</span>
     </div>
-    <div class="flex items-center gap-4 flex-wrap justify-center">
-      <a href="{% url 'directory:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Guía Comercial</a>
-      <a href="{% url 'map_hub:view' %}" class="hover:text-slate-900 dark:hover:text-white transition">Plano Catastral</a>
-      <a href="{% url 'news:list' %}" class="hover:text-slate-900 dark:hover:text-white transition">Noticias</a>
-      <a href="{% url 'news:agenda' %}" class="hover:text-slate-900 dark:hover:text-white transition">Agenda</a>
-      <span>&copy; 2026 Hurlingham.xyz</span>
+    <div class="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+      <a href="{% url 'core:home' %}" class="hover:text-slate-900 dark:hover:text-white transition">Buscador</a>
     </div>
   </div>
 </footer>

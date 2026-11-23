@@ -1,134 +1,36 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Plano Catastral & Urbano de Hurlingham (Vista Cenital 2D) | Hurlingham.xyz{% endblock %}
+{% block title %}Plano de Hurlingham (En preparación) | Hurlingham.xyz{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-  <!-- Header & Toolbar -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-    <div>
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-xs font-semibold mb-2 border border-amber-300 dark:border-amber-800">
-        <span>📐</span> Vista Cenital 2D Directa • Cartografía Catastral Oficial (2.170+ Manzanas Reales) • Escala 1:1 Conforme
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 font-serif">
-        Plano Catastral & Urbano de Hurlingham
-      </h1>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-        Vista ortogonal plana (desde arriba). Recorré cada manzana, avenida y vía de tren con exactitud cartográfica y geométrica real.
-      </p>
-    </div>
-
-    <!-- Map controls: Zoom & Reset -->
-    <div class="flex items-center gap-2">
-      <button onclick="if(posterMapInstance) posterMapInstance.zoomIn()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm text-lg transition" title="Acercar plano">
-        +
-      </button>
-      <button onclick="if(posterMapInstance) posterMapInstance.zoomOut()" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm text-lg transition" title="Alejar plano">
-        −
-      </button>
-      <button onclick="if(posterMapInstance) posterMapInstance.resetView()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm transition">
-        Centrar
-      </button>
-    </div>
+<div class="max-w-xl mx-auto px-4 py-20 sm:py-28 text-center select-none">
+  <div class="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-3xl mx-auto mb-5 shadow-sm border border-amber-200 dark:border-amber-800/60">
+    🗺️
+  </div>
+  
+  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-3">
+    <span>⏳</span> En preparación
   </div>
 
-  <!-- Filter Bar & Navigation Tip -->
-  <div class="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-4 flex-wrap">
-    
-    <!-- Filter Pills -->
-    <div class="flex items-center gap-1.5 flex-wrap">
-      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('all'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-sm transition">
-        🗺️ Todo el Plano
-      </button>
-      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('businesses'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
-        🛍️ Comercios Locales
-      </button>
-      <button onclick="if(posterMapInstance) { posterMapInstance.filterPins('messages'); updateActiveBtn(this); }" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition">
-        💬 Chinchetas de Vecinos
-      </button>
-    </div>
+  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3 font-serif">
+    Plano Catastral en Desarrollo
+  </h1>
 
-    <!-- Instruction Badge -->
-    <div class="text-xs text-amber-800 dark:text-amber-300 font-medium flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
-      <span>🔍</span> Arrastrá para recorrer el plano • Usá la rueda del mouse o los botones + / − para acercar
-    </div>
+  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-md mx-auto">
+    Estamos ajustando la cartografía y referencias urbanas de Hurlingham. Esta sección estará disponible próximamente cuando la visualización esté completa.
+  </p>
+
+  <div class="flex items-center justify-center gap-3">
+    <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition">
+      <span>🔍</span> Ir al Buscador
+    </a>
+    <a href="{% url 'directory:list' %}" class="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 transition">
+      <span>🛍️</span> Guía Comercial
+    </a>
   </div>
 
-  <!-- Artisanal Poster Container (Autonomous 1:1 Metric Conformal SVG, NO OSM/Google) -->
-  <div class="relative w-full">
-    <div id="hurlingham-poster-container"></div>
-  </div>
-
-  <!-- Activity & Legend Grid below Map -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-    
-    <!-- Column 1: Featured Landmarks in the Poster -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-      <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3 font-serif">
-        <span>🏛️</span> Hitos Ilustrados en el Plano
-      </h3>
-      <div class="space-y-3">
-        {% for l in landmarks %}
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
-            <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-200">{{ l.name }}</h4>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-medium">{{ l.get_landmark_type_display }}</span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ l.description }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <!-- Column 2 & 3: Recent Visitor Pins on the Poster -->
-    <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 font-serif">
-          <span>📌</span> Mensajes Clavados en el Barrio
-        </h3>
-        <span class="text-xs text-slate-500">Comunidad de Hurlingham</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {% for m in recent_messages %}
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-bold text-amber-700 dark:text-amber-400">{{ m.get_category_display }}</span>
-              <span class="text-slate-400">{{ m.created_at|date:"d/m/Y H:i" }}</span>
-            </div>
-            <p class="text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
-              "{{ m.message }}"
-            </p>
-          </div>
-          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-3 text-right">
-            — {{ m.author_name }}
-          </p>
-        </div>
-        {% empty %}
-        <p class="text-sm text-slate-500 py-4 col-span-2 text-center">Mensajes y recuerdos de vecinos de Hurlingham.</p>
-        {% endfor %}
-      </div>
-    </div>
-
-  </div>
-
+  <!-- Hidden placeholder to preserve template references during standby -->
+  <div id="hurlingham-poster-container" class="hidden"></div>
 </div>
-
-<script>
-function updateActiveBtn(activeBtn) {
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.remove('bg-amber-600', 'text-white');
-    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
-  });
-  activeBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
-  activeBtn.classList.add('bg-amber-600', 'text-white');
-}
-</script>
-{% endblock %}
-
-{% block extra_scripts %}
-<script src="{% static 'js/artisanal_poster.js' %}?v=cadastral_cenital_v3"></script>
-{% endblock %}
+{% endblock content %}

@@ -21,43 +21,27 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.stdout.write(self.style.NOTICE("🌱 Iniciando carga de datos detallados de Hurlingham..."))
 
-        # 1. Zonas / Barrios
+        # 1. Zonas del Partido (Las 3 zonas oficiales para todo el sitio)
         zones_data = [
             {
-                "name": "Hurlingham Centro",
-                "slug": "hurlingham-centro",
+                "name": "Hurlingham",
+                "slug": "hurlingham",
                 "locality": "hurlingham",
-                "description": "Centro comercial y cívico del partido, eje comercial de Av. Jauretche y Av. Roca.",
+                "description": "Centro cívico, comercial e histórico del partido. Ejes de Av. Jauretche, Av. Roca, UNAHUR y Hurlingham Club.",
                 "center_lat": Decimal("-34.588500"),
                 "center_lng": Decimal("-58.638500"),
             },
             {
-                "name": "Barrio Inglés",
-                "slug": "barrio-ingles",
-                "locality": "hurlingham",
-                "description": "Barrio histórico residencial fundado por ingenieros y empleados de ferrocarriles británicos.",
-                "center_lat": Decimal("-34.591000"),
-                "center_lng": Decimal("-58.641000"),
-            },
-            {
-                "name": "Parque Johnston",
-                "slug": "parque-johnston",
-                "locality": "hurlingham",
-                "description": "Zona residencial tranquila y arbolada en las inmediaciones del Hurlingham Club.",
-                "center_lat": Decimal("-34.596000"),
-                "center_lng": Decimal("-58.646000"),
-            },
-            {
-                "name": "Villa Tesei (Centro Comercial Av. Vergara)",
+                "name": "Villa Tesei",
                 "slug": "villa-tesei",
                 "locality": "tesei",
-                "description": "Gran polo industrial y comercial del partido sobre la Avenida Gobernador Vergara.",
+                "description": "Gran polo comercial, cultural e industrial del partido sobre la Avenida Gobernador Vergara y Centro Cultural Marechal.",
                 "center_lat": Decimal("-34.612000"),
                 "center_lng": Decimal("-58.634000"),
             },
             {
-                "name": "William Morris (Estación y Centro)",
-                "slug": "william-morris",
+                "name": "W. C. Morris",
+                "slug": "morris",
                 "locality": "morris",
                 "description": "Localidad obrera e histórica nacida alrededor del ferrocarril San Martín y Av. Villegas.",
                 "center_lat": Decimal("-34.577000"),
@@ -70,7 +54,7 @@ class Command(BaseCommand):
             obj, _ = Zone.objects.update_or_create(slug=z["slug"], defaults=z)
             zones_map[z["slug"]] = obj
 
-        self.stdout.write(self.style.SUCCESS(f"  ✓ {len(zones_data)} zonas y barrios cargados."))
+        self.stdout.write(self.style.SUCCESS(f"  ✓ {len(zones_data)} zonas cargadas (Hurlingham, Villa Tesei, W. C. Morris)."))
 
         # 2. Categorías
         cats_data = [
@@ -96,7 +80,7 @@ class Command(BaseCommand):
                 "name": "Hurlingham Club",
                 "slug": "hurlingham-club",
                 "landmark_type": "deporte",
-                "zone": zones_map["barrio-ingles"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Julio A. Roca 1411, Hurlingham",
                 "latitude": Decimal("-34.593600"),
                 "longitude": Decimal("-58.643800"),
@@ -109,7 +93,7 @@ class Command(BaseCommand):
                 "name": "Universidad Nacional de Hurlingham (UNAHUR)",
                 "slug": "unahur",
                 "landmark_type": "educacion",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Tte. Manuel Origone 151, Hurlingham",
                 "latitude": Decimal("-34.594800"),
                 "longitude": Decimal("-58.632200"),
@@ -122,7 +106,7 @@ class Command(BaseCommand):
                 "name": "Plaza John Ravenscroft",
                 "slug": "plaza-ravenscroft",
                 "landmark_type": "plaza",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Julio A. Roca y Gral. O'Higgins, Hurlingham",
                 "latitude": Decimal("-34.587800"),
                 "longitude": Decimal("-58.638900"),
@@ -135,7 +119,7 @@ class Command(BaseCommand):
                 "name": "Estación Hurlingham (Línea San Martín)",
                 "slug": "estacion-hurlingham-san-martin",
                 "landmark_type": "transporte",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Arturo Jauretche y Remedios de Escalada",
                 "latitude": Decimal("-34.588800"),
                 "longitude": Decimal("-58.637200"),
@@ -148,7 +132,7 @@ class Command(BaseCommand):
                 "name": "Estación Rubén Darío (Línea Urquiza)",
                 "slug": "estacion-ruben-dario-urquiza",
                 "landmark_type": "transporte",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Vergara y Crucero General Belgrano",
                 "latitude": Decimal("-34.583900"),
                 "longitude": Decimal("-58.636000"),
@@ -161,7 +145,7 @@ class Command(BaseCommand):
                 "name": "Estación William Morris (Línea San Martín)",
                 "slug": "estacion-william-morris",
                 "landmark_type": "transporte",
-                "zone": zones_map["william-morris"],
+                "zone": zones_map["morris"],
                 "address": "Av. Gral. Villegas y Potosí",
                 "latitude": Decimal("-34.576800"),
                 "longitude": Decimal("-58.657500"),
@@ -196,7 +180,7 @@ class Command(BaseCommand):
                 "name": "Facu Juárez Downes Pastelería",
                 "slug": "facu-pasteleria-artesanal",
                 "category": cats_map["cafe-pasteleria"],
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Jauretche y O'Higgins, Hurlingham",
                 "latitude": Decimal("-34.587500"),
                 "longitude": Decimal("-58.638200"),
@@ -215,7 +199,7 @@ class Command(BaseCommand):
                 "name": "Cervecería & Grill Ravenscroft",
                 "slug": "cerveceria-ravenscroft",
                 "category": cats_map["gastronomia"],
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Julio A. Roca 1230, Hurlingham",
                 "latitude": Decimal("-34.589200"),
                 "longitude": Decimal("-58.639800"),
@@ -233,7 +217,7 @@ class Command(BaseCommand):
                 "name": "Farmacia Central Jauretche",
                 "slug": "farmacia-central-jauretche",
                 "category": cats_map["salud"],
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "address": "Av. Arturo Jauretche 1150, Hurlingham",
                 "latitude": Decimal("-34.588100"),
                 "longitude": Decimal("-58.637000"),
@@ -250,7 +234,7 @@ class Command(BaseCommand):
                 "name": "Pizzería La Parada Morris",
                 "slug": "pizzeria-la-parada-morris",
                 "category": cats_map["gastronomia"],
-                "zone": zones_map["william-morris"],
+                "zone": zones_map["morris"],
                 "address": "Av. Villegas 2100, William Morris",
                 "latitude": Decimal("-34.577200"),
                 "longitude": Decimal("-58.657000"),
@@ -293,7 +277,7 @@ class Command(BaseCommand):
                 "message": "¡Acá en la Plaza Ravenscroft nos juntábamos todas las tardes después del cole en los 90 a tomar helado!",
                 "latitude": Decimal("-34.587900"),
                 "longitude": Decimal("-58.639100"),
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "is_approved": True,
             },
             {
@@ -302,7 +286,7 @@ class Command(BaseCommand):
                 "message": "Si pasan por Jauretche no dejen de probar las tortas de Facu, el Rogel es simplemente de otra galaxia.",
                 "latitude": Decimal("-34.587600"),
                 "longitude": Decimal("-58.638400"),
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "is_approved": True,
             },
             {
@@ -311,7 +295,7 @@ class Command(BaseCommand):
                 "message": "¡Primera graduada universitaria de mi familia gracias a la UNAHUR! Orgullo enorme por nuestra universidad pública.",
                 "latitude": Decimal("-34.594600"),
                 "longitude": Decimal("-58.632500"),
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "is_approved": True,
             },
             {
@@ -320,7 +304,7 @@ class Command(BaseCommand):
                 "message": "¡Aguante William Morris! El barrio con más corazón de zona oeste.",
                 "latitude": Decimal("-34.576500"),
                 "longitude": Decimal("-58.657800"),
-                "zone": zones_map["william-morris"],
+                "zone": zones_map["morris"],
                 "is_approved": True,
             },
         ]
@@ -341,13 +325,13 @@ class Command(BaseCommand):
             {
                 "title": "Feria de Productores y Artesanos Locales este fin de semana en Plaza Ravenscroft",
                 "slug": "feria-productores-artesanos-plaza-ravenscroft",
-                "summary": "Más de 40 emprendedores de Hurlingham, Morris y Tesei se reunirán con puestos de diseño, gastronomía típica, plantas y música acústica.",
+                "summary": "Más de 40 emprendedores de Hurlingham, Villa Tesei y W. C. Morris se reunirán con puestos de diseño, gastronomía típica, plantas y música acústica.",
                 "content": "Este sábado y domingo la tradicional Plaza John Ravenscroft de Hurlingham se vestirá de fiesta con una nueva edición de la Feria Comunitaria. Habrá espectáculos para chicos a partir de las 16 hs y cierre musical a las 20 hs. Entrada libre y gratuita para toda la familia.",
                 "source_name": "Cultura Hurlingham",
                 "published_at": now - timedelta(hours=5),
                 "is_published": True,
                 "is_event": True,
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
             },
             {
                 "title": "La UNAHUR inauguró nuevos laboratorios de biotecnología e investigación",
@@ -357,7 +341,7 @@ class Command(BaseCommand):
                 "source_name": "Prensa UNAHUR",
                 "published_at": now - timedelta(days=1),
                 "is_published": True,
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
             },
             {
                 "title": "Avanzan las obras de pavimentación y nuevas luminarias LED en William Morris",
@@ -367,7 +351,7 @@ class Command(BaseCommand):
                 "source_name": "Hurlingham Al Día",
                 "published_at": now - timedelta(days=2),
                 "is_published": True,
-                "zone": zones_map["william-morris"],
+                "zone": zones_map["morris"],
             },
         ]
 
@@ -386,7 +370,7 @@ class Command(BaseCommand):
                 "time_str": "16:00 a 21:00 hs",
                 "location_name": "Plaza Ravenscroft",
                 "address": "Av. Julio A. Roca y Gral. O'Higgins",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "price_type": "gratis",
                 "price_detail": "Entrada libre y gratuita",
                 "description": "Paseo de compras al aire libre, foodtrucks y música en vivo con bandas locales.",
@@ -414,7 +398,7 @@ class Command(BaseCommand):
                 "time_str": "10:00 a 13:00 hs",
                 "location_name": "UNAHUR (Sede Origone)",
                 "address": "Tte. Manuel Origone 151, Hurlingham",
-                "zone": zones_map["hurlingham-centro"],
+                "zone": zones_map["hurlingham"],
                 "price_type": "gratis",
                 "price_detail": "Gratuito con inscripción previa",
                 "description": "Capacitación práctica para armar huertas urbanas en balcones y jardines.",

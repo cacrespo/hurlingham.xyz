@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
@@ -12,9 +13,9 @@ def news_list(request):
     articles = NewsArticle.objects.filter(is_published=True).select_related("zone")
 
     if zone_slug:
-        articles = articles.filter(zone__slug=zone_slug)
+        articles = articles.filter(Q(zone__slug=zone_slug) | Q(zone__locality=zone_slug))
 
-    zones = Zone.objects.all()
+    zones = Zone.objects.all().order_by("id")
 
     context = {
         "articles": articles,

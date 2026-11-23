@@ -13,7 +13,7 @@
         Noticias de Hurlingham
       </h1>
       <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
-        Novedades comunitarias, obras y eventos de Hurlingham, Villa Tesei y William Morris.
+        Novedades comunitarias, obras y eventos de Hurlingham, Villa Tesei y W. C. Morris.
       </p>
     </div>
 
@@ -23,7 +23,7 @@
         Todas las zonas
       </a>
       {% for z in zones %}
-      <a href="?zona={{ z.slug }}" class="px-3 py-1.5 rounded-xl {% if selected_zone == z.slug %}bg-sky-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
+      <a href="?zona={{ z.slug }}" class="px-3 py-1.5 rounded-xl {% if selected_zone == z.slug or selected_zone == z.locality %}bg-sky-600 text-white{% else %}bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300{% endif %} transition">
         {{ z.name }}
       </a>
       {% endfor %}
@@ -53,7 +53,7 @@
         {% if n.zone %}
         <span class="text-[11px] text-slate-500 font-medium">📍 {{ n.zone.name }}</span>
         {% else %}
-        <span></span>
+        <span class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md">🌐 Todo el Distrito</span>
         {% endif %}
         <a href="{% url 'news:detail' n.slug %}" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
           Leer nota →

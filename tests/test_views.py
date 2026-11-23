@@ -18,8 +18,8 @@ def client():
 @pytest.fixture
 def sample_data(db):
     zone = Zone.objects.create(
-        name="Hurlingham Centro",
-        slug="hurlingham-centro",
+        name="Hurlingham",
+        slug="hurlingham",
         locality="hurlingham",
         center_lat=Decimal("-34.588500"),
         center_lng=Decimal("-58.638500"),
@@ -186,4 +186,98 @@ def test_google_search_views(client, sample_data):
     assert sugg_data["status"] == "success"
     assert len(sugg_data["suggestions"]) >= 1
     assert "Facu Juárez Downes" in sugg_data["suggestions"][0]["title"]
+
+
+@pytest.mark.django_db
+def test_submission_and_community_group(client, sample_data):
+    from apps.core.models import CommunitySubmission
+    from apps.directory.models import CommunityGroup, Tag
+
+    # 1. Test GET /sumar/
+    get_resp = client.get(reverse("core:submit"))
+    assert get_resp.status_code == 200
+    assert "Sumá tu espacio a Hurlingham.xyz" in get_resp.content.decode("utf-8")
+
+    # 2. Test POST /sumar/
+    post_payload = {
+        "submission_type": "grupo",
+        "title": "Club de Ajedrez Test",
+        "applicant_name": "Vecino Carlos",
+        "applicant_contact": "11 9999 8888",
+        "zone": str(sample_data["zone"].id),
+        "address": "Plaza Ravenscroft",
+        "description": "Juntadas de ajedrez los sábados",
+        "schedule_or_date": "Sábados 16 hs",
+        "tags_text": "ajedrez, plaza, juegos",
+    }
+    post_resp = client.post(reverse("core:submit"), data=post_payload)
+    assert post_resp.status_code == 200
+    assert "Propuesta enviada con éxito" in post_resp.content.decode("utf-8")
+    assert CommunitySubmission.objects.filter(title="Club de Ajedrez Test", status="pendiente").exists()
+
+    # 3. Test CommunityGroup & Tag Search
+    tag = Tag.objects.create(name="Ajedrez")
+    group = CommunityGroup.objects.create(
+        name="Juntadas de Ajedrez Hurlingham",
+        zone=sample_data["zone"],
+        meeting_place="Plaza Ravenscroft",
+        meeting_schedule="Sábados 16 hs",
+        description="Ajedrez para todos los niveles",
+        is_active=True,
+    )
+    group.tags.add(tag)
+
+    search_resp = client.get(reverse("core:search") + "?q=ajedrez")
+    assert search_resp.status_code == 200
+    search_html = search_resp.content.decode("utf-8")
+    assert "Juntadas de Ajedrez" in search_html
+    assert "Movida Vecinal" in search_html
+
+    # 4. Test Submitting a general News Article with External Source & Approval
+    news_payload = {
+        "submission_type": "noticia",
+        "title": "Nueva Tecnicatura en la UNAHUR",
+        "applicant_name": "Vecina Estudiante",
+        "applicant_contact": "11 4444 3333",
+        "zone": "general",
+        "source_name": "Diario Anticipos",
+        "source_url": "https://diarioanticipos.com/unahur-carrera",
+        "description": "Se abre la inscripción para la nueva tecnicatura en biotecnología.",
+        "tags_text": "unahur, educacion, ciencia",
+    }
+    news_resp = client.post(reverse("core:submit"), data=news_payload)
+    assert news_resp.status_code == 200
+    assert "Propuesta enviada con éxito" in news_resp.content.decode("utf-8")
+    
+    sub = CommunitySubmission.objects.get(title="Nueva Tecnicatura en la UNAHUR")
+    assert sub.source_name == "Diario Anticipos"
+    assert sub.source_url == "https://diarioanticipos.com/unahur-carrera"
+    assert sub.zone is None  # "general" maps to None for district-wide news
+
+    # Moderation approval
+    from django.contrib.admin.sites import AdminSite
+
+    from apps.core.admin import CommunitySubmissionAdmin
+    admin_instance = CommunitySubmissionAdmin(CommunitySubmission, AdminSite())
+    admin_instance.approve_and_publish(None, CommunitySubmission.objects.filter(id=sub.id))
+
+    approved_sub = CommunitySubmission.objects.get(id=sub.id)
+    assert approved_sub.status == "aprobado"
+
+    art = NewsArticle.objects.get(title="Nueva Tecnicatura en la UNAHUR")
+    assert art.source_name == "Diario Anticipos"
+    assert art.source_url == "https://diarioanticipos.com/unahur-carrera"
+    assert art.zone is None
+
+    # Check that it renders in the news list with "Todo el Distrito"
+    list_resp = client.get(reverse("news:list"))
+    assert "Todo el Distrito" in list_resp.content.decode("utf-8")
+    assert "Nueva Tecnicatura" in list_resp.content.decode("utf-8")
+
+    # Check detail page has source link
+    detail_resp = client.get(reverse("news:detail", kwargs={"slug": art.slug}))
+    detail_html = detail_resp.content.decode("utf-8")
+    assert "Visitar sitio fuente" in detail_html
+    assert "https://diarioanticipos.com/unahur-carrera" in detail_html
+
 

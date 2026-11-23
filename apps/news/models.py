@@ -22,6 +22,7 @@ class NewsArticle(models.Model):
     is_published = models.BooleanField("Publicado / Visible", default=True)
     is_crawled = models.BooleanField("Extraído por Crawler IA", default=False)
     is_event = models.BooleanField("¿Contiene Evento / Actividad?", default=False)
+    tags = models.ManyToManyField("directory.Tag", blank=True, related_name="news_articles", verbose_name="Etiquetas / Tags")
     
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -63,6 +64,7 @@ class ActivityEvent(models.Model):
     description = models.TextField("Descripción de la Actividad")
     organizer = models.CharField("Organizador / Responsable", max_length=120, blank=True)
     link_url = models.URLField("Enlace de Inscripción o Info", blank=True)
+    tags = models.ManyToManyField("directory.Tag", blank=True, related_name="events", verbose_name="Etiquetas / Tags")
     
     is_published = models.BooleanField("Publicado / Visible", default=True)
     created_at = models.DateTimeField(auto_now_add=True)

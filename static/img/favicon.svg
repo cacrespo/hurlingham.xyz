@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  
+  <!-- Squircle Base -->
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)" />
+  
+  <!-- Location Pin / Search Glyph -->
+  <g filter="url(#shadow)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pin Head / Search Ring -->
+    <circle cx="32" cy="27" r="13" stroke-width="4.5" fill="#ffffff" fill-opacity="0.12"/>
+    <!-- Center Dot / Focal Point -->
+    <circle cx="32" cy="27" r="4.5" fill="#ffffff" stroke="none"/>
+    <!-- Pin Tip / Search Handle pointing down-right -->
+    <path d="M41.5 36.5 L50 45" stroke-width="5" />
+    <!-- Pin point downwards accent -->
+    <path d="M32 40 L32 44" stroke-width="3.5" opacity="0.7"/>
+  </g>
+</svg>

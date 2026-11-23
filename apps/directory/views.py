@@ -17,7 +17,7 @@ def directory_list(request):
     if category_slug:
         businesses = businesses.filter(category__slug=category_slug)
     if zone_slug:
-        businesses = businesses.filter(zone__slug=zone_slug)
+        businesses = businesses.filter(Q(zone__slug=zone_slug) | Q(zone__locality=zone_slug))
     if only_delivery:
         businesses = businesses.filter(has_delivery=True)
     if query:
@@ -28,7 +28,7 @@ def directory_list(request):
         )
 
     categories = Category.objects.all()
-    zones = Zone.objects.all()
+    zones = Zone.objects.all().order_by("id")
 
     context = {
         "businesses": businesses,

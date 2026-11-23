@@ -1,0 +1,656 @@
+{% extends "base.html" %}
+
+{% block title %}Sumar al Portal | Hurlingham.xyz{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  
+  {% if success %}
+  <!-- Success Confirmation Screen -->
+  <div class="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/80 rounded-3xl p-6 sm:p-10 text-center shadow-lg animate-in fade-in zoom-in duration-200">
+    <div class="w-16 h-16 rounded-3xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-5 shadow-sm">
+      🎉
+    </div>
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-3">
+      ¡Propuesta enviada con éxito!
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3 font-serif">
+      Gracias por ser parte de Hurlingham.xyz
+    </h2>
+    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto leading-relaxed mb-8">
+      Recibimos los datos correctamente. Los revisaremos en breve para que queden publicados y disponibles en el buscador y portal de todos los vecinos.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="{% url 'core:home' %}" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+        <span>🔍</span> Ir al Buscador
+      </a>
+      <a href="{% url 'core:submit' %}" class="w-full sm:w-auto bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold px-6 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 transition flex items-center justify-center gap-2">
+        <span>➕</span> Enviar otra propuesta
+      </a>
+    </div>
+  </div>
+
+  {% else %}
+
+  <!-- Submission Form Header -->
+  <div class="text-center mb-8 sm:mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-3 border border-emerald-200 dark:border-emerald-800">
+      <span>✨</span> Espacio Abierto a la Comunidad
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-serif">
+      Sumá tu espacio a Hurlingham.xyz
+    </h1>
+    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-2 leading-relaxed">
+      Sumá tu comercio, emprendimiento, servicio profesional, movida vecinal, evento de agenda o noticia barrial al portal y buscador local.
+    </p>
+  </div>
+
+  <!-- Form Card -->
+  <form method="POST" id="submission-form" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+    {% csrf_token %}
+
+    <!-- 1. Tipo de Propuesta (Radio Buttons Selector) -->
+    <div>
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
+        1. ¿Qué querés sumar?
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
+        
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="comercio" checked class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">🛍️ Comercio</div>
+            <div class="text-[11px] text-slate-500">Local o negocio a la calle</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="emprendimiento" class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">💡 Emprendimiento</div>
+            <div class="text-[11px] text-slate-500">Artesanal o venta online</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="profesional" class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">💼 Profesional / Oficio</div>
+            <div class="text-[11px] text-slate-500">Servicios o a domicilio</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="grupo" class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">♟️ Movida Vecinal</div>
+            <div class="text-[11px] text-slate-500">Ajedrez, running, club barrial</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="evento" class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">📅 Evento de Agenda</div>
+            <div class="text-[11px] text-slate-500">Peña, feria, recital, taller</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
+          <input type="radio" name="submission_type" value="noticia" class="text-emerald-600 focus:ring-emerald-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">📰 Noticia o Novedad</div>
+            <div class="text-[11px] text-slate-500">Info o aviso comunitario</div>
+          </div>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- 2. Datos Principales Adaptables -->
+    <div class="border-t border-slate-100 dark:border-slate-800 pt-5 space-y-4">
+      
+      <!-- Fila 1: Título y Localidad -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label id="title-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Nombre del Comercio o Local <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            name="title" 
+            id="title-input"
+            required
+            placeholder="Ej: Pizzería El Trébol / Ferretería San Juan"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <div>
+          <label id="zone-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Localidad / Barrio <span id="zone-required-star" class="text-red-500">*</span>
+          </label>
+          <select 
+            name="zone" 
+            id="zone-select"
+            required
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+            <option value="" id="zone-opt-empty">Seleccionar localidad...</option>
+            <option value="general" id="zone-opt-general">🌐 Todo el Partido / General (no exclusiva)</option>
+            {% for z in zones %}
+            <option value="{{ z.id }}">{{ z.name }}</option>
+            {% endfor %}
+          </select>
+          <p id="zone-help-text" class="text-[11px] text-slate-400 mt-1">Obligatorio: seleccioná la localidad física.</p>
+        </div>
+      </div>
+
+      <!-- SECCIÓN EXCLUSIVA NOTICIAS: Fuente / Diario y Enlace Externo -->
+      <div id="section-noticia-fuente" class="hidden bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/80 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+          <span>🔗</span> Fuente y Enlace a la Noticia Original
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Medio, Diario o Fuente
+            </label>
+            <input 
+              type="text" 
+              name="source_name" 
+              placeholder="Ej: Diario Anticipos, La Ciudad Web, UNAHUR"
+              class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+            >
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Link directo a la nota (URL)
+            </label>
+            <input 
+              type="url" 
+              name="source_url" 
+              placeholder="https://diarioanticipos.com/noticia-hurlingham..."
+              class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+            >
+          </div>
+        </div>
+        <p class="text-[11px] text-sky-700/80 dark:text-sky-400">
+          Si la noticia fue publicada en un diario, portal zonal o red oficial, pegá el enlace para que los vecinos puedan leer la nota completa original.
+        </p>
+      </div>
+
+      <!-- SECCIÓN EXCLUSIVA EVENTOS: Fecha, Horario y Entrada -->
+      <div id="section-evento-detalles" class="hidden bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+          <span>📅</span> Fecha, Horario y Acceso
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Fecha del Evento <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="date" 
+              name="event_date" 
+              id="event-date-input"
+              class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            >
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Horario de inicio / Duración
+            </label>
+            <input 
+              type="text" 
+              name="schedule_or_date" 
+              id="event-schedule-input"
+              placeholder="Ej: 19:30 hs / De 16 a 21 hs"
+              class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            >
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Costo de entrada
+            </label>
+            <input 
+              type="text" 
+              name="price_info" 
+              placeholder="Ej: Libre y gratuito / Bono $2000"
+              class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Rubro y Dirección física -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <!-- Rubro / Especialidad -->
+        <div id="section-rubro">
+          <label id="category-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Rubro o Giro Comercial
+          </label>
+          <input 
+            type="text" 
+            name="category_text" 
+            id="category-input"
+            placeholder="Ej: Gastronomía, Indumentaria, Ferretería"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <!-- Dirección / Sede / Punto de Encuentro -->
+        <div id="section-direccion">
+          <label id="address-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Dirección exacta del local <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            name="address" 
+            id="address-input"
+            placeholder="Ej: Av. Jauretche 1024"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+      </div>
+
+      <!-- Horarios de atención (Comercio / Grupo) -->
+      <div id="section-horarios">
+        <label id="schedule-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          Días y horarios de atención
+        </label>
+        <input 
+          type="text" 
+          name="schedule_or_date" 
+          id="commerce-schedule-input"
+          placeholder="Ej: Lun a Sáb 9 a 13 y 16 a 20 hs / Domingos cerrado"
+          class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+        >
+      </div>
+
+      <!-- Descripción principal -->
+      <div>
+        <label id="description-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          Descripción del comercio <span class="text-red-500">*</span>
+        </label>
+        <textarea 
+          name="description" 
+          id="description-input"
+          rows="3" 
+          required
+          placeholder="Contanos qué productos ofrecen, especialidades de la casa, promociones, etc."
+          class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+        ></textarea>
+      </div>
+
+    </div>
+
+    <!-- 3. Contacto & Redes (Público) -->
+    <div id="section-contacto-publico" class="border-t border-slate-100 dark:border-slate-800 pt-5 space-y-4">
+      <div id="contact-public-title" class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+        Contacto y Redes (para que los vecinos se comuniquen)
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div id="col-whatsapp">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            WhatsApp Público
+          </label>
+          <input 
+            type="text" 
+            name="whatsapp" 
+            placeholder="Ej: 11 5555 1234"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <div id="col-instagram">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Instagram (sin @)
+          </label>
+          <input 
+            type="text" 
+            name="instagram" 
+            placeholder="Ej: mi_comercio_hurlingham"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <div id="col-website">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Sitio Web o Catálogo Online
+          </label>
+          <input 
+            type="url" 
+            name="website_url" 
+            placeholder="https://..."
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tags / Palabras Clave -->
+    <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
+      <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+        Etiquetas / Palabras clave para el buscador
+      </label>
+      <input 
+        type="text" 
+        name="tags_text" 
+        id="tags-input"
+        placeholder="Ej: pizza, delivery, sin tacc, cafe, electricista, unahur"
+        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+      >
+      <p class="text-[11px] text-slate-400 mt-1">Separá las palabras clave con coma.</p>
+    </div>
+
+    <!-- 5. Tus Datos de Contacto (Para verificación interna) -->
+    <div class="border-t border-slate-100 dark:border-slate-800 pt-5 space-y-4 bg-slate-50 dark:bg-slate-800/40 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 sm:p-8 rounded-b-3xl">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+        Tus Datos de Contacto (Uso interno para coordinar)
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Tu Nombre y Apellido <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            name="applicant_name" 
+            required
+            placeholder="Ej: Juan Pérez"
+            class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Tu WhatsApp o Teléfono personal <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            name="applicant_contact" 
+            required
+            placeholder="Ej: 11 1234 5678"
+            class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          >
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-500 max-w-sm text-center sm:text-left">
+          Al enviar, revisaremos los datos y nos contactaremos si hace falta para confirmar la publicación en Hurlingham.xyz.
+        </p>
+
+        <button 
+          type="submit" 
+          class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-8 py-3 rounded-xl shadow-md shadow-emerald-600/25 transition flex items-center justify-center gap-2"
+        >
+          <span>🚀</span> Enviar Propuesta
+        </button>
+      </div>
+    </div>
+
+  </form>
+  {% endif %}
+
+</div>
+
+<!-- JavaScript para adaptación dinámica de campos según tipo -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const radioButtons = document.querySelectorAll('input[name="submission_type"]');
+  const titleLabel = document.getElementById('title-label');
+  const titleInput = document.getElementById('title-input');
+  
+  const zoneSelect = document.getElementById('zone-select');
+  const zoneOptGeneral = document.getElementById('zone-opt-general');
+  const zoneRequiredStar = document.getElementById('zone-required-star');
+  const zoneHelpText = document.getElementById('zone-help-text');
+
+  const secNoticiaFuente = document.getElementById('section-noticia-fuente');
+  const secEventoDetalles = document.getElementById('section-evento-detalles');
+  const eventDateInput = document.getElementById('event-date-input');
+
+  const secRubro = document.getElementById('section-rubro');
+  const categoryLabel = document.getElementById('category-label');
+  const categoryInput = document.getElementById('category-input');
+
+  const secDireccion = document.getElementById('section-direccion');
+  const addressLabel = document.getElementById('address-label');
+  const addressInput = document.getElementById('address-input');
+
+  const secHorarios = document.getElementById('section-horarios');
+  const scheduleLabel = document.getElementById('schedule-label');
+  const commerceScheduleInput = document.getElementById('commerce-schedule-input');
+
+  const descriptionLabel = document.getElementById('description-label');
+  const descriptionInput = document.getElementById('description-input');
+
+  const secContactoPublico = document.getElementById('section-contacto-publico');
+  const contactPublicTitle = document.getElementById('contact-public-title');
+  const colWhatsapp = document.getElementById('col-whatsapp');
+  const tagsInput = document.getElementById('tags-input');
+
+  function updateFormFields(type) {
+    // 1. Resetear inputs de eventos y deshabilitar/habilitar según corresponda
+    if (eventDateInput) {
+      eventDateInput.required = (type === 'evento');
+    }
+
+    // 2. Comportamiento de Localidad
+    if (type === 'evento' || type === 'grupo' || type === 'comercio') {
+      // Localidad OBLIGATORIA entre las 3 puntuales (Hurlingham, Villa Tesei, W. C. Morris)
+      // NO se permite 'Todo el partido'
+      zoneOptGeneral.hidden = true;
+      zoneOptGeneral.disabled = true;
+      if (zoneSelect.value === 'general') {
+        zoneSelect.value = '';
+      }
+      zoneSelect.required = true;
+      zoneRequiredStar.classList.remove('hidden');
+
+      if (type === 'evento') {
+        zoneHelpText.textContent = 'Obligatorio: seleccioná en qué localidad física se realiza el evento.';
+      } else if (type === 'grupo') {
+        zoneHelpText.textContent = 'Obligatorio: seleccioná en qué localidad se reúne el grupo.';
+      } else {
+        zoneHelpText.textContent = 'Obligatorio: seleccioná en qué localidad está el local a la calle.';
+      }
+    } else if (type === 'noticia') {
+      // Noticia: Localidad flexible (puede ser Todo el Partido o puntual)
+      zoneOptGeneral.hidden = false;
+      zoneOptGeneral.disabled = false;
+      zoneOptGeneral.textContent = '🌐 Todo el Partido / General (no exclusiva)';
+      zoneSelect.required = false;
+      zoneRequiredStar.classList.add('hidden');
+      if (!zoneSelect.value) {
+        zoneSelect.value = 'general';
+      }
+      zoneHelpText.textContent = 'Podés elegir Todo el Partido si es de interés general, o una localidad puntual.';
+    } else if (type === 'profesional') {
+      // Profesional: Localidad flexible (base o distrital)
+      zoneOptGeneral.hidden = false;
+      zoneOptGeneral.disabled = false;
+      zoneOptGeneral.textContent = '🌐 A domicilio en todo el partido';
+      zoneSelect.required = false;
+      zoneRequiredStar.classList.add('hidden');
+      zoneHelpText.textContent = 'Elegí tu localidad base o cobertura a domicilio en todo el distrito.';
+    } else if (type === 'emprendimiento') {
+      // Emprendimiento: Localidad flexible (base o envíos distritales)
+      zoneOptGeneral.hidden = false;
+      zoneOptGeneral.disabled = false;
+      zoneOptGeneral.textContent = '🌐 Envíos a todo el partido';
+      zoneSelect.required = false;
+      zoneRequiredStar.classList.add('hidden');
+      zoneHelpText.textContent = 'Elegí tu punto de retiro o envíos a todo Hurlingham.';
+    }
+
+    // 3. Secciones específicas y textos contextuales
+    if (type === 'noticia') {
+      titleLabel.innerHTML = 'Título de la Noticia o Novedad <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Apertura de inscripciones en UNAHUR / Obras en Av. Vergara';
+
+      secNoticiaFuente.classList.remove('hidden');
+      secEventoDetalles.classList.add('hidden');
+      secRubro.classList.add('hidden');
+      secDireccion.classList.add('hidden');
+      secHorarios.classList.add('hidden');
+      secContactoPublico.classList.add('hidden');
+
+      descriptionLabel.innerHTML = 'Desarrollo o Resumen de la Noticia <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos brevemente qué pasó o de qué trata la novedad, fechas clave y a quiénes involucra...';
+      tagsInput.placeholder = 'Ej: educacion, obras, unahur, transito, salud';
+
+    } else if (type === 'evento') {
+      titleLabel.innerHTML = 'Nombre del Evento o Actividad <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Peña Folklórica Barrial / Festival de Jazz en Hurlingham';
+
+      secNoticiaFuente.classList.add('hidden');
+      secEventoDetalles.classList.remove('hidden');
+      secRubro.classList.add('hidden');
+
+      secDireccion.classList.remove('hidden');
+      addressLabel.innerHTML = 'Lugar / Espacio del evento <span class="text-red-500">*</span>';
+      addressInput.placeholder = 'Ej: Plaza Ravenscroft / Centro Leopoldo Marechal, Vergara 2396';
+      addressInput.required = true;
+
+      secHorarios.classList.add('hidden'); // Horario ya está dentro de secEventoDetalles
+
+      secContactoPublico.classList.remove('hidden');
+      contactPublicTitle.textContent = 'Redes o Enlace para más información';
+      colWhatsapp.classList.add('hidden');
+
+      descriptionLabel.innerHTML = 'Detalles del Evento <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos de qué trata la actividad, artistas o participantes, cómo sumarse...';
+      tagsInput.placeholder = 'Ej: musica, recital, teatro, feria, peña, gratis';
+
+    } else if (type === 'grupo') {
+      titleLabel.innerHTML = 'Nombre de la Movida o Grupo <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Club de Ajedrez Jauretche / Hurlingham Running Team';
+
+      secNoticiaFuente.classList.add('hidden');
+      secEventoDetalles.classList.add('hidden');
+      secRubro.classList.add('hidden');
+
+      secDireccion.classList.remove('hidden');
+      addressLabel.innerHTML = 'Punto de Encuentro habitual <span class="text-red-500">*</span>';
+      addressInput.placeholder = 'Ej: Plaza Ravenscroft / Biblioteca Popular / Bar La Cabaña';
+      addressInput.required = true;
+
+      secHorarios.classList.remove('hidden');
+      scheduleLabel.innerHTML = 'Días y horarios de juntada <span class="text-red-500">*</span>';
+      commerceScheduleInput.placeholder = 'Ej: Sábados de 16 a 18 hs / Todos los martes 19 hs';
+
+      secContactoPublico.classList.remove('hidden');
+      contactPublicTitle.textContent = 'Contacto del Coordinador / Grupo para sumarse';
+      colWhatsapp.classList.remove('hidden');
+
+      descriptionLabel.innerHTML = '¿De qué se trata la movida? <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos cómo participar, si hay que llevar materiales, nivel requerido (principiante/avanzado)...';
+      tagsInput.placeholder = 'Ej: ajedrez, running, lectura, juegos, deporte';
+
+    } else if (type === 'comercio') {
+      titleLabel.innerHTML = 'Nombre del Comercio o Negocio <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Pizzería El Trébol / Ferretería San Juan';
+
+      secNoticiaFuente.classList.add('hidden');
+      secEventoDetalles.classList.add('hidden');
+
+      secRubro.classList.remove('hidden');
+      categoryLabel.textContent = 'Rubro o Giro Comercial';
+      categoryInput.placeholder = 'Ej: Gastronomía, Indumentaria, Ferretería, Farmacia';
+
+      secDireccion.classList.remove('hidden');
+      addressLabel.innerHTML = 'Dirección exacta del local <span class="text-red-500">*</span>';
+      addressInput.placeholder = 'Ej: Av. Jauretche 1024';
+      addressInput.required = true;
+
+      secHorarios.classList.remove('hidden');
+      scheduleLabel.textContent = 'Días y horarios de atención';
+      commerceScheduleInput.placeholder = 'Ej: Lun a Sáb 9 a 13 y 16 a 20 hs / Domingos cerrado';
+
+      secContactoPublico.classList.remove('hidden');
+      contactPublicTitle.textContent = 'Contacto y Redes (para clientes y pedidos)';
+      colWhatsapp.classList.remove('hidden');
+
+      descriptionLabel.innerHTML = 'Descripción del Comercio <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos qué productos ofrecen, especialidades de la casa, promociones, formas de pago...';
+      tagsInput.placeholder = 'Ej: pizza, empanadas, delivery, sin tacc, cafe';
+
+    } else if (type === 'emprendimiento') {
+      titleLabel.innerHTML = 'Nombre del Emprendimiento <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Pastelería Dulce Hurlingham / Tejidos del Sol';
+
+      secNoticiaFuente.classList.add('hidden');
+      secEventoDetalles.classList.add('hidden');
+
+      secRubro.classList.remove('hidden');
+      categoryLabel.textContent = '¿Qué producís o vendés?';
+      categoryInput.placeholder = 'Ej: Pastelería artesanal, Cerámica, Cuadros, Velas de soja';
+
+      secDireccion.classList.remove('hidden');
+      addressLabel.innerHTML = 'Punto de retiro o zona de entrega (opcional)';
+      addressInput.placeholder = 'Ej: Punto de retiro cerca de Av. Roca / Solo envíos a domicilio';
+      addressInput.required = false;
+
+      secHorarios.classList.add('hidden');
+
+      secContactoPublico.classList.remove('hidden');
+      contactPublicTitle.textContent = 'WhatsApp y Catálogo / Redes';
+      colWhatsapp.classList.remove('hidden');
+
+      descriptionLabel.innerHTML = 'Descripción del Emprendimiento <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos cómo nació el proyecto, qué elaborás, cómo encargar o comprar...';
+      tagsInput.placeholder = 'Ej: tortas, artesanal, regalos, delivery';
+
+    } else if (type === 'profesional') {
+      titleLabel.innerHTML = 'Nombre Profesional o del Servicio <span class="text-red-500">*</span>';
+      titleInput.placeholder = 'Ej: Electricista Matriculado Juan / Dra. Laura Gómez (Abogada)';
+
+      secNoticiaFuente.classList.add('hidden');
+      secEventoDetalles.classList.add('hidden');
+
+      secRubro.classList.remove('hidden');
+      categoryLabel.textContent = 'Profesión u Oficio';
+      categoryInput.placeholder = 'Ej: Electricista matriculado, Gasista, Plomero, Abogada, Psicólogo';
+
+      secDireccion.classList.remove('hidden');
+      addressLabel.innerHTML = 'Dirección de atención o modalidad (opcional)';
+      addressInput.placeholder = 'Ej: Consultorio en Jauretche 800 / A domicilio en todo el distrito';
+      addressInput.required = false;
+
+      secHorarios.classList.remove('hidden');
+      scheduleLabel.textContent = 'Días y horarios de consulta / atención';
+      commerceScheduleInput.placeholder = 'Ej: Lun a Vie 9 a 18 hs / Urgencias 24 hs';
+
+      secContactoPublico.classList.remove('hidden');
+      contactPublicTitle.textContent = 'WhatsApp y Contacto para Consultas';
+      colWhatsapp.classList.remove('hidden');
+
+      descriptionLabel.innerHTML = 'Detalles del Servicio <span class="text-red-500">*</span>';
+      descriptionInput.placeholder = 'Contanos tu experiencia, áreas de cobertura, si hacés presupuestos sin cargo...';
+      tagsInput.placeholder = 'Ej: electricista, matriculado, urgencias, gasista, planos';
+    }
+  }
+
+  // Escuchar cambios de selección
+  radioButtons.forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.checked) {
+        updateFormFields(this.value);
+      }
+    });
+  });
+
+  // Ejecutar al cargar la página
+  const checkedRadio = document.querySelector('input[name="submission_type"]:checked');
+  if (checkedRadio) {
+    updateFormFields(checkedRadio.value);
+  }
+});
+</script>
+{% endblock content %}

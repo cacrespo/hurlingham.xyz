@@ -40,7 +40,7 @@ class ArtisanalPosterMap {
 
   init() {
     this.container.innerHTML = '';
-    this.container.className = 'relative w-full h-[750px] overflow-hidden select-none bg-[#fcf9f2] rounded-3xl border-4 border-[#3e2714]/80 shadow-2xl';
+    this.container.className = 'relative w-full h-[460px] sm:h-[600px] md:h-[750px] overflow-hidden select-none bg-[#fcf9f2] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#3e2714]/80 shadow-2xl touch-none';
 
     this.viewport = document.createElement('div');
     this.viewport.className = 'absolute top-0 left-0 w-full h-full cursor-grab active:cursor-grabbing origin-top-left';
@@ -215,7 +215,7 @@ class ArtisanalPosterMap {
   }
 
   setupEvents() {
-    // 1. Arrastre del mapa (Pan)
+    // 1. Arrastre del mapa (Pan con Mouse)
     this.container.addEventListener('mousedown', (e) => {
       if (e.target.closest('#poster-popup')) return;
       this.isDragging = true;
@@ -253,6 +253,70 @@ class ArtisanalPosterMap {
       const pop = document.getElementById('poster-popup');
       if (pop) pop.remove();
     }, { passive: false });
+
+    // 3. Soporte Táctil Completo para Mobile (Touch Pan y Pinch-to-Zoom)
+    let initialPinchDist = null;
+    let initialPinchScale = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    this.container.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#poster-popup')) return;
+      if (e.touches.length === 1) {
+        this.isDragging = true;
+        touchStartX = e.touches[0].clientX - this.panX;
+        touchStartY = e.touches[0].clientY - this.panY;
+      } else if (e.touches.length === 2) {
+        this.isDragging = false;
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialPinchScale = this.scale;
+      }
+    }, { passive: true });
+
+    this.container.addEventListener('touchmove', (e) => {
+      if (e.target.closest('#poster-popup')) return;
+      e.preventDefault(); // Evita scroll nativo de la pantalla al interactuar con el plano
+
+      if (e.touches.length === 1 && this.isDragging) {
+        this.panX = e.touches[0].clientX - touchStartX;
+        this.panY = e.touches[0].clientY - touchStartY;
+        this.updateTransform();
+        const pop = document.getElementById('poster-popup');
+        if (pop) pop.remove();
+      } else if (e.touches.length === 2 && initialPinchDist && initialPinchScale) {
+        const currentDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const factor = currentDist / initialPinchDist;
+        const newScale = Math.min(Math.max(initialPinchScale * factor, 0.15), 1.8);
+
+        const rect = this.container.getBoundingClientRect();
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+
+        this.panX = midX - (midX - this.panX) * (newScale / this.scale);
+        this.panY = midY - (midY - this.panY) * (newScale / this.scale);
+        this.scale = newScale;
+        this.updateTransform();
+      }
+    }, { passive: false });
+
+    this.container.addEventListener('touchend', (e) => {
+      if (e.touches.length === 0) {
+        this.isDragging = false;
+        initialPinchDist = null;
+      } else if (e.touches.length === 1) {
+        // Vuelve de pinch a drag con el dedo restante
+        touchStartX = e.touches[0].clientX - this.panX;
+        touchStartY = e.touches[0].clientY - this.panY;
+        this.isDragging = true;
+        initialPinchDist = null;
+      }
+    });
 
     // NOTA: El evento de clic para abrir el modal de crear mensaje fue retirado
     // según instrucción del usuario ("eso de hacer click quitalo por ahora").

@@ -9,7 +9,8 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
-from apps.directory.models import Business, Category, Zone
+from apps.core.models import CommunitySubmission
+from apps.directory.models import Business, Category, CommunityGroup, Tag, Zone
 from apps.map_hub.models import Landmark, MapMessage
 from apps.news.models import ActivityEvent, NewsArticle
 
@@ -92,9 +93,9 @@ def search_view(request):
         norm_query = strip_accents(query)
         norm_words = norm_query.split()
 
-        # 1. BUSCAR EN COMERCIOS (Business)
+        # 1. BUSCAR EN COMERCIOS, EMPRENDIMIENTOS Y PROFESIONALES (Business)
         if tipo in ("todos", "comercios"):
-            b_candidates = Business.objects.filter(is_active=True).select_related("category", "zone")
+            b_candidates = Business.objects.filter(is_active=True).select_related("category", "zone").prefetch_related("tags")
             if zona_slug:
                 b_candidates = b_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
 
@@ -103,6 +104,7 @@ def search_view(request):
                 b_norm_desc = strip_accents(b.description)
                 b_norm_addr = strip_accents(b.address)
                 b_norm_cat = strip_accents(b.category.name if b.category else "")
+                b_norm_tags = [strip_accents(t.name) for t in b.tags.all()]
 
                 # Evaluar coincidencia
                 match = False
@@ -122,6 +124,14 @@ def search_view(request):
                     match = True
                     score += 25
 
+                # Coincidencia por Tags (#sin tacc, #abogado, #electricista, etc.)
+                if any(norm_query in t for t in b_norm_tags):
+                    match = True
+                    score += 50
+                elif any(any(w in t for t in b_norm_tags) for w in norm_words):
+                    match = True
+                    score += 30
+
                 if norm_query in b_norm_desc or any(w in b_norm_desc for w in norm_words):
                     match = True
                     score += 20
@@ -134,21 +144,29 @@ def search_view(request):
                     score += 10
 
                 if match:
+                    entity_labels = {
+                        "comercio": ("Comercio Local", "🛍️", "emerald"),
+                        "emprendimiento": ("Emprendimiento Local", "💡", "amber"),
+                        "profesional": ("Profesional u Oficio", "💼", "sky"),
+                    }
+                    type_disp, icon_disp, badge_col = entity_labels.get(b.entity_type, ("Comercio Local", "🛍️", "emerald"))
+
                     results.append({
                         "score": score,
                         "type": "comercio",
-                        "type_display": "Comercio Local",
-                        "badge_color": "emerald",
-                        "icon": "🛍️",
+                        "type_display": type_disp,
+                        "badge_color": badge_col,
+                        "icon": icon_disp,
                         "title": b.name,
                         "url": reverse("directory:detail", kwargs={"slug": b.slug}),
                         "breadcrumb": f"hurlingham.xyz › guia › {b.slug}",
-                        "description": b.description or f"Comercio local en Hurlingham. Rubro: {b.category.name if b.category else 'General'}.",
+                        "description": b.description or f"{type_disp} en Hurlingham. Rubro: {b.category.name if b.category else 'General'}.",
                         "address": b.address,
                         "zone": b.zone.name if b.zone else "Hurlingham",
                         "hours": b.hours_text,
                         "whatsapp_url": b.whatsapp_url,
                         "subsite_url": b.subsite_url,
+                        "tags": list(b.tags.all()[:4]),
                         "item": b,
                     })
 
@@ -278,11 +296,82 @@ def search_view(request):
                         "item": ev,
                     })
 
+        # 5. BUSCAR EN MOVIDAS Y GRUPOS COMUNITARIOS (CommunityGroup)
+        if tipo in ("todos", "comunidad", "actividades"):
+            g_candidates = CommunityGroup.objects.filter(is_active=True).select_related("zone").prefetch_related("tags")
+            if zona_slug:
+                g_candidates = g_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
+
+            for g in g_candidates:
+                g_norm_name = strip_accents(g.name)
+                g_norm_desc = strip_accents(g.description)
+                g_norm_place = strip_accents(g.meeting_place)
+                g_norm_tags = [strip_accents(t.name) for t in g.tags.all()]
+
+                match = False
+                score = 0
+
+                if norm_query in g_norm_name:
+                    match = True
+                    score += 85 if norm_query == g_norm_name else 55
+                elif any(w in g_norm_name for w in norm_words):
+                    match = True
+                    score += 35
+
+                if any(norm_query in t for t in g_norm_tags):
+                    match = True
+                    score += 50
+                elif any(any(w in t for t in g_norm_tags) for w in norm_words):
+                    match = True
+                    score += 30
+
+                if norm_query in g_norm_desc or any(w in g_norm_desc for w in norm_words):
+                    match = True
+                    score += 20
+
+                if norm_query in g_norm_place:
+                    match = True
+                    score += 20
+
+                if g.is_featured:
+                    score += 10
+
+                if match:
+                    group_emojis = {
+                        "juegos": "♟️",
+                        "deporte": "🏃",
+                        "cultura": "🎭",
+                        "mascotas": "🐾",
+                        "solidario": "🤝",
+                        "ecologia": "🌱",
+                        "otro": "✨",
+                    }
+                    icon_disp = group_emojis.get(g.group_type, "♟️")
+
+                    results.append({
+                        "score": score,
+                        "type": "comunidad",
+                        "type_display": f"Movida Vecinal ({g.get_group_type_display()})",
+                        "badge_color": "teal",
+                        "icon": icon_disp,
+                        "title": g.name,
+                        "url": reverse("directory:list"),
+                        "breadcrumb": f"hurlingham.xyz › comunidad › {g.slug}",
+                        "description": f"📍 {g.meeting_place} • 🕒 {g.meeting_schedule}. {g.description}",
+                        "address": g.meeting_place,
+                        "zone": g.zone.name if g.zone else "Hurlingham",
+                        "hours": g.meeting_schedule,
+                        "whatsapp_url": g.whatsapp_url,
+                        "subsite_url": g.link_url,
+                        "tags": list(g.tags.all()[:4]),
+                        "item": g,
+                    })
+
         # Ordenar por puntaje de relevancia decreciente
         results.sort(key=lambda r: r["score"], reverse=True)
 
         # Determinar si hay un Knowledge Panel (Ficha tipo Google Mi Negocio a la derecha)
-        if results and results[0]["score"] >= 50 and results[0]["type"] in ("comercio", "lugar"):
+        if results and results[0]["score"] >= 50 and results[0]["type"] in ("comercio", "lugar", "comunidad"):
             knowledge_panel = results[0]
 
     elapsed = f"{time.perf_counter() - t_start:.2f}"
@@ -401,11 +490,112 @@ def search_suggestions_api(request):
                 "icon": "🏷️",
                 "url": f"{reverse('core:search')}?q={c.name}",
             })
+            if len(suggestions) >= 7:
+                break
+
+    # 4. Movidas y Grupos Comunitarios
+    for g in CommunityGroup.objects.filter(is_active=True):
+        if norm_query in strip_accents(g.name):
+            suggestions.append({
+                "title": g.name,
+                "subtitle": f"Movida Vecinal • {g.meeting_place}",
+                "type": "Comunidad",
+                "icon": "♟️" if g.group_type == "juegos" else "🤝",
+                "url": f"{reverse('core:search')}?q={g.name}",
+            })
             if len(suggestions) >= 8:
                 break
+
+    # 5. Tags temáticos
+    if len(suggestions) < 8:
+        for t in Tag.objects.all():
+            if norm_query in strip_accents(t.name):
+                suggestions.append({
+                    "title": f"#{t.name}",
+                    "subtitle": "Etiqueta temática de búsqueda",
+                    "type": "Etiqueta",
+                    "icon": "🏷️",
+                    "url": f"{reverse('core:search')}?q={t.name}",
+                })
+                if len(suggestions) >= 8:
+                    break
 
     return JsonResponse({
         "status": "success",
         "query": query,
         "suggestions": suggestions[:8],
     })
+
+
+def submission_view(request):
+    """
+    Formulario abierto para que vecinos, comerciantes, profesionales
+    y organizadores sumen su propuesta al portal Hurlingham.xyz.
+    """
+    zones = Zone.objects.all()
+    categories = Category.objects.all()
+    success = False
+
+    if request.method == "POST":
+        submission_type = request.POST.get("submission_type", "comercio").strip()
+        title = request.POST.get("title", "").strip()
+        applicant_name = request.POST.get("applicant_name", "").strip()
+        applicant_contact = request.POST.get("applicant_contact", "").strip()
+        zone_id = request.POST.get("zone", "").strip()
+        category_text = request.POST.get("category_text", "").strip()
+        address = request.POST.get("address", "").strip()
+        whatsapp = request.POST.get("whatsapp", "").strip()
+        instagram = request.POST.get("instagram", "").strip().lstrip("@")
+        website_url = request.POST.get("website_url", "").strip()
+        source_name = request.POST.get("source_name", "").strip()
+        source_url = request.POST.get("source_url", "").strip()
+        event_date_str = request.POST.get("event_date", "").strip()
+        description = request.POST.get("description", "").strip()
+        schedule_or_date = request.POST.get("schedule_or_date", "").strip()
+        price_info = request.POST.get("price_info", "").strip()
+        tags_text = request.POST.get("tags_text", "").strip()
+
+        event_date_val = None
+        if event_date_str:
+            try:
+                from datetime import datetime
+                event_date_val = datetime.strptime(event_date_str, "%Y-%m-%d").date()
+            except ValueError:
+                event_date_val = None
+
+        if title and applicant_name and applicant_contact:
+            zone_obj = None
+            if zone_id and zone_id != "general":
+                try:
+                    zone_obj = Zone.objects.get(id=int(zone_id))
+                except (Zone.DoesNotExist, ValueError):
+                    pass
+
+            CommunitySubmission.objects.create(
+                submission_type=submission_type,
+                title=title,
+                applicant_name=applicant_name,
+                applicant_contact=applicant_contact,
+                zone=zone_obj,
+                category_text=category_text,
+                address=address,
+                whatsapp=whatsapp,
+                instagram=instagram,
+                website_url=website_url,
+                source_name=source_name,
+                source_url=source_url,
+                event_date=event_date_val,
+                description=description,
+                schedule_or_date=schedule_or_date,
+                price_info=price_info,
+                tags_text=tags_text,
+                status="pendiente",
+            )
+            success = True
+
+    context = {
+        "zones": zones,
+        "categories": categories,
+        "success": success,
+    }
+    return render(request, "core/submit.html", context)
