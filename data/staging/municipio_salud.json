@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Centro de Salud \" El Libertador\"",
+    "type": "salud_publica",
+    "address": "Carabelas 4900 y Franklin",
+    "hours": "Horario: 8 a 15 hs.",
+    "contact": "Contacto: centrodesaludlibertador@gmail.com.",
+    "specialties": "Especialidades: Pediatría, Obstetricia, Ginecología, Clínica Médica, Psicología, Laboratorio, Vacunación, Psicología, Fonoadiología y Psicopedagogía.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-el-libertador-2/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "CENTRO DE SALUD \"VILLA CLUB\"",
+    "type": "salud_publica",
+    "address": "Paso Morales y Los Patos.",
+    "hours": "Horario: 8 a 17 hs.",
+    "contact": "Contacto: capsvillaclub@gmail.com",
+    "specialties": "Especialidades: Medicina General, Pediatría, Obstetricia, Puericultora, Odontología, Trabajo Social.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-villa-club/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"Eva Perón\"",
+    "type": "salud_publica",
+    "address": "Jufré 2263",
+    "hours": "Horario: 8 a 17 hs.",
+    "contact": "Contacto: centrodesaludevaperon@gmail.com.",
+    "specialties": "Especialidades: Pediatría, Obstetricia, Ginecología, Clínica Médica, Psicología, Odontología, Trabajo Social, Laboratorio, Electrocardiograma, Vacunación, Nutrición, Fonoaudilogía y Psicopedagogía.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-eva-peron/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"21 de Agosto\"",
+    "type": "salud_publica",
+    "address": "Granada 2349",
+    "hours": "Horario:08 a 17 hs.",
+    "contact": "Contacto: centrodesalud21deagosto@gmail.com",
+    "specialties": "Especialidades: pediatría, obstetricia, ginecología, clínica médica, psicología, laboratorio, electrocardiograma, vacunación, fonoaudiología, neonatología, psicolpedagoga y nutrición.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-21-de-agosto/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"2 de Junio\"",
+    "type": "salud_publica",
+    "address": "NIGHTINGALE 997 Y PLASS",
+    "hours": "Horario: de 08 a 17 hs.",
+    "contact": "Especialidades disponibles en el centro: pediatría, obstetricia, ginecología, clínica médica, trabajo social, psicología, laboratorio, vacunación, enfermería y nutrición.",
+    "specialties": "",
+    "zone_slug": "morris",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-2-de-junio/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"San José Obrero\"",
+    "type": "salud_publica",
+    "address": "Levalle Y QUEQUÉN",
+    "hours": "Horario: de 08 A 15 hs",
+    "contact": "Contacto: centrodesaludsanjoseobrero@gmail.com",
+    "specialties": "Especialidades: Pediatría, Obstetricia, Ginecología, Clínica Médica, Medicina General, Laboratorio, Electrocardiograma, Ecografía, Vacunación. Nutrición, Fonoaudilogia, Psicopedagogía, Psicología, Odontología y Trabajo Social.",
+    "zone_slug": "morris",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-san-jose-obrero/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"Barrio Mitre\"",
+    "type": "salud_publica",
+    "address": "Palermo 3791 entre Amberes y Cuzco.",
+    "hours": "Horario: de 08 a 17 hs.",
+    "contact": "Contacto: salamitrehurlingham@gmail.com",
+    "specialties": "Especialidades: neonatología, pediatría, obstetricia, ginecología, clínica médica, medicina general, psicología, laboratorio, electrocardiograma, ecografías y vacunación.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-barrio-mitre/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"Angel Bo\"",
+    "type": "salud_publica",
+    "address": "Levalle Y POTOSÍ",
+    "hours": "Horario: 8 a 17 hs",
+    "contact": "Contacto: capsangelbo@gmail.com",
+    "specialties": "Especialidades: Neonatología, Pediatría, Obstetricia, Ginecología, Clínica Médica, Medicina General, Psicología, Odontología, Trabajo Social, Laboratorio, Electrocardiograma, Ecografías, Vacunación. Juegoteca, Reacreación adultos mayores, Fonoaudiología, Psicopedagogía y Nutrición.",
+    "zone_slug": "morris",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-angel-bo/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"Ramón Carrillo\"",
+    "type": "salud_publica",
+    "address": "PEDRAZA 720 Y NIZA",
+    "hours": "Horario: 08 a 17 hs.",
+    "contact": "Contacto: centrosaludramoncarrillo@gmail.com",
+    "specialties": "Especialidades: neonatología, pediatría, obstetricia, ginecología, medicina general, psicología, laboratorio, vacunación, psicopedagogía y trabajo social.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-ramon-carrillo/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Centro de Salud \"2 de Abril\"",
+    "type": "salud_publica",
+    "address": "LA TRILLA 5068 Y CIUDADELA",
+    "hours": "Horario: 8 a 17 hs.",
+    "contact": "Especialidades: Pediatría, Obstetricia, Ginecología, Clínica Médica, Psicología, Trabajo Social, Odontología, Laboratorio, Vacunación, Fonoaudiología y Psicopedagogía.",
+    "specialties": "",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/centros-de-salud/centro-de-salud-2-de-abril/",
+    "tags": [
+      "salud",
+      "medicina",
+      "pediatria",
+      "vacunacion",
+      "caps",
+      "gratis",
+      "municipio"
+    ]
+  }
+]

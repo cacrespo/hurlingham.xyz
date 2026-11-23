@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Posta Policial BARRIO EL ÑANDÚ",
+    "intersection": "BARRIO EL ÑANDÚ",
+    "details": "El Ñandú y Nicolás Repetto. Control de ingresos y egresos con la localidad de Ituzaingó.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/barrio-el-nandu/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Barrio Italia",
+    "intersection": "Barrio Italia",
+    "details": "Posta policial inaugurada en mayo de 2020. Barrio Italia, Villa Tesei.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/barrio-italia/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Vergara y Acceso Oeste",
+    "intersection": "Vergara y Acceso Oeste",
+    "details": "Posta policial de tránsito y monitoreo vehicular inaugurada en julio de 2019.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/vergara-y-acceso-oeste/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Rotonda de Camargo",
+    "intersection": "Rotonda de Camargo",
+    "details": "Séptima posta policial inaugurada en febrero de 2018. Brinda el acceso al distrito desde los partidos de Morón y 3 de Febrero.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/rotonda-de-camargo/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial De la Tradición",
+    "intersection": "De la Tradición",
+    "details": "Sexta posta policial inaugurada en octubre de 2017. Brinda el acceso al distrito desde la localidad de Ituzaingó.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/de-la-tradicion/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Juana de Ibarbourou y Colectora",
+    "intersection": "Juana de Ibarbourou y Colectora",
+    "details": "Quinta posta policial inaugurada en julio de 2017. Brinda el acceso al distrito desde la localidad de Haedo, partido de Morón.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/juana-de-ibarbourou-y-colectora/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Roca y Rodríguez",
+    "intersection": "Roca y Rodríguez",
+    "details": "Cuarta posta policial inaugurada en abril de 2017. Brinda el acceso al distrito desde los partidos de Morón y 3 de Febrero.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/roca-y-rodriguez/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Paso Morales y Combate de Pavón",
+    "intersection": "Paso Morales y Combate de Pavón",
+    "details": "Tercera posta policial inaugurada en marzo de 2017. Brinda el acceso al distrito desde los partidos de San Miguel y 3 de Febrero.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/paso-morales-y-combate-de-pavon/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Franklin y Acceso Oeste",
+    "intersection": "Franklin y Acceso Oeste",
+    "details": "Segunda posta policial inaugurada en febrero de 2017. Brinda el acceso al distrito desde la localidad de Castelar, partido de Morón.",
+    "zone_slug": "villa-tesei",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/franklin-y-acceso-oeste/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  },
+  {
+    "name": "Posta Policial Roca y Galeno",
+    "intersection": "Roca y Galeno",
+    "details": "Primera posta policial inaugurada en diciembre de 2016. Brinda el acceso al distrito desde la localidad de Bella Vista, partido de San Miguel.",
+    "zone_slug": "hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/postas-policiales/roca-y-galeno/",
+    "tags": [
+      "seguridad",
+      "posta-policial",
+      "emergencias",
+      "monitoreo",
+      "municipio"
+    ]
+  }
+]

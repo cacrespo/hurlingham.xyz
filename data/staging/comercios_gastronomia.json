@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Bar San Martín",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 1002 (frente a Estación Hurlingham)",
+    "hours_text": "Lun a Sáb 7:00 a 23:00 hs / Dom 8:00 a 20:00 hs",
+    "description": "Histórico y emblemático bar notable del centro de Hurlingham. Punto de encuentro clásico para desayunar café con medialunas, minutas y tertulias barriales frente al ferrocarril.",
+    "tags": [
+      "cafe",
+      "bar-notable",
+      "desayuno",
+      "minutas",
+      "historico"
+    ]
+  },
+  {
+    "name": "Café Martínez Hurlingham",
+    "category_name": "Café & Pastelería",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 1099",
+    "hours_text": "Lun a Dom 8:00 a 21:00 hs",
+    "description": "Cafetería de especialidad, tostados, pastelería y blends de café tostado para llevar o disfrutar en el salón en el corazón comercial de Jauretche.",
+    "tags": [
+      "cafe",
+      "pasteleria",
+      "desayuno",
+      "merienda",
+      "wifi"
+    ]
+  },
+  {
+    "name": "Bonafide Hurlingham",
+    "category_name": "Café & Pastelería",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 1120",
+    "hours_text": "Lun a Sáb 8:30 a 20:30 hs",
+    "description": "Tradicional chocolatería, café al paso, bombones, alfajores y delicias dulces sobre el eje principal de Hurlingham.",
+    "tags": [
+      "chocolates",
+      "cafe",
+      "alfajores",
+      "regalos"
+    ]
+  },
+  {
+    "name": "Heladería El Ciervo",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 954",
+    "hours_text": "Todos los días 12:00 a 01:00 hs",
+    "description": "Heladería artesanal emblemática de Hurlingham con más de medio siglo endulzando al barrio. Sabores tradicionales, cremas especiales y cucuruchos al paso.",
+    "tags": [
+      "helados",
+      "artesanal",
+      "postres",
+      "delivery"
+    ]
+  },
+  {
+    "name": "Farmacia Central Hurlingham",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 1145",
+    "hours_text": "Lun a Sáb 8:30 a 20:30 hs (Turnos periódicos)",
+    "description": "Atención farmacéutica integral, medicamentos de receta y venta libre, dermocosmética, perfumería y atención de obras sociales en pleno centro.",
+    "tags": [
+      "farmacia",
+      "medicamentos",
+      "salud",
+      "perfumeria",
+      "obras-sociales"
+    ]
+  },
+  {
+    "name": "Cervecería La Cabaña",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Julio A. Roca 1230",
+    "hours_text": "Mar a Dom 18:00 a 02:00 hs",
+    "description": "Patio cervecero con canillas de cerveza artesanal tirada, hamburguesas caseras, papas con cheddar y mesas al aire libre sobre la arbolada Av. Roca.",
+    "tags": [
+      "cerveza",
+      "artesanal",
+      "hamburguesas",
+      "patio",
+      "amigos"
+    ]
+  },
+  {
+    "name": "Parrilla La Candelaria",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gobernador Vergara 3100",
+    "hours_text": "Mar a Dom 12:00 a 16:00 y 20:00 a 00:30 hs",
+    "description": "Clásica parrilla argentina en Villa Tesei. Asado de tira, vacío al asador, achuras, provoletas y pastas caseras para almuerzos familiares de domingo.",
+    "tags": [
+      "parrilla",
+      "asado",
+      "carnes",
+      "almuerzo",
+      "familia"
+    ]
+  },
+  {
+    "name": "1980 Parrilla de Culto",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gobernador Vergara 3620",
+    "hours_text": "Mié a Dom 20:00 a 01:00 hs",
+    "description": "Bodegón y parrilla con impronta de culto sobre Vergara. Cortes seleccionados, sándwiches de entraña y atmósfera de barrio.",
+    "tags": [
+      "parrilla",
+      "bodegon",
+      "carnes",
+      "cenas"
+    ]
+  },
+  {
+    "name": "Pizzuela Villa Tesei",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Pedro Díaz y Av. Vergara",
+    "hours_text": "Todos los días 19:30 a 00:00 hs",
+    "description": "Pizzería y empanadas al molde y a la piedra en el nudo neurálgico de Tesei. Gran variedad de sabores y delivery rápido.",
+    "tags": [
+      "pizza",
+      "empanadas",
+      "delivery",
+      "cena"
+    ]
+  },
+  {
+    "name": "Farmacia Vergara Tesei",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gobernador Vergara 2450",
+    "hours_text": "Lun a Sáb 8:00 a 20:00 hs",
+    "description": "Despacho de medicamentos, insumos hospitalarios, vacunación y perfumería frente a la zona bancaria de Villa Tesei.",
+    "tags": [
+      "farmacia",
+      "salud",
+      "remedios",
+      "obras-sociales"
+    ]
+  },
+  {
+    "name": "Bar El Vasco",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 2080 (frente a Estación William Morris)",
+    "hours_text": "Lun a Dom 6:30 a 23:00 hs",
+    "description": "Punto de encuentro indiscutible de vecinos y trabajadores en Morris. Café bien caliente a primera hora, picadas, sándwiches completos y partidas de truco.",
+    "tags": [
+      "bar",
+      "cafe",
+      "sandwiches",
+      "picadas",
+      "historico"
+    ]
+  },
+  {
+    "name": "Confitería L'Esquina",
+    "category_name": "Café & Pastelería",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 1950",
+    "hours_text": "Mar a Dom 8:00 a 20:30 hs",
+    "description": "Panadería y confitería tradicional de W. C. Morris. Facturas de manteca recién horneadas, masas finas, tortas de cumpleaños y sándwiches de miga triples.",
+    "tags": [
+      "panaderia",
+      "facturas",
+      "tortas",
+      "sandwiches-de-miga"
+    ]
+  },
+  {
+    "name": "Heladería Camy Morris",
+    "category_name": "Gastronomía & Bares",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 2050",
+    "hours_text": "Todos los días 13:00 a 00:30 hs",
+    "description": "Heladería familiar en el centro comercial de Villegas. Cucuruchos gigantes, dulce de leche granizado especial y copas heladas para las tardes del barrio.",
+    "tags": [
+      "helados",
+      "artesanal",
+      "postres",
+      "verano"
+    ]
+  },
+  {
+    "name": "Farmacia Morris",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 2200",
+    "hours_text": "Lun a Sáb 8:30 a 20:30 hs",
+    "description": "Atención de cercanía en el centro de W. C. Morris. Medicamentos, toma de presión, botiquines y todas las obras sociales.",
+    "tags": [
+      "farmacia",
+      "salud",
+      "remedios",
+      "cercania"
+    ]
+  }
+]

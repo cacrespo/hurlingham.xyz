@@ -1,0 +1,81 @@
+[
+  {
+    "title": "FESTIHUR: Culminó con éxito la 7ª edición del Festival de Cine de Hurlingham",
+    "summary": "El tradicional encuentro cultural en el Centro Cultural Leopoldo Marechal congregó competencias oficiales, charlas de formación y una retrospectiva a Lucrecia Martel.",
+    "content": "La séptima edición de FESTIHUR coronó a lo mejor de la cinematografía nacional e independiente con gran concurrencia de público en el Centro Cultural Marechal de Villa Tesei. Hubo proyecciones de largometrajes, cortos regionales y talleres abiertos a la comunidad.",
+    "source_name": "Viví el Oeste",
+    "source_url": "https://www.vivieloeste.com.ar",
+    "published_date": "2026-11-15",
+    "zone_slug": "villa-tesei",
+    "tags": [
+      "cine",
+      "festihur",
+      "cultura",
+      "marechal",
+      "arte"
+    ]
+  },
+  {
+    "title": "La Universidad Nacional de Hurlingham cumplió 12 años con más de 45.000 estudiantes",
+    "summary": "La casa de altos estudios del distrito celebró su aniversario consolidando su crecimiento en carreras científicas, tecnológicas, de educación y salud.",
+    "content": "Con una matrícula que supera los 45.000 alumnos de toda la región oeste, la UNAHUR conmemoró un nuevo aniversario desde su creación legislativa. Continúan ampliándose las instalaciones edilicias de Origone y Vergara con nuevos laboratorios y aulas magnas.",
+    "source_name": "Planeta Hurlingham",
+    "source_url": "https://www.planetahurlingham.com.ar",
+    "published_date": "2026-11-19",
+    "zone_slug": null,
+    "tags": [
+      "unahur",
+      "educacion",
+      "universidad",
+      "estudiantes",
+      "ciencia"
+    ]
+  },
+  {
+    "title": "Hurlingham sumó pistolas Byrna no letales para el Cuerpo de Prevención Comunitaria",
+    "summary": "El equipamiento busca fortalecer el patrullaje preventivo urbano en centros comerciales y paradas de colectivos de las tres localidades.",
+    "content": "Los agentes municipales del Cuerpo de Prevención Comunitaria (CPC) comenzaron a portar armas de estela de impacto no letal Byrna. La iniciativa se complementa con la red de postas policiales y tótems de seguridad instalados en los principales accesos barriales.",
+    "source_name": "Diario Anticipos",
+    "source_url": "https://www.diarioanticipos.com",
+    "published_date": "2026-10-28",
+    "zone_slug": null,
+    "tags": [
+      "seguridad",
+      "prevencion",
+      "cpc",
+      "municipio"
+    ]
+  },
+  {
+    "title": "Inscripciones abiertas para talleres artísticos y orquesta de tango municipal",
+    "summary": "La Dirección de Cultura abrió audiciones para cuerdas y vientos, además de seminarios de movimiento y artes visuales gratuitos.",
+    "content": "Los vecinos de Hurlingham, Villa Tesei y W. C. Morris ya pueden anotarse en los ciclos de formación artística gratuitos que se dictan en el Marechal y sedes barriales. Las audiciones para la orquesta típica están destinadas a músicos de nivel inicial y medio.",
+    "source_name": "Municipio de Hurlingham",
+    "source_url": "https://www.hurlingham.gob.ar/ultimas-noticias/vacante-de-violin-y-viola/",
+    "published_date": "2026-06-11",
+    "zone_slug": "villa-tesei",
+    "tags": [
+      "cultura",
+      "musica",
+      "tango",
+      "talleres",
+      "gratis"
+    ]
+  },
+  {
+    "title": "El Club Curupaytí avanza en las instancias decisivas del rugby metropolitano",
+    "summary": "El conjunto de Hurlingham protagonizó destacadas actuaciones en el campeonato de la URBA, congregando a socios y familias en sus canchas.",
+    "content": "En una vibrante jornada deportiva, Curupaytí reafirmó su protagonismo en el torneo bonaerense. El club, un pilar del deporte en Hurlingham, mantiene además sus escuelas formativas de rugby y hockey infantil abiertas para chicos del distrito.",
+    "source_name": "Diario Anticipos",
+    "source_url": "https://www.diarioanticipos.com",
+    "published_date": "2026-11-10",
+    "zone_slug": "hurlingham",
+    "tags": [
+      "deporte",
+      "rugby",
+      "hockey",
+      "curupayti",
+      "club"
+    ]
+  }
+]
