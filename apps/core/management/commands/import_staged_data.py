@@ -9,6 +9,7 @@ Uso:
 """
 
 import json
+from decimal import Decimal
 from pathlib import Path
 
 from django.core.management.base import BaseCommand
@@ -16,6 +17,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from apps.directory.models import Business, Category, Tag, Zone
+from apps.map_hub.models import Landmark
 from apps.news.models import NewsArticle
 
 STAGING_DIR = Path("data/staging")
@@ -52,6 +54,7 @@ class Command(BaseCommand):
             return
 
         staging_files = {
+            "ubicaciones": STAGING_DIR / "ubicaciones_importantes.json",
             "salud": STAGING_DIR / "municipio_salud.json",
             "educacion": STAGING_DIR / "municipio_educacion.json",
             "seguridad": STAGING_DIR / "municipio_seguridad.json",
@@ -107,7 +110,29 @@ class Command(BaseCommand):
                 )
                 category_objs[c_key] = obj
 
-        imported_counts = {"salud": 0, "educacion": 0, "seguridad": 0, "comercios": 0, "noticias": 0}
+        imported_counts = {"ubicaciones": 0, "salud": 0, "educacion": 0, "seguridad": 0, "comercios": 0, "noticias": 0}
+
+        # A2. Procesar Ubicaciones Importantes (Bomberos, Policía, Salud, Iglesias, Escuelas, Cívico, Clubes, Plazas -> Landmark)
+        if target_category in ("all", "ubicaciones") and staging_files["ubicaciones"].exists():
+            with open(staging_files["ubicaciones"], encoding="utf-8") as f:
+                items = json.load(f)
+            for it in items:
+                zone = zones_map.get(it.get("zone_slug", "hurlingham"))
+                if not dry_run:
+                    Landmark.objects.update_or_create(
+                        slug=it["slug"],
+                        defaults={
+                            "name": it["name"],
+                            "landmark_type": it.get("landmark_type", "historico"),
+                            "zone": zone,
+                            "address": it.get("address", "Partido de Hurlingham"),
+                            "latitude": Decimal(str(it["latitude"])),
+                            "longitude": Decimal(str(it["longitude"])),
+                            "description": it.get("description", ""),
+                            "order": it.get("order", 50),
+                        },
+                    )
+                imported_counts["ubicaciones"] += 1
 
         # B. Procesar Salud (CAPS)
         if target_category in ("all", "salud") and staging_files["salud"].exists():

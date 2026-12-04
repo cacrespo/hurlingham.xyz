@@ -10,6 +10,7 @@
   <div></div>
 
   <nav class="flex items-center gap-2 sm:gap-4 font-medium text-slate-700 dark:text-slate-300">
+    <a href="{% url 'map_hub:view' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm">🗺️ Mapa</a>
     <a href="{% url 'directory:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm">Guía Comercial</a>
     <a href="{% url 'news:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline text-xs sm:text-sm">Noticias</a>
     <a href="{% url 'news:agenda' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline text-xs sm:text-sm">Agenda</a>

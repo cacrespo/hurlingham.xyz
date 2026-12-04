@@ -4,215 +4,278 @@
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
-    "address": "Av. Arturo Jauretche 1002 (frente a Estación Hurlingham)",
+    "address": "Av. Arturo Jauretche 1205, Hurlingham",
+    "phone": "11 6170-0537",
+    "whatsapp": "5491161700537",
+    "instagram": "sanmartinbar",
+    "website_url": "https://barsanmartin.com.ar",
     "hours_text": "Lun a Sáb 7:00 a 23:00 hs / Dom 8:00 a 20:00 hs",
     "description": "Histórico y emblemático bar notable del centro de Hurlingham. Punto de encuentro clásico para desayunar café con medialunas, minutas y tertulias barriales frente al ferrocarril.",
     "tags": [
-      "cafe",
-      "bar-notable",
-      "desayuno",
-      "minutas",
-      "historico"
-    ]
+      "Bar-notable",
+      "Cafe",
+      "Desayuno",
+      "Historico",
+      "Minutas"
+    ],
+    "latitude": -34.59001,
+    "longitude": -58.63331
   },
   {
     "name": "Café Martínez Hurlingham",
     "category_name": "Café & Pastelería",
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
-    "address": "Av. Arturo Jauretche 1099",
+    "address": "Av. Arturo Jauretche 953, Hurlingham",
+    "phone": "11 7713-2154",
+    "whatsapp": "5491177132154",
+    "instagram": "cafemartinez_hurlingham",
+    "website_url": "",
     "hours_text": "Lun a Dom 8:00 a 21:00 hs",
     "description": "Cafetería de especialidad, tostados, pastelería y blends de café tostado para llevar o disfrutar en el salón en el corazón comercial de Jauretche.",
     "tags": [
-      "cafe",
-      "pasteleria",
-      "desayuno",
-      "merienda",
-      "wifi"
-    ]
+      "Cafe",
+      "Desayuno",
+      "Merienda",
+      "Pasteleria",
+      "Wifi"
+    ],
+    "latitude": -34.588386,
+    "longitude": -58.631443
   },
   {
     "name": "Bonafide Hurlingham",
     "category_name": "Café & Pastelería",
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
-    "address": "Av. Arturo Jauretche 1120",
+    "address": "Av. Arturo Jauretche 906 (esq. Av. Roca), Hurlingham",
+    "phone": "11 3936-6395",
+    "whatsapp": "5491139366395",
+    "instagram": "bonafidehurlingham",
+    "website_url": "",
     "hours_text": "Lun a Sáb 8:30 a 20:30 hs",
     "description": "Tradicional chocolatería, café al paso, bombones, alfajores y delicias dulces sobre el eje principal de Hurlingham.",
     "tags": [
-      "chocolates",
-      "cafe",
-      "alfajores",
-      "regalos"
-    ]
+      "Alfajores",
+      "Cafe",
+      "Chocolates",
+      "Regalos"
+    ],
+    "latitude": -34.587813,
+    "longitude": -58.630365
   },
   {
-    "name": "Heladería El Ciervo",
-    "category_name": "Gastronomía & Bares",
-    "entity_type": "comercio",
-    "zone_slug": "hurlingham",
-    "address": "Av. Arturo Jauretche 954",
-    "hours_text": "Todos los días 12:00 a 01:00 hs",
-    "description": "Heladería artesanal emblemática de Hurlingham con más de medio siglo endulzando al barrio. Sabores tradicionales, cremas especiales y cucuruchos al paso.",
-    "tags": [
-      "helados",
-      "artesanal",
-      "postres",
-      "delivery"
-    ]
-  },
-  {
-    "name": "Farmacia Central Hurlingham",
+    "name": "Farmacia Behigo",
     "category_name": "Salud & Farmacias",
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
-    "address": "Av. Arturo Jauretche 1145",
+    "address": "Av. Arturo Jauretche 999, Hurlingham",
+    "phone": "011 4665-0667 / 6079-9673",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "https://farmaciabehigo.com",
     "hours_text": "Lun a Sáb 8:30 a 20:30 hs (Turnos periódicos)",
-    "description": "Atención farmacéutica integral, medicamentos de receta y venta libre, dermocosmética, perfumería y atención de obras sociales en pleno centro.",
+    "description": "Tradicional farmacia en el centro de Hurlingham. Medicamentos recetados y de venta libre, perfumería, dermocosmética y atención de obras sociales.",
     "tags": [
-      "farmacia",
-      "medicamentos",
-      "salud",
-      "perfumeria",
-      "obras-sociales"
-    ]
+      "Farmacia",
+      "Medicamentos",
+      "Obras-sociales",
+      "Perfumeria",
+      "Salud"
+    ],
+    "latitude": -34.588795,
+    "longitude": -58.63204
   },
   {
-    "name": "Cervecería La Cabaña",
+    "name": "Prohibition Bar Hurlingham",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
-    "address": "Av. Julio A. Roca 1230",
+    "address": "Av. Julio A. Roca 1275, Hurlingham",
+    "phone": "11 5340-0089",
+    "whatsapp": "",
+    "instagram": "prohibitionbarhurlingham",
+    "website_url": "",
     "hours_text": "Mar a Dom 18:00 a 02:00 hs",
-    "description": "Patio cervecero con canillas de cerveza artesanal tirada, hamburguesas caseras, papas con cheddar y mesas al aire libre sobre la arbolada Av. Roca.",
+    "description": "Bar temático estilo speakeasy sobre la Av. Roca en Hurlingham. Coctelería de autor, cerveza artesanal y gastronomía en ambiente de los años 20.",
     "tags": [
-      "cerveza",
-      "artesanal",
-      "hamburguesas",
-      "patio",
-      "amigos"
-    ]
+      "Amigos",
+      "Artesanal",
+      "Cerveza",
+      "Hamburguesas",
+      "Patio"
+    ],
+    "latitude": -34.588865,
+    "longitude": -58.629035
   },
   {
-    "name": "Parrilla La Candelaria",
+    "name": "Parrilla La Candelaria Restó",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
-    "zone_slug": "villa-tesei",
-    "address": "Av. Gobernador Vergara 3100",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 4591, Hurlingham",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "lacandelariaresto",
+    "website_url": "",
     "hours_text": "Mar a Dom 12:00 a 16:00 y 20:00 a 00:30 hs",
     "description": "Clásica parrilla argentina en Villa Tesei. Asado de tira, vacío al asador, achuras, provoletas y pastas caseras para almuerzos familiares de domingo.",
     "tags": [
-      "parrilla",
-      "asado",
-      "carnes",
-      "almuerzo",
-      "familia"
-    ]
+      "Almuerzo",
+      "Asado",
+      "Carnes",
+      "Familia",
+      "Parrilla"
+    ],
+    "latitude": -34.584261,
+    "longitude": -58.639007
   },
   {
     "name": "1980 Parrilla de Culto",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
-    "zone_slug": "villa-tesei",
-    "address": "Av. Gobernador Vergara 3620",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 4365, Hurlingham",
+    "phone": "11 5992-2694",
+    "whatsapp": "5491159922694",
+    "instagram": "1980parrilladeculto",
+    "website_url": "",
     "hours_text": "Mié a Dom 20:00 a 01:00 hs",
     "description": "Bodegón y parrilla con impronta de culto sobre Vergara. Cortes seleccionados, sándwiches de entraña y atmósfera de barrio.",
     "tags": [
-      "parrilla",
-      "bodegon",
-      "carnes",
-      "cenas"
-    ]
+      "Bodegon",
+      "Carnes",
+      "Cenas",
+      "Parrilla"
+    ],
+    "latitude": -34.587212,
+    "longitude": -58.63822
   },
   {
-    "name": "Pizzuela Villa Tesei",
+    "name": "Pizzuela Garage",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
-    "zone_slug": "villa-tesei",
-    "address": "Av. Pedro Díaz y Av. Vergara",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 3775, Hurlingham",
+    "phone": "11 3051-5971",
+    "whatsapp": "5491130515971",
+    "instagram": "pizzuela_garage",
+    "website_url": "",
     "hours_text": "Todos los días 19:30 a 00:00 hs",
     "description": "Pizzería y empanadas al molde y a la piedra en el nudo neurálgico de Tesei. Gran variedad de sabores y delivery rápido.",
     "tags": [
-      "pizza",
-      "empanadas",
-      "delivery",
-      "cena"
-    ]
+      "Cena",
+      "Delivery",
+      "Empanadas",
+      "Pizza"
+    ],
+    "latitude": -34.595439,
+    "longitude": -58.636062
   },
   {
-    "name": "Farmacia Vergara Tesei",
+    "name": "Farmacia Principal de Tesei",
     "category_name": "Salud & Farmacias",
     "entity_type": "comercio",
     "zone_slug": "villa-tesei",
-    "address": "Av. Gobernador Vergara 2450",
+    "address": "Av. Gdor. Valentín Vergara 2284, Villa Tesei",
+    "phone": "011 4459-5089 / 4450-5164",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
     "hours_text": "Lun a Sáb 8:00 a 20:00 hs",
     "description": "Despacho de medicamentos, insumos hospitalarios, vacunación y perfumería frente a la zona bancaria de Villa Tesei.",
     "tags": [
-      "farmacia",
-      "salud",
-      "remedios",
-      "obras-sociales"
-    ]
+      "Farmacia",
+      "Obras-sociales",
+      "Remedios",
+      "Salud"
+    ],
+    "latitude": -34.615785,
+    "longitude": -58.634414
   },
   {
     "name": "Bar El Vasco",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
     "zone_slug": "morris",
-    "address": "Gral. Conrado Villegas 2080 (frente a Estación William Morris)",
+    "address": "Gral. Conrado Villegas 1975, W. C. Morris",
+    "phone": "11 7179-3785",
+    "whatsapp": "5491171793785",
+    "instagram": "elvascobar",
+    "website_url": "",
     "hours_text": "Lun a Dom 6:30 a 23:00 hs",
     "description": "Punto de encuentro indiscutible de vecinos y trabajadores en Morris. Café bien caliente a primera hora, picadas, sándwiches completos y partidas de truco.",
     "tags": [
-      "bar",
-      "cafe",
-      "sandwiches",
-      "picadas",
-      "historico"
-    ]
+      "Bar",
+      "Cafe",
+      "Historico",
+      "Picadas",
+      "Sandwiches"
+    ],
+    "latitude": -34.580573,
+    "longitude": -58.656782
   },
   {
-    "name": "Confitería L'Esquina",
+    "name": "Confitería La Esquina",
     "category_name": "Café & Pastelería",
     "entity_type": "comercio",
     "zone_slug": "morris",
-    "address": "Gral. Conrado Villegas 1950",
-    "hours_text": "Mar a Dom 8:00 a 20:30 hs",
+    "address": "Gral. Conrado Villegas 2002, W. C. Morris",
+    "phone": "11 6062-1998",
+    "whatsapp": "",
+    "instagram": "esquina_hur",
+    "website_url": "",
+    "hours_text": "Lun a Sáb 7:30 a 20:00 hs · Dom 8:00 a 14:00 hs",
     "description": "Panadería y confitería tradicional de W. C. Morris. Facturas de manteca recién horneadas, masas finas, tortas de cumpleaños y sándwiches de miga triples.",
     "tags": [
-      "panaderia",
-      "facturas",
-      "tortas",
-      "sandwiches-de-miga"
-    ]
+      "Facturas",
+      "Panaderia",
+      "Sandwiches-de-miga",
+      "Tortas"
+    ],
+    "latitude": -34.580814,
+    "longitude": -58.657002
   },
   {
-    "name": "Heladería Camy Morris",
+    "name": "Heladería y Cafetería Camy",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
     "zone_slug": "morris",
-    "address": "Gral. Conrado Villegas 2050",
+    "address": "Gral. Conrado Villegas 2129, W. C. Morris",
+    "phone": "11 6725-1364",
+    "whatsapp": "5491167251364",
+    "instagram": "heladeriacamy.morris",
+    "website_url": "",
     "hours_text": "Todos los días 13:00 a 00:30 hs",
     "description": "Heladería familiar en el centro comercial de Villegas. Cucuruchos gigantes, dulce de leche granizado especial y copas heladas para las tardes del barrio.",
     "tags": [
-      "helados",
-      "artesanal",
-      "postres",
-      "verano"
-    ]
+      "Artesanal",
+      "Helados",
+      "Postres",
+      "Verano"
+    ],
+    "latitude": -34.581943,
+    "longitude": -58.658032
   },
   {
     "name": "Farmacia Morris",
     "category_name": "Salud & Farmacias",
     "entity_type": "comercio",
     "zone_slug": "morris",
-    "address": "Gral. Conrado Villegas 2200",
+    "address": "Potosí 3248 (esq. Gral. Conrado Villegas), W. C. Morris",
+    "phone": "011 4452-0512",
+    "whatsapp": "5491134658064",
+    "instagram": "",
+    "website_url": "https://farmaciamorris.com.ar",
     "hours_text": "Lun a Sáb 8:30 a 20:30 hs",
     "description": "Atención de cercanía en el centro de W. C. Morris. Medicamentos, toma de presión, botiquines y todas las obras sociales.",
     "tags": [
-      "farmacia",
-      "salud",
-      "remedios",
-      "cercania"
-    ]
+      "Cercania",
+      "Farmacia",
+      "Remedios",
+      "Salud"
+    ],
+    "latitude": -34.579985,
+    "longitude": -58.656335
   }
 ]

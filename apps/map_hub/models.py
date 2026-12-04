@@ -7,11 +7,16 @@ class Landmark(models.Model):
     """Sitios históricos, educativos, culturales y de transporte de Hurlingham."""
     LANDMARK_TYPES = [
         ("historico", "Histórico / Patrimonial"),
-        ("educacion", "Educación / Universidad"),
-        ("deporte", "Deporte / Club Tradicional"),
+        ("civico", "Municipio / Edificio Cívico"),
+        ("bomberos", "Cuartel de Bomberos"),
+        ("policia", "Policía / Comisaría"),
+        ("salud", "Salud / Hospital / CAPS"),
+        ("iglesia", "Iglesia / Parroquia"),
+        ("educacion", "Educación / Escuela / Universidad"),
+        ("deporte", "Deporte / Club"),
         ("plaza", "Plaza / Espacio Verde"),
         ("transporte", "Estación de Tren / Transporte"),
-        ("cultural", "Centro Cultural / Teatro"),
+        ("cultural", "Centro Cultural / Biblioteca"),
     ]
 
     name = models.CharField("Nombre del Hito", max_length=120)

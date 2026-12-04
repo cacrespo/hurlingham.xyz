@@ -32,8 +32,13 @@
           {{ business.name }}
         </h1>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-          📍 {{ business.address }} • {{ business.zone.name }}
+          📍 {{ business.address }}{% if business.zone and business.zone.name not in business.address %} • {{ business.zone.name }}{% endif %}
         </p>
+        {% if business.phone %}
+        <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1.5 flex items-center gap-1.5">
+          <span>📞</span> <a href="tel:{{ business.phone }}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">{{ business.phone }}</a>
+        </p>
+        {% endif %}
       </div>
 
       <!-- Action buttons -->
@@ -43,9 +48,18 @@
           <span>💬</span> Contactar por WhatsApp
         </a>
         {% endif %}
+        {% if business.instagram %}
+        <a href="https://www.instagram.com/{{ business.instagram }}/" target="_blank" rel="noopener" class="bg-pink-50 hover:bg-pink-100 dark:bg-pink-950/40 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-800 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
+          <span>📸</span> @{{ business.instagram }}
+        </a>
+        {% endif %}
         {% if business.subsite_url %}
         <a href="{{ business.subsite_url }}" target="_blank" rel="noopener" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
-          <span>🍰</span> Visitar Sitio Oficial
+          <span>✨</span> Visitar Sitio Oficial
+        </a>
+        {% elif business.website_url %}
+        <a href="{{ business.website_url }}" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
+          <span>🌐</span> Sitio Web Oficial
         </a>
         {% endif %}
       </div>

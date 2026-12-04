@@ -18,8 +18,13 @@ from apps.news.models import ActivityEvent, NewsArticle
 
 LANDMARK_EMOJIS = {
     "historico": "🏛️",
-    "educacion": "🎓",
-    "deporte": "🏇",
+    "civico": "🏛️",
+    "bomberos": "🚒",
+    "policia": "👮",
+    "salud": "🏥",
+    "iglesia": "⛪",
+    "educacion": "🏫",
+    "deporte": "🏆",
     "plaza": "🌳",
     "transporte": "🚂",
     "cultural": "🎭",
@@ -90,10 +95,15 @@ def search_view(request):
 
     results = []
     knowledge_panel = None
+    selected_zone = None
+    if zona_slug:
+        selected_zone = Zone.objects.filter(
+            Q(slug=zona_slug) | Q(locality=zona_slug)
+        ).first()
 
-    if query:
-        norm_query = strip_accents(query)
-        norm_words = norm_query.split()
+    if query or zona_slug:
+        norm_query = strip_accents(query) if query else ""
+        norm_words = norm_query.split() if norm_query else []
 
         # 1. BUSCAR EN COMERCIOS, EMPRENDIMIENTOS Y PROFESIONALES (Business)
         if tipo in ("todos", "comercios"):
@@ -102,48 +112,52 @@ def search_view(request):
                 b_candidates = b_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
 
             for b in b_candidates:
-                b_norm_name = strip_accents(b.name)
-                b_norm_desc = strip_accents(b.description)
-                b_norm_addr = strip_accents(b.address)
-                b_norm_cat = strip_accents(b.category.name if b.category else "")
-                b_norm_tags = [strip_accents(t.name) for t in b.tags.all()]
+                if not norm_query:
+                    match = True
+                    score = 70 if b.is_featured else 60
+                else:
+                    b_norm_name = strip_accents(b.name)
+                    b_norm_desc = strip_accents(b.description)
+                    b_norm_addr = strip_accents(b.address)
+                    b_norm_cat = strip_accents(b.category.name if b.category else "")
+                    b_norm_tags = [strip_accents(t.name) for t in b.tags.all()]
 
-                # Evaluar coincidencia
-                match = False
-                score = 0
+                    # Evaluar coincidencia
+                    match = False
+                    score = 0
 
-                if norm_query in b_norm_name:
-                    match = True
-                    score += 80 if norm_query == b_norm_name else 50
-                elif any(w in b_norm_name for w in norm_words):
-                    match = True
-                    score += 35
+                    if norm_query in b_norm_name:
+                        match = True
+                        score += 80 if norm_query == b_norm_name else 50
+                    elif any(w in b_norm_name for w in norm_words):
+                        match = True
+                        score += 35
 
-                if norm_query in b_norm_cat:
-                    match = True
-                    score += 40
-                elif any(w in b_norm_cat for w in norm_words):
-                    match = True
-                    score += 25
+                    if norm_query in b_norm_cat:
+                        match = True
+                        score += 40
+                    elif any(w in b_norm_cat for w in norm_words):
+                        match = True
+                        score += 25
 
-                # Coincidencia por Tags (#sin tacc, #abogado, #electricista, etc.)
-                if any(norm_query in t for t in b_norm_tags):
-                    match = True
-                    score += 50
-                elif any(any(w in t for t in b_norm_tags) for w in norm_words):
-                    match = True
-                    score += 30
+                    # Coincidencia por Tags (#sin tacc, #abogado, #electricista, etc.)
+                    if any(norm_query in t for t in b_norm_tags):
+                        match = True
+                        score += 50
+                    elif any(any(w in t for t in b_norm_tags) for w in norm_words):
+                        match = True
+                        score += 30
 
-                if norm_query in b_norm_desc or any(w in b_norm_desc for w in norm_words):
-                    match = True
-                    score += 20
+                    if norm_query in b_norm_desc or any(w in b_norm_desc for w in norm_words):
+                        match = True
+                        score += 20
 
-                if norm_query in b_norm_addr:
-                    match = True
-                    score += 15
+                    if norm_query in b_norm_addr:
+                        match = True
+                        score += 15
 
-                if b.is_featured:
-                    score += 10
+                    if b.is_featured:
+                        score += 10
 
                 if match:
                     entity_labels = {
@@ -167,7 +181,7 @@ def search_view(request):
                         "zone": b.zone.name if b.zone else "Hurlingham",
                         "hours": b.hours_text,
                         "whatsapp_url": b.whatsapp_url,
-                        "subsite_url": b.subsite_url,
+                        "subsite_url": b.subsite_url or b.website_url,
                         "tags": list(b.tags.all()[:4]),
                         "item": b,
                     })
@@ -175,28 +189,34 @@ def search_view(request):
         # 2. BUSCAR EN HITOS HISTÓRICOS Y LUGARES (Landmark)
         if tipo in ("todos", "lugares"):
             l_candidates = Landmark.objects.all().select_related("zone")
+            if zona_slug:
+                l_candidates = l_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
             for lm in l_candidates:
-                lm_norm_name = strip_accents(lm.name)
-                lm_norm_desc = strip_accents(lm.description)
-                lm_norm_addr = strip_accents(lm.address)
-
-                match = False
-                score = 0
-
-                if norm_query in lm_norm_name:
+                if not norm_query:
                     match = True
-                    score += 85 if norm_query == lm_norm_name else 55
-                elif any(w in lm_norm_name for w in norm_words):
-                    match = True
-                    score += 35
+                    score = 45
+                else:
+                    lm_norm_name = strip_accents(lm.name)
+                    lm_norm_desc = strip_accents(lm.description)
+                    lm_norm_addr = strip_accents(lm.address)
 
-                if norm_query in lm_norm_desc or any(w in lm_norm_desc for w in norm_words):
-                    match = True
-                    score += 20
+                    match = False
+                    score = 0
 
-                if norm_query in lm_norm_addr:
-                    match = True
-                    score += 15
+                    if norm_query in lm_norm_name:
+                        match = True
+                        score += 85 if norm_query == lm_norm_name else 55
+                    elif any(w in lm_norm_name for w in norm_words):
+                        match = True
+                        score += 35
+
+                    if norm_query in lm_norm_desc or any(w in lm_norm_desc for w in norm_words):
+                        match = True
+                        score += 20
+
+                    if norm_query in lm_norm_addr:
+                        match = True
+                        score += 15
 
                 if match:
                     results.append({
@@ -220,23 +240,29 @@ def search_view(request):
         # 3. BUSCAR EN NOTICIAS (NewsArticle)
         if tipo in ("todos", "noticias"):
             n_candidates = NewsArticle.objects.filter(is_published=True)
+            if zona_slug:
+                n_candidates = n_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
             for art in n_candidates:
-                art_norm_title = strip_accents(art.title)
-                art_norm_summary = strip_accents(art.summary)
-
-                match = False
-                score = 0
-
-                if norm_query in art_norm_title:
+                if not norm_query:
                     match = True
-                    score += 45
-                elif any(w in art_norm_title for w in norm_words):
-                    match = True
-                    score += 30
+                    score = 30
+                else:
+                    art_norm_title = strip_accents(art.title)
+                    art_norm_summary = strip_accents(art.summary)
 
-                if norm_query in art_norm_summary or any(w in art_norm_summary for w in norm_words):
-                    match = True
-                    score += 15
+                    match = False
+                    score = 0
+
+                    if norm_query in art_norm_title:
+                        match = True
+                        score += 45
+                    elif any(w in art_norm_title for w in norm_words):
+                        match = True
+                        score += 30
+
+                    if norm_query in art_norm_summary or any(w in art_norm_summary for w in norm_words):
+                        match = True
+                        score += 15
 
                 if match:
                     results.append({
@@ -260,24 +286,30 @@ def search_view(request):
         # 4. BUSCAR EN AGENDA CULTURAL Y EVENTOS (ActivityEvent)
         if tipo in ("todos", "agenda", "eventos"):
             e_candidates = ActivityEvent.objects.filter(is_published=True)
+            if zona_slug:
+                e_candidates = e_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
             for ev in e_candidates:
-                ev_norm_title = strip_accents(ev.title)
-                ev_norm_desc = strip_accents(ev.description)
-                ev_norm_loc = strip_accents(ev.location_name)
-
-                match = False
-                score = 0
-
-                if norm_query in ev_norm_title:
+                if not norm_query:
                     match = True
-                    score += 45
-                elif any(w in ev_norm_title for w in norm_words):
-                    match = True
-                    score += 30
+                    score = 35
+                else:
+                    ev_norm_title = strip_accents(ev.title)
+                    ev_norm_desc = strip_accents(ev.description)
+                    ev_norm_loc = strip_accents(ev.location_name)
 
-                if norm_query in ev_norm_desc or norm_query in ev_norm_loc:
-                    match = True
-                    score += 20
+                    match = False
+                    score = 0
+
+                    if norm_query in ev_norm_title:
+                        match = True
+                        score += 45
+                    elif any(w in ev_norm_title for w in norm_words):
+                        match = True
+                        score += 30
+
+                    if norm_query in ev_norm_desc or norm_query in ev_norm_loc:
+                        match = True
+                        score += 20
 
                 if match:
                     results.append({
@@ -305,38 +337,42 @@ def search_view(request):
                 g_candidates = g_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
 
             for g in g_candidates:
-                g_norm_name = strip_accents(g.name)
-                g_norm_desc = strip_accents(g.description)
-                g_norm_place = strip_accents(g.meeting_place)
-                g_norm_tags = [strip_accents(t.name) for t in g.tags.all()]
-
-                match = False
-                score = 0
-
-                if norm_query in g_norm_name:
+                if not norm_query:
                     match = True
-                    score += 85 if norm_query == g_norm_name else 55
-                elif any(w in g_norm_name for w in norm_words):
-                    match = True
-                    score += 35
+                    score = 40
+                else:
+                    g_norm_name = strip_accents(g.name)
+                    g_norm_desc = strip_accents(g.description)
+                    g_norm_place = strip_accents(g.meeting_place)
+                    g_norm_tags = [strip_accents(t.name) for t in g.tags.all()]
 
-                if any(norm_query in t for t in g_norm_tags):
-                    match = True
-                    score += 50
-                elif any(any(w in t for t in g_norm_tags) for w in norm_words):
-                    match = True
-                    score += 30
+                    match = False
+                    score = 0
 
-                if norm_query in g_norm_desc or any(w in g_norm_desc for w in norm_words):
-                    match = True
-                    score += 20
+                    if norm_query in g_norm_name:
+                        match = True
+                        score += 85 if norm_query == g_norm_name else 55
+                    elif any(w in g_norm_name for w in norm_words):
+                        match = True
+                        score += 35
 
-                if norm_query in g_norm_place:
-                    match = True
-                    score += 20
+                    if any(norm_query in t for t in g_norm_tags):
+                        match = True
+                        score += 50
+                    elif any(any(w in t for t in g_norm_tags) for w in norm_words):
+                        match = True
+                        score += 30
 
-                if g.is_featured:
-                    score += 10
+                    if norm_query in g_norm_desc or any(w in g_norm_desc for w in norm_words):
+                        match = True
+                        score += 20
+
+                    if norm_query in g_norm_place:
+                        match = True
+                        score += 20
+
+                    if g.is_featured:
+                        score += 10
 
                 if match:
                     group_emojis = {
@@ -372,8 +408,8 @@ def search_view(request):
         # Ordenar por puntaje de relevancia decreciente
         results.sort(key=lambda r: r["score"], reverse=True)
 
-        # Determinar si hay un Knowledge Panel (Ficha tipo Google Mi Negocio a la derecha)
-        if results and results[0]["score"] >= 50 and results[0]["type"] in ("comercio", "lugar", "comunidad"):
+        # Determinar si hay un Knowledge Panel (solo en búsqueda con texto, no al explorar una localidad)
+        if query and results and results[0]["score"] >= 50 and results[0]["type"] in ("comercio", "lugar", "comunidad"):
             knowledge_panel = results[0]
 
     elapsed = f"{time.perf_counter() - t_start:.2f}"
@@ -400,6 +436,7 @@ def search_view(request):
         "query": query,
         "tipo": tipo,
         "zona": zona_slug,
+        "selected_zone": selected_zone,
         "results": page_obj,
         "total_results": len(results),
         "elapsed_seconds": elapsed,

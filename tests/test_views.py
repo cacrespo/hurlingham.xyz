@@ -88,20 +88,26 @@ def test_map_view_and_api(client, sample_data):
     # Test HTML view
     response = client.get(reverse("map_hub:view"))
     assert response.status_code == 200
-    assert "hurlingham-poster-container" in response.content.decode("utf-8")
+    html = response.content.decode("utf-8")
+    assert "hurlingham-poster-container" in html
+    assert "hurlingham-pixel-canvas" in html
+    assert "W. C. Morris" in html
+    assert "pm-msg-modal" not in html
+    assert "hx-compose-btn" not in html
 
-    # Test Data API
+    # Test Data API (only curated landmarks & businesses; server messages disabled)
     api_resp = client.get(reverse("map_hub:data_api"))
     assert api_resp.status_code == 200
     data = api_resp.json()
     assert data["status"] == "success"
     assert len(data["landmarks"]) >= 1
     assert len(data["businesses"]) >= 1
-    assert len(data["messages"]) >= 1
+    assert data["messages"] == []
 
 
 @pytest.mark.django_db
-def test_post_message_on_map(client, sample_data):
+def test_post_message_on_map_disabled(client, sample_data):
+    before_count = MapMessage.objects.count()
     payload = {
         "author_name": "Vecina de Morris",
         "category": "saludo",
@@ -114,14 +120,9 @@ def test_post_message_on_map(client, sample_data):
         data=json.dumps(payload),
         content_type="application/json",
     )
-    assert response.status_code == 200
-    res_data = response.json()
-    assert res_data["status"] == "success"
-    assert res_data["item"]["author"] == "Vecina de Morris"
-
-    # Verify message is in DB
-    msg = MapMessage.objects.get(id=res_data["message_id"])
-    assert msg.is_approved is True
+    assert response.status_code == 403
+    assert response.json()["status"] == "disabled"
+    assert MapMessage.objects.count() == before_count
 
 
 @pytest.mark.django_db
@@ -173,6 +174,14 @@ def test_google_search_views(client, sample_data):
     search_html = search_resp.content.decode("utf-8")
     assert "Facu Juárez Downes" in search_html
     assert "resultado" in search_html
+
+    # 2b. Explore by locality without text query (?zona=hurlingham)
+    zone_resp = client.get(reverse("core:search") + "?zona=hurlingham")
+    assert zone_resp.status_code == 200
+    zone_html = zone_resp.content.decode("utf-8")
+    assert "Facu Juárez Downes" in zone_html
+    assert "Hurlingham Club" in zone_html
+    assert 'No se encontraron resultados para ""' not in zone_html
 
     # 3. Lucky redirect
     lucky_resp = client.get(reverse("core:lucky") + "?q=facu")

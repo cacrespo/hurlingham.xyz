@@ -1,36 +1,235 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Plano de Hurlingham (En preparación) | Hurlingham.xyz{% endblock %}
+{% block title %}Mapa Interactivo de Hurlingham | Hurlingham.xyz{% endblock %}
+
+{% block navbar_container_class %}w-full px-4 sm:px-5{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+{% endblock extra_head %}
 
 {% block content %}
-<div class="max-w-xl mx-auto px-4 py-20 sm:py-28 text-center select-none">
-  <div class="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-3xl mx-auto mb-5 shadow-sm border border-amber-200 dark:border-amber-800/60">
-    🗺️
-  </div>
-  
-  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-3">
-    <span>⏳</span> En preparación
-  </div>
+<div class="hx-map-shell">
 
-  <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3 font-serif">
-    Plano Catastral en Desarrollo
-  </h1>
+  <!-- Columna 1: Explorador Espacial en Vivo (ordenado por cercanía a la mira central) -->
+  <aside class="hx-map-sidebar" aria-label="Explorador de Hurlingham">
+    <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Explorador Espacial
+          </span>
+          <h1 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+            Mapa de Hurlingham
+          </h1>
+        </div>
+        <span id="hx-sidebar-cell" class="font-mono text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-emerald-400">
+          #69y6zm · Hurlingham
+        </span>
+      </div>
 
-  <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-md mx-auto">
-    Estamos ajustando la cartografía y referencias urbanas de Hurlingham. Esta sección estará disponible próximamente cuando la visualización esté completa.
-  </p>
+      <!-- Buscador instantáneo del panel lateral -->
+      <div class="relative">
+        <input
+          id="hx-sidebar-search"
+          type="text"
+          placeholder="Filtrar instituciones, lugares o comercios..."
+          class="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+        >
+        <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+      </div>
 
-  <div class="flex items-center justify-center gap-3">
-    <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition">
-      <span>🔍</span> Ir al Buscador
-    </a>
-    <a href="{% url 'directory:list' %}" class="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 transition">
-      <span>🛍️</span> Guía Comercial
-    </a>
-  </div>
+      <!-- Tabs de capas -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] font-semibold">
+        <button type="button" data-hx-filter="all" class="px-2.5 py-1 rounded-lg border bg-emerald-600 text-white border-emerald-600 whitespace-nowrap transition">
+          Todos (<span id="hx-cnt-all">0</span>)
+        </button>
+        <button type="button" data-hx-filter="landmarks" class="px-2.5 py-1 rounded-lg border border-transparent bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap transition">
+          🏛️ Lugares (<span id="hx-cnt-landmarks">0</span>)
+        </button>
+        <button type="button" data-hx-filter="businesses" class="px-2.5 py-1 rounded-lg border border-transparent bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap transition">
+          🛍️ Comercios (<span id="hx-cnt-businesses">0</span>)
+        </button>
+      </div>
 
-  <!-- Hidden placeholder to preserve template references during standby -->
-  <div id="hurlingham-poster-container" class="hidden"></div>
+      <!-- Subfiltros rápidos por tipo de lugar (Bomberos, Policía, Salud, Iglesias, Escuelas, Trenes...) -->
+      <div id="hx-subfilter-row" class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[10.5px] font-semibold">
+        <button type="button" data-hx-subtype="all" class="px-2 py-0.5 rounded-full bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 whitespace-nowrap transition">Todo</button>
+        <button type="button" data-hx-subtype="bomberos" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🚒 Bomberos</button>
+        <button type="button" data-hx-subtype="policia" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">👮 Policía</button>
+        <button type="button" data-hx-subtype="salud" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🏥 Salud</button>
+        <button type="button" data-hx-subtype="iglesia" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">⛪ Iglesias</button>
+        <button type="button" data-hx-subtype="educacion" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🏫 Escuelas</button>
+        <button type="button" data-hx-subtype="transporte" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🚂 Trenes</button>
+        <button type="button" data-hx-subtype="civico" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🏛️ Cívico</button>
+        <button type="button" data-hx-subtype="deporte" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🏆 Clubes</button>
+        <button type="button" data-hx-subtype="plaza" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">🌳 Plazas</button>
+      </div>
+
+      <!-- Alcance contextual: En vista actual vs Todo el partido -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/90 p-0.5 border border-slate-200/80 dark:border-slate-700/80 text-[10.5px] font-semibold">
+          <button type="button" data-hx-scope="viewport" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs transition">
+            📍 En vista
+          </button>
+          <button type="button" data-hx-scope="all" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+            🗺️ Todo el partido
+          </button>
+        </div>
+        <span id="hx-sidebar-showing" class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium"></span>
+      </div>
+    </div>
+
+    <!-- Lista dinámica ordenada por distancia a la mira -->
+    <div id="hx-sidebar-list" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+      <div class="text-center py-8 text-xs text-slate-400">Cargando puntos del partido...</div>
+    </div>
+
+    <!-- Pie compacto de referencias -->
+    <div class="px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+      <span>Hurlingham · Villa Tesei · W. C. Morris</span>
+      <span class="font-mono text-emerald-600 dark:text-emerald-400">Zero-Tile</span>
+    </div>
+  </aside>
+
+  <!-- Columna 2: Viewport del Mapa a Pantalla Completa con HUD Flotante Liquid Glass (Estilo Handshake) -->
+  <section id="hurlingham-poster-container" class="hx-map-viewport" aria-label="Mapa espacial interactivo de Hurlingham">
+
+    <!-- Lienzo Zero-Tile (Pixel Art Día / Pixel Art Noche / Radar Matrix) -->
+    <canvas id="hurlingham-pixel-canvas" aria-label="Mapa pixel art interactivo de Hurlingham"></canvas>
+
+    <!-- Lienzo Opcional Leaflet 2D (Estilos Minimalista, Cómic, Calles HD, Satélite, Dark) -->
+    <div id="hx-leaflet-container" class="hidden absolute inset-0 z-[5]"></div>
+
+    <!-- Tooltip flotante -->
+    <div id="pm-tooltip" class="hidden pointer-events-none absolute z-[500] px-2.5 py-1 rounded-lg bg-slate-950/90 text-white border border-emerald-500/60 font-mono text-[11px] whitespace-nowrap shadow-lg"></div>
+
+    <!-- TOP CHROME STACK (Localidades & Favoritos + Acciones) -->
+    <div class="hx-top-chrome-stack">
+      <div class="hx-top-chrome">
+        <!-- Chips de Localidades (Hurlingham, Villa Tesei, W. C. Morris) + Favoritos ★ -->
+        <div id="hx-bookmarks-row" class="hx-bookmarks-row" aria-label="Localidades y lugares guardados"></div>
+
+        <div class="hx-top-actions">
+          <button id="hx-save-place-btn" type="button" class="hx-icon-btn" title="Guardar celda en favoritos" aria-label="Guardar celda">
+            <span>★</span>
+          </button>
+          <button id="hx-locate-btn" type="button" class="hx-icon-btn" title="Centrar en mi ubicación / Partido" aria-label="Centrar en mi ubicación">
+            <span>◎</span>
+          </button>
+          <button id="hx-toggle-anim-btn" type="button" class="hx-icon-btn active hidden sm:inline-flex" title="Trenes y animaciones ON/OFF" aria-label="Animaciones">
+            <span>🚂</span>
+          </button>
+
+          <!-- Selector de Estilo Visual (Pixel Art / Radar Handshake / Mapa 2D Leaflet) -->
+          <div class="relative">
+            <button id="hx-style-menu-btn" type="button" class="hx-icon-btn" title="Cambiar estilo visual del mapa" aria-label="Estilo del mapa">
+              <span id="hx-style-current-label">🕹️ Pixel Día</span>
+              <span class="text-[10px] opacity-70">▾</span>
+            </button>
+
+            <div id="hx-style-dropdown" class="hx-style-dropdown hidden">
+              <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Zero-Tile Offline</div>
+              <button type="button" data-hx-style="pixel_day" class="hx-style-option active">
+                <span>🕹️</span> <span>Pixel Art Día (16-bit)</span>
+              </button>
+              <button type="button" data-hx-style="pixel_night" class="hx-style-option">
+                <span>🌙</span> <span>Pixel Art Noche (16-bit)</span>
+              </button>
+              <button type="button" data-hx-style="matrix_radar" class="hx-style-option">
+                <span>📡</span> <span>Radar Matrix (Handshake)</span>
+              </button>
+
+              <div class="my-1.5 border-t border-slate-200 dark:border-slate-700/80"></div>
+              <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Mapa 2D Calles</div>
+              <button type="button" data-hx-style="leaflet_clean" class="hx-style-option">
+                <span>☀️</span> <span>Minimalista Claro</span>
+              </button>
+              <button type="button" data-hx-style="leaflet_comic" class="hx-style-option">
+                <span>🎨</span> <span>Estilo Cómic / Ilustración</span>
+              </button>
+              <button type="button" data-hx-style="leaflet_streets" class="hx-style-option">
+                <span>🛣️</span> <span>Calles HD (Esri)</span>
+              </button>
+              <button type="button" data-hx-style="leaflet_satellite" class="hx-style-option">
+                <span>🛰️</span> <span>Satélite HD (Esri)</span>
+              </button>
+              <button type="button" data-hx-style="leaflet_dark" class="hx-style-option">
+                <span>🌑</span> <span>Dark Canvas (Esri)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta Flotante de Detalle (ítem individual o lista de cluster en la misma esquina) -->
+    <div id="pm-detail-card" class="hidden absolute top-28 right-4 w-[calc(100%-2rem)] sm:w-80 z-[480] rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 p-4 shadow-2xl max-h-[60vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="pm-detail-title" class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+          <p id="pm-detail-sub" class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 mt-0.5 font-mono"></p>
+        </div>
+        <button id="pm-detail-close" type="button" class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 text-xs font-bold flex items-center justify-center transition flex-shrink-0">✕</button>
+      </div>
+      <p id="pm-detail-address" class="hidden mt-2 px-2.5 py-1.5 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug break-words"></p>
+      <p id="pm-detail-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2"></p>
+      <p id="pm-detail-meta" class="hidden text-[11px] text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-800"></p>
+      <div id="pm-detail-actions" class="flex flex-wrap gap-2 mt-3"></div>
+      <div id="pm-cluster-list" class="hidden mt-3 space-y-1.5 border-t border-slate-200 dark:border-slate-800 pt-2.5"></div>
+    </div>
+
+    <!-- BOTTOM STACK (Tira de Niveles Geohash + Barra de Lectura de Mira Central & Stepper) -->
+    <div class="hx-bottom-stack">
+      <!-- Niveles jerárquicos interactivos -->
+      <div id="hx-level-strip" class="hx-level-strip" role="tablist" aria-label="Niveles de precisión Geohash"></div>
+
+      <!-- Barra inferior estilo BitChat / Handshake -->
+      <div class="hx-bottom-chrome">
+        <div class="min-w-0 flex flex-col gap-0.5">
+          <div class="flex items-center gap-2">
+            <span id="hx-cell-hash" class="font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              #69y6zm
+            </span>
+            <span id="hx-activity-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-orange-500 bg-orange-500/15">
+              <span>🔥</span><span id="hx-activity-count">0</span>
+            </span>
+          </div>
+          <span id="hx-cell-coverage" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            Barrio · ~1.2 km · Hurlingham · -34.588, -58.638
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <div class="hx-stepper" role="group" aria-label="Precisión y Zoom">
+            <button id="hx-step-minus" type="button" class="hx-stepper-btn" title="Alejar (menor precisión)" aria-label="Alejar">−</button>
+            <span class="hx-stepper-divider"></span>
+            <button id="hx-step-plus" type="button" class="hx-stepper-btn" title="Acercar (mayor precisión)" aria-label="Acercar">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
 </div>
+
+<!-- Leaflet JS (para los modos opcionales de Mapa 2D Calles / Satélite) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{% static 'js/pixel_map.js' %}?v=13"></script>
+<script>
+  // Sincronizar botón de tema Claro/Oscuro de la navbar con el mapa Pixel Art
+  function updateTileTheme() {
+    if (!window.hurlinghamSpatialMap) return;
+    const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+    const cur = window.hurlinghamSpatialMap.visualStyle;
+    if (cur === 'pixel_day' || cur === 'pixel_night') {
+      window.hurlinghamSpatialMap.setVisualStyle(isDark ? 'pixel_night' : 'pixel_day');
+    }
+  }
+</script>
 {% endblock content %}
+
+{% block footer %}{% endblock footer %}

@@ -69,7 +69,7 @@
   <!-- Top Navbar -->
   {% block navbar %}
   <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="{% block navbar_container_class %}max-w-7xl mx-auto px-4 sm:px-6 lg:px-8{% endblock %} h-16 flex items-center justify-between gap-4">
       
       <!-- Brand Logo -->
       <a href="{% url 'core:home' %}" class="flex items-center gap-2 group">
@@ -83,6 +83,9 @@
 
       <!-- Navigation Links -->
       <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="{% url 'map_hub:view' %}" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+          <span>🗺️</span> Mapa
+        </a>
         <a href="{% url 'directory:list' %}" class="px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
           <span>🛍️</span> Guía de Comercios
         </a>
@@ -120,6 +123,9 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-3 space-y-1">
       <a href="{% url 'core:home' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
         <span>🔍</span> Buscador
+      </a>
+      <a href="{% url 'map_hub:view' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <span>🗺️</span> Mapa Pixel Art
       </a>
       <a href="{% url 'directory:list' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
         <span>🛍️</span> Guía de Comercios
@@ -169,6 +175,7 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Secciones</h4>
           <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
             <li><a href="{% url 'core:home' %}" class="hover:text-brand-600 transition">Buscador</a></li>
+            <li><a href="{% url 'map_hub:view' %}" class="hover:text-brand-600 transition">Mapa Pixel Art</a></li>
             <li><a href="{% url 'directory:list' %}" class="hover:text-brand-600 transition">Guía Comercial</a></li>
             <li><a href="{% url 'news:list' %}" class="hover:text-brand-600 transition">Noticias Locales</a></li>
             <li><a href="{% url 'news:agenda' %}" class="hover:text-brand-600 transition">Agenda del Fin de Semana</a></li>

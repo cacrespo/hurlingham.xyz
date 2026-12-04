@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ query|default:"Búsqueda" }} | Hurlingham.xyz{% endblock %}
+{% block title %}{% if query %}{{ query }}{% elif selected_zone %}{{ selected_zone.name }}{% else %}Búsqueda{% endif %} | Hurlingham.xyz{% endblock %}
 
 {% block navbar %}
 <!-- Clean Top SERP Header (Mobile-optimized) -->
@@ -111,10 +111,14 @@
   
   <!-- Stats line -->
   <div class="text-xs text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">
-    {% if query %}
+    {% if query and selected_zone %}
+      Se encontraron <strong>{{ total_results }}</strong> resultado{{ total_results|pluralize:"s" }} para "<strong>{{ query }}</strong>" en <strong>{{ selected_zone.name }}</strong> ({{ elapsed_seconds }} s)
+    {% elif query %}
       Se encontraron <strong>{{ total_results }}</strong> resultado{{ total_results|pluralize:"s" }} para "<strong>{{ query }}</strong>" en {{ elapsed_seconds }} segundos
+    {% elif selected_zone %}
+      Mostrando <strong>{{ total_results }}</strong> resultado{{ total_results|pluralize:"s" }} en <strong>{{ selected_zone.name }}</strong> ({{ elapsed_seconds }} s)
     {% else %}
-      Escribí una búsqueda para explorar negocios, lugares, noticias y actividades de Hurlingham.
+      Escribí una búsqueda o elegí una localidad para explorar negocios, lugares, noticias y actividades de Hurlingham.
     {% endif %}
   </div>
 
@@ -208,7 +212,13 @@
       {% empty %}
       <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center sm:text-left max-w-xl">
         <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-200">
-          No se encontraron resultados para "{{ query }}"
+          {% if query %}
+            No se encontraron resultados para "{{ query }}"{% if selected_zone %} en {{ selected_zone.name }}{% endif %}
+          {% elif selected_zone %}
+            No hay resultados en {{ selected_zone.name }} para este filtro
+          {% else %}
+            Ingresá un término o elegí una localidad para buscar
+          {% endif %}
         </h3>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
           Sugerencias para tu búsqueda:
