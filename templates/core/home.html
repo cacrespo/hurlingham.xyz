@@ -228,25 +228,45 @@ function fetchSuggestions(query) {
 
       suggestionsList.innerHTML = '';
       data.suggestions.forEach(item => {
+        const rawUrl = typeof item.url === 'string' ? item.url : '#';
+        const safeUrl =
+          rawUrl.startsWith('/') || rawUrl.startsWith('https://') || rawUrl.startsWith('http://')
+            ? rawUrl
+            : '#';
+
         const row = document.createElement('a');
-        row.href = item.url;
+        row.href = safeUrl;
         row.className = 'flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-left group';
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <span class="text-base flex-shrink-0">${item.icon}</span>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate">
-                ${item.title}
-              </div>
-              <div class="text-[11px] text-slate-400 truncate">
-                ${item.subtitle}
-              </div>
-            </div>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex-shrink-0 ml-2">
-            ${item.type}
-          </span>
-        `;
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2.5 sm:gap-3 min-w-0';
+
+        const iconEl = document.createElement('span');
+        iconEl.className = 'text-base flex-shrink-0';
+        iconEl.textContent = item.icon || '';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate';
+        titleEl.textContent = item.title || '';
+
+        const subEl = document.createElement('div');
+        subEl.className = 'text-[11px] text-slate-400 truncate';
+        subEl.textContent = item.subtitle || '';
+
+        textWrap.appendChild(titleEl);
+        textWrap.appendChild(subEl);
+        left.appendChild(iconEl);
+        left.appendChild(textWrap);
+
+        const badge = document.createElement('span');
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex-shrink-0 ml-2';
+        badge.textContent = item.type || '';
+
+        row.appendChild(left);
+        row.appendChild(badge);
         suggestionsList.appendChild(row);
       });
 
