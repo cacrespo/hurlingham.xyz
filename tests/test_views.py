@@ -281,3 +281,73 @@ def test_submission_and_community_group(client, sample_data):
     assert "https://diarioanticipos.com/unahur-carrera" in detail_html
 
 
+@pytest.mark.django_db
+def test_submission_security_validations(client, sample_data):
+    from apps.core.models import CommunitySubmission
+
+    before = CommunitySubmission.objects.count()
+
+    # 1. Reject unsafe javascript: URL in website_url
+    bad_url_resp = client.post(
+        reverse("core:submit"),
+        data={
+            "submission_type": "comercio",
+            "title": "Comercio XSS",
+            "applicant_name": "Tester",
+            "applicant_contact": "1100000000",
+            "website_url": "javascript:alert(1)",
+            "description": "Prueba",
+        },
+    )
+    assert bad_url_resp.status_code == 200
+    assert "URL válida" in bad_url_resp.content.decode("utf-8")
+    assert CommunitySubmission.objects.count() == before
+
+    # 2. Reject invalid submission_type
+    bad_type_resp = client.post(
+        reverse("core:submit"),
+        data={
+            "submission_type": "invalido",
+            "title": "Propuesta Inválida",
+            "applicant_name": "Tester",
+            "applicant_contact": "1100000000",
+            "description": "Prueba",
+        },
+    )
+    assert bad_type_resp.status_code == 200
+    assert "Tipo de propuesta inválido" in bad_type_resp.content.decode("utf-8")
+    assert CommunitySubmission.objects.count() == before
+
+    # 3. Honeypot silently discards bot submissions without saving to DB
+    bot_resp = client.post(
+        reverse("core:submit"),
+        data={
+            "submission_type": "comercio",
+            "title": "Bot Spam",
+            "applicant_name": "Bot",
+            "applicant_contact": "1100000000",
+            "company_fax": "http://spam.example",
+            "description": "Spam",
+        },
+    )
+    assert bot_resp.status_code == 200
+    assert CommunitySubmission.objects.count() == before
+
+
+def test_prod_settings_rejects_missing_or_insecure_secret_key():
+    import subprocess
+    import sys
+
+    for bad_key in ("", "short-key", "django-insecure-dev-fallback-key", "dummy-build-key-123456789012345678901234"):
+        env = {"PATH": "", "DJANGO_SETTINGS_MODULE": "config.settings.prod", "SECRET_KEY": bad_key}
+        res = subprocess.run(
+            [sys.executable, "-c", "import config.settings.prod"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        assert res.returncode != 0
+        assert "ImproperlyConfigured" in res.stderr
+
+
+

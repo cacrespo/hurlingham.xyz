@@ -3,7 +3,9 @@ import time
 import unicodedata
 from urllib.parse import urlencode
 
+from django.core.exceptions import ValidationError
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
+from django.core.validators import URLValidator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
@@ -535,25 +537,52 @@ def submission_view(request):
     zones = Zone.objects.all()
     categories = Category.objects.all()
     success = False
+    form_error = None
+
+    valid_types = {choice[0] for choice in CommunitySubmission.SUBMISSION_TYPES}
+    http_url_validator = URLValidator(schemes=["http", "https"])
 
     if request.method == "POST":
+        # Honeypot anti-bots: si se completa el campo oculto, descartar en silencio
+        if request.POST.get("company_fax", "").strip():
+            return render(
+                request,
+                "core/submit.html",
+                {"zones": zones, "categories": categories, "success": True, "form_error": None},
+            )
+
         submission_type = request.POST.get("submission_type", "comercio").strip()
-        title = request.POST.get("title", "").strip()
-        applicant_name = request.POST.get("applicant_name", "").strip()
-        applicant_contact = request.POST.get("applicant_contact", "").strip()
+        title = request.POST.get("title", "").strip()[:180]
+        applicant_name = request.POST.get("applicant_name", "").strip()[:100]
+        applicant_contact = request.POST.get("applicant_contact", "").strip()[:120]
         zone_id = request.POST.get("zone", "").strip()
-        category_text = request.POST.get("category_text", "").strip()
-        address = request.POST.get("address", "").strip()
-        whatsapp = request.POST.get("whatsapp", "").strip()
-        instagram = request.POST.get("instagram", "").strip().lstrip("@")
+        category_text = request.POST.get("category_text", "").strip()[:100]
+        address = request.POST.get("address", "").strip()[:200]
+        whatsapp = request.POST.get("whatsapp", "").strip()[:50]
+        instagram = request.POST.get("instagram", "").strip().lstrip("@")[:80]
         website_url = request.POST.get("website_url", "").strip()
-        source_name = request.POST.get("source_name", "").strip()
+        source_name = request.POST.get("source_name", "").strip()[:120]
         source_url = request.POST.get("source_url", "").strip()
         event_date_str = request.POST.get("event_date", "").strip()
         description = request.POST.get("description", "").strip()
-        schedule_or_date = request.POST.get("schedule_or_date", "").strip()
-        price_info = request.POST.get("price_info", "").strip()
-        tags_text = request.POST.get("tags_text", "").strip()
+        schedule_or_date = request.POST.get("schedule_or_date", "").strip()[:150]
+        price_info = request.POST.get("price_info", "").strip()[:100]
+        tags_text = request.POST.get("tags_text", "").strip()[:200]
+
+        if submission_type not in valid_types:
+            form_error = "Tipo de propuesta inválido."
+
+        if not form_error and website_url:
+            try:
+                http_url_validator(website_url)
+            except ValidationError:
+                form_error = "El sitio web debe ser una URL válida que comience con http:// o https://."
+
+        if not form_error and source_url:
+            try:
+                http_url_validator(source_url)
+            except ValidationError:
+                form_error = "El enlace de la fuente debe ser una URL válida que comience con http:// o https://."
 
         event_date_val = None
         if event_date_str:
@@ -563,7 +592,7 @@ def submission_view(request):
             except ValueError:
                 event_date_val = None
 
-        if title and applicant_name and applicant_contact:
+        if not form_error and title and applicant_name and applicant_contact:
             zone_obj = None
             if zone_id and zone_id != "general":
                 try:
@@ -597,5 +626,6 @@ def submission_view(request):
         "zones": zones,
         "categories": categories,
         "success": success,
+        "form_error": form_error,
     }
     return render(request, "core/submit.html", context)

@@ -1,8 +1,23 @@
 import os
 
+from django.core.exceptions import ImproperlyConfigured
+
 from .base import *  # noqa: F403
 
 DEBUG = False
+
+# Enforce an explicit, strong SECRET_KEY in production (never allow dev/dummy fallbacks)
+_secret_key = os.environ.get("SECRET_KEY", "").strip()
+_insecure_prefixes = ("django-insecure-", "dummy-", "change-me")
+if (
+    not _secret_key
+    or len(_secret_key) < 32
+    or any(_secret_key.lower().startswith(p) for p in _insecure_prefixes)
+):
+    raise ImproperlyConfigured(
+        "SECRET_KEY debe configurarse en producción con al menos 32 caracteres aleatorios."
+    )
+SECRET_KEY = _secret_key
 
 # Allowed Hosts from env
 _allowed_hosts = os.environ.get(
