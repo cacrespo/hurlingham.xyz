@@ -154,8 +154,20 @@ html {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  user-select: none;
   touch-action: none;
+}
+
+#pm-detail-card,
+#pm-detail-card *,
+.hx-bottom-chrome,
+.hx-bottom-chrome * {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#pm-detail-card button,
+#pm-detail-card a {
+  cursor: pointer;
 }
 
 #hurlingham-pixel-canvas {
@@ -163,6 +175,8 @@ html {
   width: 100%;
   height: 100%;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   image-rendering: -moz-crisp-edges;
   image-rendering: -webkit-crisp-edges;
   image-rendering: pixelated;
