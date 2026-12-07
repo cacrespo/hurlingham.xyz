@@ -46,11 +46,17 @@ RUN apt-get update \
     && useradd --create-home --shell /bin/bash appuser
 
 # Collect static files for WhiteNoise using an ephemeral build-time key
-RUN SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')" \
-    uv run python manage.py collectstatic --no-input \
+RUN chmod +x /usr/src/app/entrypoint.sh \
+    && mkdir -p /usr/src/app/backups /usr/src/app/media \
+    && SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')" \
+       uv run python manage.py collectstatic --no-input \
     && chown -R appuser:appuser /usr/src/app
 
 USER appuser
 
+EXPOSE 8001
+
+ENTRYPOINT ["/usr/src/app/entrypoint.sh"]
+
 # Run Gunicorn WSGI server on port 8001
-CMD ["uv", "run", "gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8001"]
+CMD ["uv", "run", "gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8001", "--workers", "3", "--timeout", "60"]

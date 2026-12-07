@@ -1,0 +1,38 @@
+services:
+  web:
+    image: ghcr.io/cacrespo/hurlingham.xyz:latest
+    container_name: hurlingham_web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8085}:8001"
+    env_file:
+      - ./.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./media:/usr/src/app/media
+      - ./backups:/usr/src/app/backups
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  db:
+    image: postgres:15-alpine
+    container_name: hurlingham_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hurlingham_db}
+      POSTGRES_USER: ${POSTGRES_USER:-hurlingham}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD es obligatoria}
+    volumes:
+      - postgres_hurlingham_data:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hurlingham} -d ${POSTGRES_DB:-hurlingham_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+
+volumes:
+  postgres_hurlingham_data:
