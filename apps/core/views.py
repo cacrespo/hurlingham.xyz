@@ -50,18 +50,6 @@ def home_view(request):
     categories = Category.objects.all()[:10]
     landmarks = Landmark.objects.all()[:6]
 
-    # Trending search shortcuts (styled like Google trending queries)
-    trending_queries = [
-        {"label": "Facu Pastelería", "query": "Facu Juárez Downes", "icon": "🥐"},
-        {"label": "Hurlingham Club", "query": "Hurlingham Club", "icon": "🏇"},
-        {"label": "UNAHUR", "query": "Universidad Nacional de Hurlingham", "icon": "🎓"},
-        {"label": "Cervecería Ravenscroft", "query": "Ravenscroft", "icon": "🍻"},
-        {"label": "Gastronomía & Bares", "query": "Gastronomía", "icon": "🍕"},
-        {"label": "Eventos del finde", "query": "Feria", "icon": "📅"},
-        {"label": "Estaciones de tren", "query": "Estación", "icon": "🚂"},
-        {"label": "Farmacias de turno", "query": "Farmacia", "icon": "💊"},
-    ]
-
     total_businesses = Business.objects.filter(is_active=True).count()
     total_messages = MapMessage.objects.filter(is_approved=True).count()
     total_landmarks = Landmark.objects.count()
@@ -71,7 +59,6 @@ def home_view(request):
         "featured_businesses": featured_businesses,
         "categories": categories,
         "landmarks": landmarks,
-        "trending_queries": trending_queries,
         "stats": {
             "businesses": total_businesses,
             "messages": total_messages,
@@ -182,6 +169,7 @@ def search_view(request):
                         "hours": b.hours_text,
                         "whatsapp_url": b.whatsapp_url,
                         "subsite_url": b.subsite_url or b.website_url,
+                        "map_url": f"{reverse('map_hub:view')}?business={b.id}" if b.latitude and b.longitude else "",
                         "tags": list(b.tags.all()[:4]),
                         "item": b,
                     })
@@ -226,7 +214,8 @@ def search_view(request):
                         "badge_color": "amber",
                         "icon": LANDMARK_EMOJIS.get(lm.landmark_type, "🏛️"),
                         "title": lm.name,
-                        "url": reverse("map_hub:view"),
+                        "url": f"{reverse('map_hub:view')}?landmark={lm.id}",
+                        "map_url": f"{reverse('map_hub:view')}?landmark={lm.id}",
                         "breadcrumb": f"hurlingham.xyz › mapa › {lm.slug}",
                         "description": lm.description,
                         "address": lm.address,
@@ -514,7 +503,7 @@ def search_suggestions_api(request):
                 "subtitle": f"{lm.get_landmark_type_display()} • {lm.address}",
                 "type": "Lugar",
                 "icon": LANDMARK_EMOJIS.get(lm.landmark_type, "🏛️"),
-                "url": reverse("map_hub:view"),
+                "url": f"{reverse('map_hub:view')}?landmark={lm.id}",
             })
             if len(suggestions) >= 6:
                 break

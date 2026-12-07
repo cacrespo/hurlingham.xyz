@@ -5,7 +5,7 @@
 
 {% block navbar %}
 <!-- Minimal Clean Top Header -->
-<header class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-xs sm:text-sm z-50">
+<header class="w-full h-16 px-4 sm:px-6 flex items-center justify-between text-xs sm:text-sm z-50">
   <!-- Left: Clean and empty (Hurlingham, Buenos Aires removed per user request) -->
   <div></div>
 
@@ -17,7 +17,7 @@
     <a href="{% url 'core:submit' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">Sumar al portal</a>
 
     <!-- Theme Toggle -->
-    <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition" title="Cambiar tema">
+    <button id="theme-toggle-btn" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors" title="Cambiar tema">
       <span id="theme-icon-light" class="hidden">🌙</span>
       <span id="theme-icon-dark" class="hidden">☀️</span>
     </button>
@@ -53,7 +53,7 @@
   <div class="w-full max-w-2xl relative px-1 sm:px-0">
     <form id="hurlingham-search-form" action="{% url 'core:search' %}" method="GET" class="w-full">
       
-      <div class="relative flex items-center w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-2xl shadow-sm hover:shadow-lg focus-within:shadow-xl focus-within:border-emerald-600 dark:focus-within:border-emerald-500 transition-all duration-200 px-3.5 sm:px-4 py-3 sm:py-3.5">
+      <div class="relative flex items-center w-full h-[52px] sm:h-[56px] bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-2xl shadow-sm hover:shadow-lg focus-within:shadow-xl focus-within:border-emerald-600 dark:focus-within:border-emerald-500 transition-[border-color,box-shadow] duration-200 px-3.5 sm:px-4">
         
         <!-- Search icon -->
         <div class="text-emerald-600 dark:text-emerald-400 mr-2.5 sm:mr-3 flex-shrink-0">
@@ -70,16 +70,16 @@
           autocomplete="off" 
           autofocus 
           placeholder="Buscar comercios, lugares, calles, noticias..."
-          class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-base focus:outline-none"
+          class="w-full h-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-base leading-normal focus:outline-none"
         >
 
         <!-- Right Controls: Keyboard shortcut badge & Clear button -->
-        <div class="flex items-center gap-2 ml-2 flex-shrink-0">
-          <button type="button" id="clear-input-btn" class="hidden text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" title="Borrar búsqueda">
+        <div class="flex items-center gap-2 ml-2 flex-shrink-0 h-6">
+          <button type="button" id="clear-input-btn" class="invisible pointer-events-none w-6 h-6 inline-flex items-center justify-center rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 leading-none" title="Borrar búsqueda" aria-hidden="true" tabindex="-1">
             ✕
           </button>
           
-          <kbd class="hidden md:inline-block px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 select-none">
+          <kbd class="hidden md:inline-flex items-center justify-center h-6 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 select-none">
             /
           </kbd>
         </div>
@@ -119,24 +119,6 @@
     <a href="{% url 'core:search' %}?zona=hurlingham" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">Hurlingham</a>
     <a href="{% url 'core:search' %}?zona=tesei" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">Villa Tesei</a>
     <a href="{% url 'core:search' %}?zona=morris" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">W. C. Morris</a>
-  </div>
-
-  <!-- Trending local shortcuts (chips) -->
-  <div class="mt-7 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200/60 dark:border-slate-800/60 w-full max-w-2xl text-center px-1 sm:px-0">
-    <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5 sm:mb-3">
-      Búsquedas populares en el barrio
-    </div>
-    <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-      {% for t in trending_queries %}
-      <a 
-        href="{% url 'core:search' %}?q={{ t.query|urlencode }}" 
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-800 transition"
-      >
-        <span>{{ t.icon }}</span>
-        <span>{{ t.label }}</span>
-      </a>
-      {% endfor %}
-    </div>
   </div>
 
   <!-- Hidden container with featured businesses so tests and screen readers find them -->
@@ -194,12 +176,19 @@ const suggestionsList = document.getElementById('suggestions-list');
 let debounceTimer = null;
 
 if (searchInput) {
+  const setClearVisible = (visible) => {
+    clearBtn.classList.toggle('invisible', !visible);
+    clearBtn.classList.toggle('pointer-events-none', !visible);
+    clearBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    clearBtn.tabIndex = visible ? 0 : -1;
+  };
+
   searchInput.addEventListener('input', () => {
     const val = searchInput.value.trim();
     if (val) {
-      clearBtn.classList.remove('hidden');
+      setClearVisible(true);
     } else {
-      clearBtn.classList.add('hidden');
+      setClearVisible(false);
       suggestionsBox.classList.add('hidden');
       return;
     }
@@ -212,7 +201,7 @@ if (searchInput) {
 
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
-    clearBtn.classList.add('hidden');
+    setClearVisible(false);
     suggestionsBox.classList.add('hidden');
     searchInput.focus();
   });

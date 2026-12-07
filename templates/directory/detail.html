@@ -43,6 +43,11 @@
 
       <!-- Action buttons -->
       <div class="flex flex-col gap-2 min-w-[200px]">
+        {% if business.latitude and business.longitude %}
+        <a href="{% url 'map_hub:view' %}?business={{ business.id }}" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
+          <span>🗺️</span> Ver en el mapa
+        </a>
+        {% endif %}
         {% if business.whatsapp_url %}
         <a href="{{ business.whatsapp_url }}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
           <span>💬</span> Contactar por WhatsApp

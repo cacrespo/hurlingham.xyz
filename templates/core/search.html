@@ -40,13 +40,13 @@
         <input type="hidden" name="zona" value="{{ zona }}">
         {% endif %}
         
-        <div class="relative flex items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-xl shadow-sm focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:shadow-md focus-within:border-emerald-600 dark:focus-within:border-emerald-500 px-3.5 py-2 transition-all">
+        <div class="relative flex items-center h-10 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 rounded-xl shadow-sm focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:shadow-md focus-within:border-emerald-600 dark:focus-within:border-emerald-500 px-3.5 transition-[border-color,box-shadow,background-color]">
           <input 
             type="text" 
             name="q" 
             value="{{ query }}" 
             placeholder="Buscar en Hurlingham..."
-            class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none pr-8"
+            class="w-full h-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm leading-normal focus:outline-none pr-8"
           >
           <button type="submit" class="text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 p-1 flex-shrink-0" title="Buscar">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -143,7 +143,12 @@
         </p>
 
         <!-- CTA Buttons -->
-        <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+          {% if knowledge_panel.map_url %}
+          <a href="{{ knowledge_panel.map_url }}" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>🗺️</span> Ver en el mapa
+          </a>
+          {% endif %}
           {% if knowledge_panel.whatsapp_url %}
           <a href="{{ knowledge_panel.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
             <span>💬</span> WhatsApp
@@ -151,7 +156,7 @@
           {% endif %}
           {% if knowledge_panel.subsite_url %}
           <a href="{{ knowledge_panel.subsite_url }}" target="_blank" rel="noopener" class="flex-1 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1">
-            <span>🍰</span> Web
+            <span>🌐</span> Web
           </a>
           {% endif %}
         </div>
@@ -194,6 +199,12 @@
           </span>
           {% endif %}
 
+          {% if r.map_url %}
+          <a href="{{ r.map_url }}" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700 font-semibold transition text-xs">
+            <span>🗺️</span> Ver en el mapa
+          </a>
+          {% endif %}
+
           {% if r.whatsapp_url %}
           <a href="{{ r.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-sm text-xs">
             <span>💬</span> WhatsApp
@@ -202,7 +213,7 @@
 
           {% if r.subsite_url %}
           <a href="{{ r.subsite_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-semibold hover:bg-amber-100 transition text-xs">
-            <span>🍰</span> Sitio Oficial
+            <span>🌐</span> Sitio Oficial
           </a>
           {% endif %}
 
@@ -278,7 +289,12 @@
         </p>
 
         <!-- CTA Buttons Row -->
-        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+          {% if knowledge_panel.map_url %}
+          <a href="{{ knowledge_panel.map_url }}" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>🗺️</span> Ver en el mapa
+          </a>
+          {% endif %}
           {% if knowledge_panel.whatsapp_url %}
           <a href="{{ knowledge_panel.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
             <span>💬</span> WhatsApp
@@ -287,7 +303,7 @@
           
           {% if knowledge_panel.subsite_url %}
           <a href="{{ knowledge_panel.subsite_url }}" target="_blank" rel="noopener" class="flex-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1 transition">
-            <span>🍰</span> Web
+            <span>🌐</span> Web
           </a>
           {% endif %}
         </div>

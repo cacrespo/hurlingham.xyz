@@ -540,10 +540,10 @@ class HurlinghamSpatialMap {
     // Favoritos guardados en localStorage (estilo Saved Places de Handshake)
     this.savedPlaces = this.loadSavedPlaces();
 
-    // Datos y filtros
+    // Datos y filtros unificados
     this.items = [];
-    this.activeFilter = 'all';
-    this.activeSubtype = 'all'; // all | bomberos | policia | salud | iglesia | educacion | transporte | civico | deporte | plaza
+    this.activeSubtype = 'all'; // all | bomberos | policia | salud | educacion | iglesia | transporte | civico | deporte | canchas | plaza | cultural | gastronomia | automotor
+    this.filtersExpanded = true;
     this.sidebarScope = 'viewport'; // viewport | all
     this.sidebarQuery = '';
 
@@ -900,8 +900,11 @@ class HurlinghamSpatialMap {
 
       list.push({
         id: `lm-${lm.id}`,
+        rawId: lm.id,
         layer: 'landmarks',
         subtype: lm.type,
+        filterGroup: lm.type === 'historico' ? 'civico' : lm.type,
+        zoneSlug: lm.zone_slug || 'hurlingham',
         spriteKey: st.sprite,
         badge: lm.type_display,
         color: st.color,
@@ -920,14 +923,35 @@ class HurlinghamSpatialMap {
       });
     });
 
+    const bizGroupMap = {
+      automotor: 'automotor',
+      'deportes-canchas': 'canchas',
+      gastronomia: 'gastronomia',
+      'cafe-pasteleria': 'gastronomia',
+      salud: 'salud',
+      educacion: 'educacion',
+      seguridad: 'policia',
+    };
+    const bizColorMap = {
+      automotor: '#f59e0b',
+      canchas: '#10b981',
+      gastronomia: '#fb7185',
+      salud: '#f43f5e',
+    };
+
     (data.businesses || []).forEach((b) => {
       const p = this.latLngToPixel(b.lat, b.lng);
+      const fg = bizGroupMap[b.category_slug] || 'gastronomia';
       list.push({
         id: `biz-${b.id}`,
+        rawId: b.id,
         layer: 'businesses',
+        subtype: fg,
+        filterGroup: fg,
+        zoneSlug: b.zone_slug || 'hurlingham',
         spriteKey: 'business',
         badge: b.category || 'Comercio',
-        color: '#34d399',
+        color: bizColorMap[fg] || '#34d399',
         name: b.name,
         subtitle: `${b.category} · ${b.zone}`,
         address: b.address,
@@ -952,17 +976,47 @@ class HurlinghamSpatialMap {
 
     this.items = list;
     this.syncCenterFromCamera(true);
-    this.updateFilterCounts();
+    this.syncSubtypeButtons();
+    this.syncActiveLocalityPill();
     if (this.leafletMap) this.syncLeafletMarkers();
+    this.applyInitialUrlFocus();
+  }
+
+  applyInitialUrlFocus() {
+    const params = new URLSearchParams(window.location.search);
+    const lmId = params.get('landmark');
+    const bizId = params.get('business');
+    let targetId = null;
+    if (lmId) targetId = `lm-${lmId}`;
+    else if (bizId) targetId = `biz-${bizId}`;
+    if (!targetId) return;
+
+    const match = this.items.find((it) => it.id === targetId);
+    if (!match) return;
+
+    this.selectedItem = match;
+    if (this.isLeafletMode() && this.leafletMap) {
+      this.leafletMap.setView([match.lat, match.lng], 16, { animate: true });
+    } else if (this.meta) {
+      const px = this.latLngToPixel(match.lat, match.lng);
+      this.focusMapPoint(px.x, px.y, Math.max(this.zoom, 2.3), true);
+    }
+    this.showDetailCard(match);
+    this.renderSidebar();
   }
 
   getFilteredItems() {
     const q = this.sidebarQuery.trim().toLowerCase();
     return this.items.filter((it) => {
-      if (this.activeFilter !== 'all' && it.layer !== this.activeFilter) return false;
-      if (this.activeSubtype !== 'all') {
-        if (it.layer !== 'landmarks' || it.subtype !== this.activeSubtype) return false;
+      // 1. Filtro de localidad (se combina con categoría y búsqueda)
+      if (this.activeLocalitySlug && it.zoneSlug !== this.activeLocalitySlug) {
+        return false;
       }
+      // 2. Filtro unificado de categoría / tipo
+      if (this.activeSubtype !== 'all' && it.filterGroup !== this.activeSubtype) {
+        return false;
+      }
+      // 3. Filtro de texto
       if (!q) return true;
       const hay = `${it.name} ${it.subtitle || ''} ${it.address || ''} ${it.description || ''} #${it.geohash}`.toLowerCase();
       return hay.includes(q);
@@ -970,14 +1024,7 @@ class HurlinghamSpatialMap {
   }
 
   updateFilterCounts() {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    set('hx-cnt-all', this.items.length);
-    set('hx-cnt-landmarks', this.items.filter((i) => i.layer === 'landmarks').length);
-    set('hx-cnt-businesses', this.items.filter((i) => i.layer === 'businesses').length);
-    set('hx-cnt-messages', this.items.filter((i) => i.layer === 'messages').length);
+    // Mantenido como no-op compatible; los conteos en vivo se muestran en #hx-sidebar-showing
   }
 
   /* ==========================================================================
@@ -1086,17 +1133,36 @@ class HurlinghamSpatialMap {
     return '#10b981';
   }
 
+  syncActiveLocalityPill() {
+    const pill = document.getElementById('hx-active-locality-pill');
+    const lbl = document.getElementById('hx-active-locality-label');
+    if (!pill || !lbl) return;
+    if (!this.activeLocalitySlug) {
+      pill.classList.add('hidden');
+      return;
+    }
+    const names = { hurlingham: 'Hurlingham', 'villa-tesei': 'Villa Tesei', morris: 'W. C. Morris' };
+    lbl.textContent = `📍 ${names[this.activeLocalitySlug] || this.activeLocalitySlug}`;
+    pill.classList.remove('hidden');
+  }
+
   toggleLocalityHighlight(slug, preset) {
     if (this.activeLocalitySlug === slug) {
       this.activeLocalitySlug = null;
       this.renderBookmarksRow();
+      this.syncActiveLocalityPill();
       this.syncLeafletLocalityOverlay();
+      this.renderSidebar();
+      if (this.leafletMap) this.syncLeafletMarkers();
       return;
     }
 
     this.activeLocalitySlug = slug;
     this.renderBookmarksRow();
+    this.syncActiveLocalityPill();
     this.syncLeafletLocalityOverlay();
+    this.renderSidebar();
+    if (this.leafletMap) this.syncLeafletMarkers();
 
     const info = LOCALITY_POLYGONS && LOCALITY_POLYGONS[slug];
     if (info && Array.isArray(info.rings) && info.rings.length > 0) {
@@ -1161,7 +1227,13 @@ class HurlinghamSpatialMap {
   }
 
   getItemEmoji(it) {
-    if (it.layer === 'businesses') return '🛍️';
+    if (it.layer === 'businesses') {
+      if (it.filterGroup === 'automotor') return '🚗';
+      if (it.filterGroup === 'canchas') return '⚽';
+      if (it.filterGroup === 'gastronomia') return '🍽️';
+      if (it.filterGroup === 'salud') return '🏥';
+      return '🛍️';
+    }
     if (it.layer === 'messages') return '💬';
     if (it.spriteKey === 'fire') return '🚒';
     if (it.spriteKey === 'police') return '👮';
@@ -1615,29 +1687,30 @@ class HurlinghamSpatialMap {
       });
     }
 
-    document.querySelectorAll('[data-hx-filter]').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        this.activeFilter = tab.getAttribute('data-hx-filter');
-        if (this.activeFilter === 'businesses' || this.activeFilter === 'messages') {
-          this.activeSubtype = 'all';
-          this.syncSubtypeButtons();
-        }
-        document.querySelectorAll('[data-hx-filter]').forEach((t) => {
-          t.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
-          t.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-        });
-        tab.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-        tab.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
-        const subRow = document.getElementById('hx-subfilter-row');
-        if (subRow) {
-          subRow.classList.toggle('hidden', this.activeFilter === 'businesses' || this.activeFilter === 'messages');
-        }
-        this.renderSidebar();
-        if (this.leafletMap) this.syncLeafletMarkers();
+    // Toggle para mostrar/ocultar la grilla de filtros apilados
+    const toggleFiltersBtn = document.getElementById('hx-toggle-filters-btn');
+    const subRowEl = document.getElementById('hx-subfilter-row');
+    const toggleArrowEl = document.getElementById('hx-toggle-filters-arrow');
+    if (toggleFiltersBtn && subRowEl) {
+      toggleFiltersBtn.addEventListener('click', () => {
+        this.filtersExpanded = !this.filtersExpanded;
+        subRowEl.classList.toggle('hidden', !this.filtersExpanded);
+        toggleFiltersBtn.setAttribute('aria-expanded', String(this.filtersExpanded));
+        if (toggleArrowEl) toggleArrowEl.textContent = this.filtersExpanded ? '▴' : '▾';
       });
-    });
+    }
 
-    // Subfiltros rápidos de tipo de lugar (Bomberos, Policía, Salud, Iglesias, Escuelas, Trenes...)
+    // Quitar filtro de localidad desde el pill del panel lateral
+    const activeLocPill = document.getElementById('hx-active-locality-pill');
+    if (activeLocPill) {
+      activeLocPill.addEventListener('click', () => {
+        if (this.activeLocalitySlug) {
+          this.toggleLocalityHighlight(this.activeLocalitySlug);
+        }
+      });
+    }
+
+    // Filtros unificados por categoría / tipo (combinables con localidad y búsqueda)
     document.querySelectorAll('[data-hx-subtype]').forEach((chip) => {
       chip.addEventListener('click', () => {
         this.activeSubtype = chip.getAttribute('data-hx-subtype');
@@ -1854,8 +1927,10 @@ class HurlinghamSpatialMap {
   }
 
   syncSubtypeButtons() {
+    let activeLabel = 'Todo';
     document.querySelectorAll('[data-hx-subtype]').forEach((btn) => {
       const active = btn.getAttribute('data-hx-subtype') === this.activeSubtype;
+      if (active) activeLabel = btn.textContent.trim();
       btn.classList.toggle('bg-slate-900', active);
       btn.classList.toggle('dark:bg-emerald-500', active);
       btn.classList.toggle('text-white', active);
@@ -1865,6 +1940,8 @@ class HurlinghamSpatialMap {
       btn.classList.toggle('text-slate-600', !active);
       btn.classList.toggle('dark:text-slate-300', !active);
     });
+    const badge = document.getElementById('hx-active-filter-badge');
+    if (badge) badge.textContent = activeLabel;
   }
 
   computeScreenClusters() {
@@ -2056,6 +2133,24 @@ class HurlinghamSpatialMap {
       a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold rounded-lg transition';
       a.textContent = 'Ver ficha →';
       actions.appendChild(a);
+    }
+    if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+      const gmaps = document.createElement('a');
+      gmaps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.lat},${item.lng}`)}`;
+      gmaps.target = '_blank';
+      gmaps.rel = 'noopener';
+      gmaps.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-lg transition';
+      gmaps.textContent = '📍 Google Maps';
+      actions.appendChild(gmaps);
+    }
+
+    // Actualizar URL con enlace compartible directo a este punto
+    if (item.rawId && window.history && window.history.replaceState) {
+      const paramKey = item.layer === 'landmarks' ? 'landmark' : item.layer === 'businesses' ? 'business' : null;
+      if (paramKey) {
+        const nextUrl = `${window.location.pathname}?${paramKey}=${encodeURIComponent(item.rawId)}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
     }
 
     card.classList.remove('hidden');
@@ -2698,8 +2793,8 @@ class HurlinghamSpatialMap {
       const compactFarView =
         !isHighlighted &&
         this.zoom < 0.95 &&
-        this.activeFilter === 'all' &&
         this.activeSubtype === 'all' &&
+        !this.activeLocalitySlug &&
         (it.layer === 'businesses' || it.layer === 'messages' || (it.layer === 'landmarks' && !it.isMajor));
 
       if (isMatrix || compactFarView) {

@@ -94,6 +94,11 @@ def test_map_view_and_api(client, sample_data):
     assert "W. C. Morris" in html
     assert "pm-msg-modal" not in html
     assert "hx-compose-btn" not in html
+    # Unified filters without Lugares/Comercios split and with collapsible wrap grid + locality pill
+    assert 'data-hx-filter="landmarks"' not in html
+    assert 'data-hx-filter="businesses"' not in html
+    assert "hx-toggle-filters-btn" in html
+    assert "hx-active-locality-pill" in html
 
     # Test Data API (only curated landmarks & businesses; server messages disabled)
     api_resp = client.get(reverse("map_hub:data_api"))
@@ -102,6 +107,8 @@ def test_map_view_and_api(client, sample_data):
     assert data["status"] == "success"
     assert len(data["landmarks"]) >= 1
     assert len(data["businesses"]) >= 1
+    assert data["landmarks"][0]["zone_slug"] == "hurlingham"
+    assert data["businesses"][0]["zone_slug"] == "hurlingham"
     assert data["messages"] == []
 
 
@@ -167,6 +174,7 @@ def test_google_search_views(client, sample_data):
     assert "Buscar en Hurlingham" in home_html
     assert "Descubrir al azar" in home_html
     assert "search-input" in home_html
+    assert "Búsquedas populares en el barrio" not in home_html
 
     # 2. Search query results
     search_resp = client.get(reverse("core:search") + "?q=facu")
@@ -174,6 +182,7 @@ def test_google_search_views(client, sample_data):
     search_html = search_resp.content.decode("utf-8")
     assert "Facu Juárez Downes" in search_html
     assert "resultado" in search_html
+    assert "🍰" not in search_html
 
     # 2b. Explore by locality without text query (?zona=hurlingham)
     zone_resp = client.get(reverse("core:search") + "?zona=hurlingham")
@@ -181,6 +190,8 @@ def test_google_search_views(client, sample_data):
     zone_html = zone_resp.content.decode("utf-8")
     assert "Facu Juárez Downes" in zone_html
     assert "Hurlingham Club" in zone_html
+    assert f"?landmark={sample_data['landmark'].id}" in zone_html
+    assert f"?business={sample_data['business'].id}" in zone_html
     assert 'No se encontraron resultados para ""' not in zone_html
 
     # 3. Lucky redirect

@@ -4,6 +4,7 @@ from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
 
+from apps.core.geo import resolve_locality_slug
 from apps.directory.models import Business, Zone
 
 from .models import Landmark
@@ -25,13 +26,16 @@ def map_view(request):
 def map_data_api(request):
     """JSON API returning curated layers (landmarks and businesses) for the map."""
     # 1. Landmarks
-    landmarks = Landmark.objects.all()
+    landmarks = Landmark.objects.all().select_related("zone")
     landmarks_data = [
         {
             "id": lm.id,
+            "slug": lm.slug,
             "name": lm.name,
             "type": lm.landmark_type,
             "type_display": lm.get_landmark_type_display(),
+            "zone": lm.zone.name if lm.zone else "Hurlingham",
+            "zone_slug": (lm.zone.slug if lm.zone else None) or resolve_locality_slug(lm.latitude, lm.longitude) or "hurlingham",
             "lat": float(lm.latitude),
             "lng": float(lm.longitude),
             "address": lm.address,
@@ -54,6 +58,7 @@ def map_data_api(request):
             "category_slug": b.category.slug if b.category else "general",
             "icon": b.category.icon if b.category else "store",
             "zone": b.zone.name if b.zone else "Hurlingham",
+            "zone_slug": (b.zone.slug if b.zone else None) or resolve_locality_slug(b.latitude, b.longitude) or "hurlingham",
             "address": b.address,
             "phone": b.phone,
             "instagram": b.instagram,
