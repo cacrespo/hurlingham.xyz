@@ -996,10 +996,11 @@ class HurlinghamSpatialMap {
 
     this.selectedItem = match;
     if (this.isLeafletMode() && this.leafletMap) {
-      this.leafletMap.setView([match.lat, match.lng], 16, { animate: true });
+      this.leafletMap.setView([match.lat, match.lng], 18, { animate: true });
+      this.syncLeafletMarkers();
     } else if (this.meta) {
       const px = this.latLngToPixel(match.lat, match.lng);
-      this.focusMapPoint(px.x, px.y, Math.max(this.zoom, 2.3), true);
+      this.focusMapPoint(px.x, px.y, Math.max(this.zoom, 3.8), true);
     }
     this.showDetailCard(match);
     this.renderSidebar();
@@ -1291,7 +1292,7 @@ class HurlinghamSpatialMap {
       card.type = 'button';
       card.className = `w-full text-left p-3 rounded-xl border transition flex flex-col gap-1.5 ${
         isSelected
-          ? 'border-emerald-500 bg-emerald-50/75 dark:bg-emerald-950/45 shadow-xs'
+          ? 'border-amber-500 ring-2 ring-amber-400/45 bg-amber-50/75 dark:bg-amber-950/35 shadow-sm'
           : isMessage
           ? 'border-sky-200/80 dark:border-sky-900/60 bg-sky-50/40 dark:bg-slate-900/70 hover:border-sky-400'
           : 'border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60 hover:border-emerald-400'
@@ -1339,8 +1340,9 @@ class HurlinghamSpatialMap {
       card.addEventListener('click', () => {
         this.selectedItem = it;
         this.showDetailCard(it);
-        this.flyToLatLng(it.lat, it.lng, 7);
+        this.flyToLatLng(it.lat, it.lng, 8);
         this.renderSidebar();
+        if (this.leafletMap) this.syncLeafletMarkers();
       });
 
       container.appendChild(card);
@@ -1416,6 +1418,16 @@ class HurlinghamSpatialMap {
           this.syncCenterFromCamera(false);
         }
       });
+      this.leafletMap.on('zoomend', () => {
+        if (this.isLeafletMode()) {
+          this.syncLeafletMarkers();
+        }
+      });
+      this.leafletMap.on('click', () => {
+        if (this.selectedItem) {
+          this.clearSelection();
+        }
+      });
     } else {
       this.leafletMap.setView(
         [this.centerGeo.lat, this.centerGeo.lng],
@@ -1456,25 +1468,137 @@ class HurlinghamSpatialMap {
     });
   }
 
+  clearSelection() {
+    this.selectedItem = null;
+    this.hideDetailCard();
+    if (window.history && window.history.replaceState && window.location.search) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('landmark') || params.has('business')) {
+        params.delete('landmark');
+        params.delete('business');
+        const qs = params.toString();
+        window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+      }
+    }
+    this.renderSidebar();
+    if (this.leafletMap) this.syncLeafletMarkers();
+  }
+
   syncLeafletMarkers() {
     if (!this.leafletMap || !this.leafletMarkersGroup) return;
     this.leafletMarkersGroup.clearLayers();
 
-    this.getFilteredItems().forEach((it) => {
-      const marker = L.circleMarker([it.lat, it.lng], {
-        radius: it.layer === 'landmarks' ? 8 : 7,
-        color: '#0f172a',
-        weight: 2,
-        fillColor: it.color,
-        fillOpacity: 0.92,
+    const filtered = this.getFilteredItems();
+    const zoom = this.leafletMap.getZoom();
+    const hasSelected = Boolean(this.selectedItem && filtered.some((it) => it.id === this.selectedItem.id));
+
+    // En zoom alto (>= 17), separar ligeramente ítems con coordenadas casi idénticas para que se vean pegaditos
+    const displayPos = new Map();
+    if (zoom >= 17) {
+      const buckets = [];
+      const eps = 0.00014;
+      filtered.forEach((it) => {
+        let bucket = null;
+        for (let i = 0; i < buckets.length; i++) {
+          const b = buckets[i];
+          if (Math.abs(it.lat - b.lat) < eps && Math.abs(it.lng - b.lng) < eps) {
+            bucket = b;
+            break;
+          }
+        }
+        if (bucket) {
+          bucket.items.push(it);
+        } else {
+          buckets.push({ lat: it.lat, lng: it.lng, items: [it] });
+        }
       });
-      marker.bindTooltip(it.name, { direction: 'top', offset: [0, -6] });
-      marker.on('click', () => {
+
+      const stepDeg = zoom >= 18 ? 0.00011 : 0.00016;
+      buckets.forEach((b) => {
+        if (b.items.length === 1) {
+          displayPos.set(b.items[0].id, { lat: b.items[0].lat, lng: b.items[0].lng, offset: false });
+          return;
+        }
+        const ordered = [...b.items].sort((a, c) => String(a.id).localeCompare(String(c.id)));
+        const k = ordered.length;
+        ordered.forEach((it, idx) => {
+          let dLat = 0;
+          let dLng = 0;
+          if (k === 2) {
+            dLng = idx === 0 ? -stepDeg : stepDeg;
+          } else {
+            const angle = -Math.PI / 2 + (idx * Math.PI * 2) / k;
+            const r = stepDeg * (1 + Math.max(0, k - 4) * 0.12);
+            dLat = Math.sin(angle) * r * 0.85;
+            dLng = Math.cos(angle) * r;
+          }
+          displayPos.set(it.id, { lat: b.lat + dLat, lng: b.lng + dLng, offset: true });
+        });
+      });
+    }
+
+    // Dibujar primero los no seleccionados y al final el seleccionado para que quede siempre arriba
+    const orderedItems = [...filtered].sort((a, b) => {
+      const aSel = this.selectedItem && a.id === this.selectedItem.id ? 1 : 0;
+      const bSel = this.selectedItem && b.id === this.selectedItem.id ? 1 : 0;
+      return aSel - bSel;
+    });
+
+    orderedItems.forEach((it) => {
+      const isSelected = Boolean(this.selectedItem && this.selectedItem.id === it.id);
+      const pos = displayPos.get(it.id) || { lat: it.lat, lng: it.lng, offset: false };
+
+      if (pos.offset) {
+        L.polyline(
+          [
+            [it.lat, it.lng],
+            [pos.lat, pos.lng],
+          ],
+          {
+            color: isSelected ? '#facc15' : '#64748b',
+            weight: isSelected ? 2 : 1,
+            opacity: isSelected ? 0.9 : hasSelected ? 0.3 : 0.55,
+            dashArray: '3 3',
+            interactive: false,
+          }
+        ).addTo(this.leafletMarkersGroup);
+      }
+
+      if (isSelected) {
+        L.circleMarker([pos.lat, pos.lng], {
+          radius: 19,
+          color: '#facc15',
+          weight: 2.5,
+          fillColor: '#facc15',
+          fillOpacity: 0.25,
+          interactive: false,
+        }).addTo(this.leafletMarkersGroup);
+      }
+
+      const marker = L.circleMarker([pos.lat, pos.lng], {
+        radius: isSelected ? 12 : hasSelected ? 6 : it.layer === 'landmarks' ? 8 : 7,
+        color: isSelected ? '#facc15' : '#0f172a',
+        weight: isSelected ? 4 : hasSelected ? 1.5 : 2,
+        opacity: isSelected ? 1 : hasSelected ? 0.45 : 0.95,
+        fillColor: it.color,
+        fillOpacity: isSelected ? 1 : hasSelected ? 0.35 : 0.92,
+      });
+      marker.bindTooltip(it.name, {
+        direction: 'top',
+        offset: [0, isSelected ? -14 : -6],
+        permanent: isSelected,
+      });
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
         this.selectedItem = it;
         this.showDetailCard(it);
         this.renderSidebar();
+        this.syncLeafletMarkers();
       });
       marker.addTo(this.leafletMarkersGroup);
+      if (isSelected) {
+        marker.bringToFront();
+      }
     });
   }
 
@@ -1547,8 +1671,9 @@ class HurlinghamSpatialMap {
     if (match) {
       this.selectedItem = match;
       this.showDetailCard(match);
-      this.flyToLatLng(match.lat, match.lng, 7);
+      this.flyToLatLng(match.lat, match.lng, 8);
       this.renderSidebar();
+      if (this.leafletMap) this.syncLeafletMarkers();
       return;
     }
 
@@ -1738,11 +1863,15 @@ class HurlinghamSpatialMap {
     const closeCard = document.getElementById('pm-detail-close');
     if (closeCard) {
       closeCard.addEventListener('click', () => {
-        this.selectedItem = null;
-        this.hideDetailCard();
-        this.renderSidebar();
+        this.clearSelection();
       });
     }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.selectedItem) {
+        this.clearSelection();
+      }
+    });
 
     // Modal mensaje comunitario
     const cancelBtn = document.getElementById('pm-msg-cancel');
@@ -1809,27 +1938,24 @@ class HurlinghamSpatialMap {
       const hit = this.hitTest(sx, sy);
       if (hit) {
         if (hit.isCluster) {
-          // Si los elementos del cluster están separados y todavía podemos acercar, hacemos zoom suave para abrirlos
-          if (hit.maxSpreadMeters > 85 && this.zoom < 3.6) {
-            const nextZoom = Math.min(4.4, Math.max(this.zoom * 1.9, 1.45));
+          // Al hacer clic en un cluster, acercar suavemente hasta desagrupar los elementos individualmente
+          if (this.zoom < 3.4) {
+            const nextZoom = hit.maxSpreadMeters <= 85 ? 4.35 : Math.min(4.35, Math.max(this.zoom * 1.9, 1.85));
             this.focusMapPoint(hit.mx, hit.my, nextZoom, true);
             this.hideDetailCard();
           } else {
-            // Si comparten la misma esquina o ya estamos cerca, abrimos la lista limpia en la tarjeta flotante
             this.selectedItem = null;
             this.showClusterCard(hit);
-            this.focusMapPoint(hit.mx, hit.my, Math.max(this.zoom, 2.4), true);
+            this.focusMapPoint(hit.mx, hit.my, Math.max(this.zoom, 4.35), true);
           }
         } else {
           this.selectedItem = hit.lead;
           this.showDetailCard(hit.lead);
-          this.focusMapPoint(hit.lead.x, hit.lead.y, Math.max(this.zoom, 1.85), true);
+          this.focusMapPoint(hit.lead.x, hit.lead.y, Math.max(this.zoom, 2.6), true);
           this.renderSidebar();
         }
       } else {
-        this.selectedItem = null;
-        this.hideDetailCard();
-        this.renderSidebar();
+        this.clearSelection();
       }
     });
 
@@ -1955,9 +2081,111 @@ class HurlinghamSpatialMap {
       return 10;
     };
 
+    // En zoom alto (nivel Cuadra >= 3.4 hasta máximo zoom): SIN agrupamiento.
+    // Si dos o más elementos están muy juntos, se acomodan pegaditos para que se vean y clickeen todos.
+    if (this.zoom >= 3.4) {
+      const onScreen = [];
+      for (let i = 0; i < visible.length; i++) {
+        const it = visible[i];
+        const sp = this.mapToScreen(it.x, it.y);
+        if (sp.x < -70 || sp.x > this.viewW + 70 || sp.y < -70 || sp.y > this.viewH + 70) continue;
+        onScreen.push({ it, rawSx: sp.x, rawSy: sp.y });
+      }
+
+      // Agrupar solo para micro-separar ítems que se superpondrían en pantalla
+      const overlapRadius = 28;
+      const overlapSq = overlapRadius * overlapRadius;
+      const buckets = [];
+      for (let i = 0; i < onScreen.length; i++) {
+        const entry = onScreen[i];
+        let assigned = null;
+        for (let b = 0; b < buckets.length; b++) {
+          const bk = buckets[b];
+          const dx = entry.rawSx - bk.cx;
+          const dy = entry.rawSy - bk.cy;
+          if (dx * dx + dy * dy <= overlapSq) {
+            assigned = bk;
+            break;
+          }
+        }
+        if (assigned) {
+          assigned.entries.push(entry);
+          const n = assigned.entries.length;
+          assigned.cx += (entry.rawSx - assigned.cx) / n;
+          assigned.cy += (entry.rawSy - assigned.cy) / n;
+        } else {
+          buckets.push({ cx: entry.rawSx, cy: entry.rawSy, entries: [entry] });
+        }
+      }
+
+      const singles = [];
+      for (let b = 0; b < buckets.length; b++) {
+        const bk = buckets[b];
+        const k = bk.entries.length;
+        if (k === 1) {
+          const e = bk.entries[0];
+          singles.push({
+            lead: e.it,
+            items: [e.it],
+            sx: e.rawSx,
+            sy: e.rawSy,
+            anchorSx: e.rawSx,
+            anchorSy: e.rawSy,
+            isOffset: false,
+            mx: e.it.x,
+            my: e.it.y,
+            id: e.it.id,
+            isCluster: false,
+            allMessages: e.it.layer === 'messages',
+            allBusinesses: e.it.layer === 'businesses',
+            dominantColor: e.it.color,
+            maxSpreadMeters: 0,
+          });
+        } else {
+          // Orden estable por id para que no salten al pasar el mouse o seleccionar
+          const ordered = [...bk.entries].sort((a, c) => String(a.it.id).localeCompare(String(c.it.id)));
+          const ringR = k === 2 ? 18 : Math.max(22, Math.round((k * 32) / (2 * Math.PI)));
+          for (let j = 0; j < k; j++) {
+            const e = ordered[j];
+            let sx;
+            let sy;
+            if (k === 2) {
+              sx = bk.cx + (j === 0 ? -ringR : ringR);
+              sy = bk.cy;
+            } else {
+              const angle = -Math.PI / 2 + (j * Math.PI * 2) / k;
+              sx = bk.cx + Math.cos(angle) * ringR;
+              sy = bk.cy + Math.sin(angle) * ringR;
+            }
+            singles.push({
+              lead: e.it,
+              items: [e.it],
+              sx,
+              sy,
+              anchorSx: e.rawSx,
+              anchorSy: e.rawSy,
+              isOffset: true,
+              mx: e.it.x,
+              my: e.it.y,
+              id: e.it.id,
+              isCluster: false,
+              allMessages: e.it.layer === 'messages',
+              allBusinesses: e.it.layer === 'businesses',
+              dominantColor: e.it.color,
+              maxSpreadMeters: 0,
+            });
+          }
+        }
+      }
+
+      // Dibujar al final (siempre encima) el ítem seleccionado o resaltado desde el panel
+      singles.sort((a, b) => priority(a.lead) - priority(b.lead));
+      return singles;
+    }
+
     const sorted = [...visible].sort((a, b) => priority(b) - priority(a));
-    // Radio de agrupamiento en pantalla (píxeles) para eliminar cualquier superposición
-    const clusterRadius = this.zoom < 0.95 ? 34 : this.zoom < 1.9 ? 29 : 23;
+    // Radio de agrupamiento en pantalla (píxeles) en vistas alejadas/medias
+    const clusterRadius = this.zoom < 0.95 ? 34 : this.zoom < 1.9 ? 28 : 22;
     const radiusSq = clusterRadius * clusterRadius;
     const clusters = [];
 
@@ -1990,14 +2218,17 @@ class HurlinghamSpatialMap {
           items: [it],
           sx: sp.x,
           sy: sp.y,
+          anchorSx: sp.x,
+          anchorSy: sp.y,
+          isOffset: false,
           mx: it.x,
           my: it.y,
         });
       }
     }
 
-    // Finalizar metadatos de cada cluster
-    return clusters.map((cl) => {
+    // Finalizar metadatos de cada cluster y dejar el seleccionado/resaltado al final (siempre arriba)
+    const finalized = clusters.map((cl) => {
       const isCluster = cl.items.length > 1;
       let maxSpreadMeters = 0;
       if (isCluster) {
@@ -2028,18 +2259,37 @@ class HurlinghamSpatialMap {
         maxSpreadMeters,
       };
     });
+
+    finalized.sort((a, b) => {
+      const aSel = this.selectedItem && a.items.some((i) => i.id === this.selectedItem.id) ? 2 : 0;
+      const bSel = this.selectedItem && b.items.some((i) => i.id === this.selectedItem.id) ? 2 : 0;
+      const aHov = this.hoveredSidebarItemId && a.items.some((i) => i.id === this.hoveredSidebarItemId) ? 1 : 0;
+      const bHov = this.hoveredSidebarItemId && b.items.some((i) => i.id === this.hoveredSidebarItemId) ? 1 : 0;
+      return aSel + aHov - (bSel + bHov);
+    });
+    return finalized;
   }
 
   hitTest(sx, sy) {
     const clusters = this.renderedClusters || [];
+    let best = null;
+    let bestDistSq = Infinity;
     for (let i = clusters.length - 1; i >= 0; i--) {
       const cl = clusters[i];
-      const hitR = cl.isCluster ? 18 : 16;
+      const isSelected = Boolean(this.selectedItem && cl.items.some((it) => it.id === this.selectedItem.id));
+      const hitR = isSelected ? 26 : cl.isCluster ? 18 : 16;
       const dx = sx - cl.sx;
-      const dy = sy - (cl.isCluster ? cl.sy : cl.sy - 4);
-      if (dx * dx + dy * dy <= hitR * hitR) return cl;
+      const dy = sy - (cl.isCluster ? cl.sy : cl.sy - 6);
+      const distSq = dx * dx + dy * dy;
+      if (distSq <= hitR * hitR) {
+        if (isSelected) return cl;
+        if (distSq < bestDistSq) {
+          bestDistSq = distSq;
+          best = cl;
+        }
+      }
     }
-    return null;
+    return best;
   }
 
   showTooltip(cluster, sx, sy) {
@@ -2188,7 +2438,9 @@ class HurlinghamSpatialMap {
       btn.addEventListener('click', () => {
         this.selectedItem = it;
         this.showDetailCard(it);
+        this.flyToLatLng(it.lat, it.lng, 8);
         this.renderSidebar();
+        if (this.leafletMap) this.syncLeafletMarkers();
       });
       listEl.appendChild(btn);
     });
@@ -2719,6 +2971,48 @@ class HurlinghamSpatialMap {
     }
   }
 
+  drawSelectedPillLabel(ctx, text, cx, topY) {
+    ctx.save();
+    ctx.font = '700 12px system-ui, -apple-system, sans-serif';
+    const label = text.length > 36 ? `${text.slice(0, 35)}…` : text;
+    const padX = 10;
+    const h = 24;
+    const w = Math.ceil(ctx.measureText(label).width) + padX * 2;
+    const x = Math.round(Math.max(8, Math.min(this.viewW - w - 8, cx - w / 2)));
+    const y = Math.round(Math.min(this.viewH - h - 8, topY));
+    const r = 12;
+
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+
+    ctx.shadowColor = 'rgba(2, 6, 23, 0.45)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fefce8';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
+    ctx.restore();
+  }
+
   drawBeaconsAndSprites(ctx, nowSec) {
     const clusters = this.computeScreenClusters();
     this.renderedClusters = clusters;
@@ -2730,64 +3024,121 @@ class HurlinghamSpatialMap {
     // Tamaño adaptativo de sprites según nivel de zoom (limpio de lejos, detallado de cerca)
     const spriteSize = this.zoom < 0.95 ? 20 : this.zoom < 1.9 ? 24 : 30;
 
-    clusters.forEach((cl, idx) => {
+    // Detectar si el ítem seleccionado está visible en pantalla para activar foco/spotlight
+    const selectedCluster = this.selectedItem
+      ? clusters.find((cl) => cl.items.some((i) => i.id === this.selectedItem.id)) || null
+      : null;
+
+    const drawClusterEntry = (cl, idx, isSelectedPass) => {
       const x = Math.round(cl.sx);
       const y = Math.round(cl.sy);
-      const pulse = (Math.sin(nowSec * 2.8 + idx) + 1) * 0.5;
+      const pulse = (Math.sin(nowSec * 3.0 + idx) + 1) * 0.5;
 
-      const containsSelected = this.selectedItem && cl.items.some((i) => i.id === this.selectedItem.id);
-      const containsSidebarHover =
-        this.hoveredSidebarItemId && cl.items.some((i) => i.id === this.hoveredSidebarItemId);
-      const isHover = (this.hoverCluster && this.hoverCluster.id === cl.id) || containsSidebarHover;
+      const containsSelected = Boolean(this.selectedItem && cl.items.some((i) => i.id === this.selectedItem.id));
+      const containsSidebarHover = Boolean(
+        this.hoveredSidebarItemId && cl.items.some((i) => i.id === this.hoveredSidebarItemId)
+      );
+      const isHover = Boolean((this.hoverCluster && this.hoverCluster.id === cl.id) || containsSidebarHover);
       const isHighlighted = containsSelected || isHover;
+      const dimmed = Boolean(selectedCluster && !isSelectedPass && !isHover);
+
+      // Si el ítem fue micro-separado ("pegadito") en zoom alto, dibujar un sutil hilo a su punto exacto
+      if (cl.isOffset && typeof cl.anchorSx === 'number' && typeof cl.anchorSy === 'number') {
+        ctx.save();
+        ctx.globalAlpha = dimmed ? 0.25 : containsSelected ? 0.9 : 0.55;
+        ctx.strokeStyle = containsSelected ? '#facc15' : isDark ? '#94a3b8' : '#475569';
+        ctx.lineWidth = containsSelected ? 1.8 : 1.1;
+        ctx.setLineDash([3, 2]);
+        ctx.beginPath();
+        ctx.moveTo(cl.anchorSx, cl.anchorSy);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = containsSelected ? '#facc15' : isDark ? '#cbd5e1' : '#334155';
+        ctx.beginPath();
+        ctx.arc(cl.anchorSx, cl.anchorSy, containsSelected ? 3 : 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       if (cl.isCluster) {
         // 1. CLUSTER BADGE LIMPIO (sin emojis superpuestos)
         const baseColor = isMatrix ? '#22c55e' : cl.dominantColor;
-        const r = isHighlighted ? 14 : 12;
+        const r = containsSelected ? 17 : isHover ? 14 : 12;
+
+        ctx.save();
+        if (dimmed) ctx.globalAlpha = 0.45;
 
         // Anillo pulsante
         ctx.save();
-        ctx.globalAlpha = isHighlighted ? 0.42 : 0.2 + pulse * 0.18;
-        ctx.fillStyle = baseColor;
+        ctx.globalAlpha = (dimmed ? 0.45 : 1) * (containsSelected ? 0.5 : isHover ? 0.42 : 0.2 + pulse * 0.18);
+        ctx.fillStyle = containsSelected ? '#facc15' : baseColor;
         ctx.beginPath();
-        ctx.arc(x, y, r + 4 + pulse * 3, 0, Math.PI * 2);
+        ctx.arc(x, y, r + 5 + pulse * 4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
         // Medalla del cluster
-        ctx.save();
         ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.strokeStyle = isHighlighted ? '#facc15' : baseColor;
-        ctx.lineWidth = isHighlighted ? 3 : 2.5;
+        ctx.lineWidth = containsSelected ? 3.5 : isHover ? 3 : 2.5;
         ctx.stroke();
 
         // Número claro y legible dentro del cluster
-        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.font = containsSelected
+          ? '800 12px ui-monospace, SFMono-Regular, Menlo, monospace'
+          : '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
         ctx.fillText(cl.allMessages ? `💬${cl.items.length}` : `${cl.items.length}`, x, y + 0.5);
         ctx.restore();
+
+        if (containsSelected && this.selectedItem) {
+          this.drawSelectedPillLabel(ctx, this.selectedItem.name, x, y + r + 8);
+        }
         return;
       }
 
-      // 2. ÍTEM INDIVIDUAL CON JERARQUÍA PROGRESIVA POR ZOOM
+      // 2. ÍTEM INDIVIDUAL CON JERARQUÍA PROGRESIVA POR ZOOM + FOCO DE SELECCIÓN
       const it = cl.lead;
       const beaconColor = isMatrix ? (it.layer === 'landmarks' ? '#fbbf24' : '#22c55e') : it.color;
 
-      // Anillo pulsante estilo Handshake
       ctx.save();
-      ctx.globalAlpha = isHighlighted ? 0.48 : 0.18 + pulse * 0.2;
-      ctx.fillStyle = beaconColor;
-      ctx.beginPath();
-      ctx.arc(x, y, (isHighlighted ? 12 : 6.5) + pulse * 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      if (dimmed) ctx.globalAlpha = 0.48;
+
+      if (containsSelected) {
+        // Onda expansiva dorada bien visible alrededor del ítem seleccionado
+        const rippleR = 24 + pulse * 14;
+        ctx.save();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = 0.8 - pulse * 0.55;
+        ctx.beginPath();
+        ctx.arc(x, y - 6, rippleR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Halo cálido de fondo
+        ctx.globalAlpha = 0.3;
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(x, y - 6, 26 + pulse * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        // Anillo pulsante sutil normal
+        ctx.save();
+        ctx.globalAlpha = (dimmed ? 0.45 : 1) * (isHover ? 0.48 : 0.18 + pulse * 0.2);
+        ctx.fillStyle = beaconColor;
+        ctx.beginPath();
+        ctx.arc(x, y, (isHover ? 12 : 6.5) + pulse * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       // En modo Radar Matrix O en vista alejada general para ítems secundarios -> pin compacto limpio
       const compactFarView =
@@ -2798,53 +3149,109 @@ class HurlinghamSpatialMap {
         (it.layer === 'businesses' || it.layer === 'messages' || (it.layer === 'landmarks' && !it.isMajor));
 
       if (isMatrix || compactFarView) {
-        const dotR = isHighlighted ? 6 : it.layer === 'businesses' ? 5 : 4.5;
+        const dotR = containsSelected ? 10 : isHover ? 6.5 : it.layer === 'businesses' ? 5 : 4.5;
         ctx.save();
+        if (containsSelected) {
+          ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+          ctx.shadowBlur = 12;
+        }
         ctx.fillStyle = beaconColor;
         ctx.beginPath();
-        ctx.arc(x, y, dotR, 0, Math.PI * 2);
+        ctx.arc(x, containsSelected ? y - 6 : y, dotR, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = isHighlighted ? '#facc15' : isDark ? '#020617' : '#ffffff';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = containsSelected ? 3.2 : 1.6;
         ctx.stroke();
         ctx.restore();
       } else {
-        // Sprite Pixel Art limpio (progresivo según zoom)
-        const bob = this.animateWorld ? Math.round(Math.sin(nowSec * 3.1 + idx * 0.9) * 1.4) : 0;
+        // Sprite Pixel Art limpio — cuando está seleccionado se agranda ~1.55x sobre un medallón de foco
+        const drawSize = containsSelected
+          ? Math.round(spriteSize * 1.55)
+          : isHover
+          ? Math.round(spriteSize * 1.18)
+          : spriteSize;
+        const bob = this.animateWorld && !containsSelected ? Math.round(Math.sin(nowSec * 3.1 + idx * 0.9) * 1.4) : 0;
         const sy = Math.round(y + bob);
 
-        if (isHighlighted) {
-          ctx.strokeStyle = containsSelected ? '#facc15' : '#10b981';
+        if (containsSelected) {
+          const medR = Math.round(drawSize * 0.56);
+          const medY = sy - Math.round(drawSize * 0.42);
+          ctx.save();
+          ctx.shadowColor = 'rgba(2, 6, 23, 0.55)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 4;
+          ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(x, medY, medR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.restore();
+        } else if (isHover) {
+          ctx.save();
+          ctx.strokeStyle = '#10b981';
           ctx.lineWidth = 2;
-          ctx.strokeRect(
-            x - spriteSize / 2 - 3,
-            sy - spriteSize + 2,
-            spriteSize + 6,
-            spriteSize + 2
-          );
+          ctx.beginPath();
+          ctx.arc(x, sy - Math.round(drawSize * 0.42), Math.round(drawSize * 0.55), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
         }
 
         const sprite = this.spriteCache[it.spriteKey] || this.spriteCache.park;
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(
           sprite,
-          Math.round(x - spriteSize / 2),
-          Math.round(sy - spriteSize + 4),
-          spriteSize,
-          spriteSize
+          Math.round(x - drawSize / 2),
+          Math.round(sy - drawSize + (containsSelected ? 2 : 4)),
+          drawSize,
+          drawSize
         );
       }
 
-      // Etiqueta limpia flotante SOLO cuando el ítem está seleccionado o resaltado desde el panel lateral
-      if (isHighlighted) {
+      ctx.restore();
+
+      // Etiqueta flotante: píldora bien visible para el ítem seleccionado, texto con halo para hover
+      if (containsSelected) {
+        this.drawSelectedPillLabel(ctx, it.name, x, y + 10);
+      } else if (isHover) {
         ctx.save();
-        ctx.font = '700 10.5px system-ui, -apple-system, sans-serif';
+        ctx.font = '700 11px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         this.drawHaloedText(ctx, it.name, x, y + 7, isDark ? '#fef08a' : '#0f172a', halo, 3.2);
         ctx.restore();
       }
+    };
+
+    // Pasada 1: todos los elementos no seleccionados
+    clusters.forEach((cl, idx) => {
+      if (cl === selectedCluster) return;
+      drawClusterEntry(cl, idx, false);
     });
+
+    // Pasada 2: velo suave gris/oscuro con reflector circular sobre el elemento seleccionado
+    if (selectedCluster) {
+      const fx = Math.round(selectedCluster.sx);
+      const fy = Math.round(selectedCluster.sy - 8);
+      const innerR = 46;
+      const outerR = Math.max(150, Math.min(230, Math.round(Math.min(this.viewW, this.viewH) * 0.28)));
+      const dimRgba = isDark || isMatrix ? 'rgba(2, 6, 23, 0.46)' : 'rgba(15, 23, 42, 0.34)';
+
+      ctx.save();
+      const grad = ctx.createRadialGradient(fx, fy, innerR, fx, fy, outerR);
+      grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+      grad.addColorStop(0.65, isDark || isMatrix ? 'rgba(2, 6, 23, 0.28)' : 'rgba(15, 23, 42, 0.18)');
+      grad.addColorStop(1, dimRgba);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
+      ctx.restore();
+
+      // Pasada 3: elemento seleccionado arriba de todo, agrandado y con etiqueta píldora
+      drawClusterEntry(selectedCluster, clusters.indexOf(selectedCluster), true);
+    }
 
     // Beacon de usuario (si compartió GPS)
     if (this.userGeo) {
