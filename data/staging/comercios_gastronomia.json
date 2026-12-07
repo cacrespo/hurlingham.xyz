@@ -1,5 +1,32 @@
 [
   {
+    "name": "Facu de las Tortas — Juárez Downes Pastelería",
+    "category_name": "Café & Pastelería",
+    "entity_type": "emprendimiento",
+    "zone_slug": "hurlingham",
+    "address": "Entregas en Hurlingham Centro, Villa Tesei y W. C. Morris",
+    "phone": "11 6454-6785",
+    "whatsapp": "5491164546785",
+    "instagram": "juarezdownes",
+    "website_url": "",
+    "subsite_url": "https://facu.hurlingham.xyz/",
+    "hours_text": "Pedidos y entregas a coordinar por WhatsApp",
+    "description": "Más de 20 años de pastelería artesanal tradicional en Hurlingham por Facundo Juárez Downes. Rogel clásico, coco con dulce de leche, lemon pie, ricota y tartas caseras a pedido.",
+    "has_delivery": true,
+    "is_featured": true,
+    "is_verified": true,
+    "tags": [
+      "Pasteleria",
+      "Tortas",
+      "Rogel",
+      "Artesanal",
+      "Delivery",
+      "Emprendimiento"
+    ],
+    "latitude": null,
+    "longitude": null
+  },
+  {
     "name": "Bar San Martín",
     "category_name": "Gastronomía & Bares",
     "entity_type": "comercio",
@@ -169,8 +196,8 @@
       "Empanadas",
       "Pizza"
     ],
-    "latitude": -34.595439,
-    "longitude": -58.636062
+    "latitude": -34.598083,
+    "longitude": -58.635674
   },
   {
     "name": "Farmacia Principal de Tesei",

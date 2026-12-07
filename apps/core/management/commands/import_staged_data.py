@@ -217,8 +217,12 @@ class Command(BaseCommand):
                                 "whatsapp": it.get("whatsapp", ""),
                                 "instagram": it.get("instagram", ""),
                                 "website_url": it.get("website_url", ""),
+                                "subsite_url": it.get("subsite_url", ""),
                                 "hours_text": it.get("hours_text", ""),
                                 "description": it.get("description", ""),
+                                "has_delivery": bool(it.get("has_delivery", False)),
+                                "is_featured": bool(it.get("is_featured", False)),
+                                "is_verified": bool(it.get("is_verified", False)),
                                 "is_active": True,
                             }
                             if it.get("latitude") is not None and it.get("longitude") is not None:
