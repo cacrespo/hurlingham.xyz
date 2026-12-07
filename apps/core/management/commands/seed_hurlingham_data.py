@@ -170,7 +170,7 @@ class Command(BaseCommand):
                 "slug": "estacion-ejercito-de-los-andes",
                 "landmark_type": "transporte",
                 "zone": zones_map["hurlingham"],
-                "address": "Av. Julio A. Roca y Gral. O'Higgins, Hurlingham",
+                "address": "Av. Julio A. Roca y Av. Gdor. Valentín Vergara, Hurlingham",
                 "latitude": Decimal("-34.580218"),
                 "longitude": Decimal("-58.640346"),
                 "description": "Estación del Ferrocarril Urquiza en el corredor norte de Hurlingham.",
