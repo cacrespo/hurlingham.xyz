@@ -1,0 +1,749 @@
+[
+  {
+    "name": "Farmacia Abaurrea",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Arturo Jauretche 1361/65, Hurlingham",
+    "phone": "011 4665-7488",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.591122,
+    "longitude": -58.634536
+  },
+  {
+    "name": "Farmacia Amoroso",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Julio A. Roca 1790, Hurlingham",
+    "phone": "011 4665-3023",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.582353,
+    "longitude": -58.637034
+  },
+  {
+    "name": "Farmacia Arrube",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gral. Pedro Díaz 1147, Hurlingham",
+    "phone": "011 5079-0188",
+    "whatsapp": "5491162428034",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.607086,
+    "longitude": -58.645027
+  },
+  {
+    "name": "Farmacia Battaglia",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. A. Rodríguez 2050, Hurlingham",
+    "phone": "011 4452-6003",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.604333,
+    "longitude": -58.629095
+  },
+  {
+    "name": "Farmacia Bo",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Bustamante 2202, Hurlingham",
+    "phone": "011 5430-4040",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.59331,
+    "longitude": -58.649768
+  },
+  {
+    "name": "Farmacia Bravi",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 4129, Hurlingham",
+    "phone": "011 4452-8521",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.591706,
+    "longitude": -58.636477
+  },
+  {
+    "name": "Farmacia Brússolo",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Marqués de Avilés 1832, Hurlingham",
+    "phone": "011 7397-3346",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.585265,
+    "longitude": -58.648027
+  },
+  {
+    "name": "Farmacia Fernández",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Alfaro esq. Necochea 898, Hurlingham",
+    "phone": "011 4665-1595",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.594597,
+    "longitude": -58.628201
+  },
+  {
+    "name": "Farmacia Freitas",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Bolívar 2581, Hurlingham",
+    "phone": "011 4665-4589",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.594984,
+    "longitude": -58.647071
+  },
+  {
+    "name": "Farmacia General",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gral. Pedro Díaz 817, Hurlingham",
+    "phone": "011 4459-6206",
+    "whatsapp": "5491130080735",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.609583,
+    "longitude": -58.641928
+  },
+  {
+    "name": "Farmacia Hampel Hahn",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 3263, Hurlingham",
+    "phone": "011 4665-5754",
+    "whatsapp": "5491128380654",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.603232,
+    "longitude": -58.635221
+  },
+  {
+    "name": "Farmacia Navarro",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Julio A. Roca 2001, Hurlingham",
+    "phone": "011 4665-8707 / 011 4452-2157",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.580313,
+    "longitude": -58.639477
+  },
+  {
+    "name": "Farmacia Neri",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Argerich 1731, Hurlingham",
+    "phone": "011 4662-1469",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.588294,
+    "longitude": -58.641847
+  },
+  {
+    "name": "Farmacia Nueva Casella",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Julio A. Roca 1016, Hurlingham",
+    "phone": "011 4452-0815",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.590772,
+    "longitude": -58.626125
+  },
+  {
+    "name": "Farmacia Pasteur",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 4502, Hurlingham",
+    "phone": "011 4662-7216",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.585897,
+    "longitude": -58.638673
+  },
+  {
+    "name": "Farmacia Viñas",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Valentín Vergara 3898, Hurlingham",
+    "phone": "011 4452-5359",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.595897,
+    "longitude": -58.636188
+  },
+  {
+    "name": "Farmacia Vázquez",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Granaderos 505, Hurlingham",
+    "phone": "011 7395-3762",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Hurlingham. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.576494,
+    "longitude": -58.638062
+  },
+  {
+    "name": "Farmacia Angiolini",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Poeta Risso 3306, W. C. Morris",
+    "phone": "011 4665-6108",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.588131,
+    "longitude": -58.665402
+  },
+  {
+    "name": "Farmacia Barrientos",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Acoyte esq. Gorriti 3312, W. C. Morris",
+    "phone": "011 4665-7472",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.593394,
+    "longitude": -58.665176
+  },
+  {
+    "name": "Farmacia Busoni",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Las Calandrias 2591, W. C. Morris",
+    "phone": "11 2326-9556",
+    "whatsapp": "5491123269556",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.582457,
+    "longitude": -58.664566
+  },
+  {
+    "name": "Farmacia Bustamante",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Eva Perón 2737, W. C. Morris",
+    "phone": "011 4665-8500",
+    "whatsapp": "5491128880086",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.588418,
+    "longitude": -58.655588
+  },
+  {
+    "name": "Farmacia Glancz",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 2325, W. C. Morris",
+    "phone": "011 2195-6315",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.583424,
+    "longitude": -58.659587
+  },
+  {
+    "name": "Farmacia Moreno",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Av. Julio A. Roca 2184, W. C. Morris",
+    "phone": "011 4665-0183",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.578777,
+    "longitude": -58.641585
+  },
+  {
+    "name": "Farmacia Paso Morales 905",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Paso Morales 901, W. C. Morris",
+    "phone": "011 4662-1972",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.573565,
+    "longitude": -58.648025
+  },
+  {
+    "name": "Farmacia Zubrisky",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Conrado Villegas 1489, W. C. Morris",
+    "phone": "011 4768-6185",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en W. C. Morris. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.576675,
+    "longitude": -58.653436
+  },
+  {
+    "name": "Farmacia 24 Día y Noche",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Valentín Vergara 2081/89, Villa Tesei",
+    "phone": "011 6089-0684",
+    "whatsapp": "5491124029132",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.6186,
+    "longitude": -58.633767
+  },
+  {
+    "name": "Farmacia Bonomo",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Einstein 228, Villa Tesei",
+    "phone": "011 4450-6108",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.622286,
+    "longitude": -58.629613
+  },
+  {
+    "name": "Farmacia Caracci Ortiz",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gral. Pedro Díaz 399, Villa Tesei",
+    "phone": "011 4459-7196",
+    "whatsapp": "5491166264670",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.613611,
+    "longitude": -58.637048
+  },
+  {
+    "name": "Farmacia Central Tesei",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Valentín Vergara 2363, Villa Tesei",
+    "phone": "011 4450-8772",
+    "whatsapp": "5491167473438",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.6146,
+    "longitude": -58.634305
+  },
+  {
+    "name": "Farmacia D'Onofrio",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Valentín Vergara 1110, Villa Tesei",
+    "phone": "011 4450-6801",
+    "whatsapp": "5491165566026",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.6299,
+    "longitude": -58.632782
+  },
+  {
+    "name": "Farmacia Demayo",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Mario Bravo 417, Villa Tesei",
+    "phone": "011 4450-0607",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.621133,
+    "longitude": -58.625799
+  },
+  {
+    "name": "Farmacia Guayrá 4131",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Guayrá 4131, Villa Tesei",
+    "phone": "11 2455-2814",
+    "whatsapp": "5491141610110",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.623997,
+    "longitude": -58.640933
+  },
+  {
+    "name": "Farmacia La Trinidad",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Ernesto Plass 4050, Villa Tesei",
+    "phone": "011 4450-0554",
+    "whatsapp": "5491165010435",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.622098,
+    "longitude": -58.639474
+  },
+  {
+    "name": "Farmacia Lidia",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Álvarez Prado 3794, Villa Tesei",
+    "phone": "011 7705-5729",
+    "whatsapp": "5491144396856",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.615775,
+    "longitude": -58.645782
+  },
+  {
+    "name": "Farmacia Lorenzo",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juan Jufré 299, Villa Tesei",
+    "phone": "011 4450-8685",
+    "whatsapp": "5491134613032",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica. Adherida al convenio de descarte seguro de medicamentos vencidos o en desuso.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud",
+      "Descarte-medicamentos"
+    ],
+    "latitude": -34.629568,
+    "longitude": -58.626409
+  },
+  {
+    "name": "Farmacia Terranova",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Valentín Vergara 1548, Villa Tesei",
+    "phone": "011 2197-5081",
+    "whatsapp": "5491169068350",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.625598,
+    "longitude": -58.632136
+  },
+  {
+    "name": "Farmacia Urbano",
+    "category_name": "Salud & Farmacias",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Ontiveros 4593, Villa Tesei",
+    "phone": "011 4459-9390",
+    "whatsapp": "5491132363083",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Farmacia habilitada del Colegio de Farmacéuticos en Villa Tesei. Dispensación de medicamentos recetados y de venta libre, perfumería y atención farmacéutica.",
+    "tags": [
+      "Farmacia",
+      "Medicamentos",
+      "Salud"
+    ],
+    "latitude": -34.627939,
+    "longitude": -58.641146
+  }
+]

@@ -8,7 +8,7 @@ solo cuando se quiera resincronizar registros ya existentes desde los JSON de st
 Uso:
     python manage.py import_staged_data --list
     python manage.py import_staged_data --dry-run
-    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|noticias]
+    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|noticias]
     python manage.py import_staged_data --category=automotor --update-existing
 """
 
@@ -53,7 +53,7 @@ class Command(BaseCommand):
             "--category",
             type=str,
             default="all",
-            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, noticias",
+            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, noticias",
         )
         parser.add_argument(
             "--staging-dir",
@@ -91,6 +91,7 @@ class Command(BaseCommand):
             "comercios": staging_dir / "comercios_gastronomia.json",
             "deportes": staging_dir / "canchas_deportes.json",
             "automotor": staging_dir / "automotor_talleres.json",
+            "farmacias": staging_dir / "farmacias_salud.json",
             "noticias": staging_dir / "noticias_locales.json",
         }
 
@@ -179,11 +180,12 @@ class Command(BaseCommand):
                         )
                     stats["ubicaciones"][status] += 1
 
-            # B. Comercios, Deportes & Canchas, Automotor & Talleres -> Business
-            for biz_key, default_cat in (
-                ("comercios", "Gastronomía & Bares"),
-                ("deportes", "Deportes & Canchas"),
-                ("automotor", "Automotor & Talleres"),
+            # B. Comercios, Deportes & Canchas, Automotor & Talleres, Salud & Farmacias -> Business
+            for biz_key, default_cat, default_cat_key in (
+                ("comercios", "Gastronomía & Bares", "gastronomia"),
+                ("deportes", "Deportes & Canchas", "deportes"),
+                ("automotor", "Automotor & Talleres", "automotor"),
+                ("farmacias", "Salud & Farmacias", "salud"),
             ):
                 if target_category in ("all", biz_key) and staging_files[biz_key].exists():
                     with open(staging_files[biz_key], encoding="utf-8") as f:
@@ -197,8 +199,8 @@ class Command(BaseCommand):
                             status = ("updated" if update_existing else "skipped") if exists else "created"
                         else:
                             cat_obj = (
-                                category_objs.get(biz_key)
-                                if cat_name == default_cat and biz_key in category_objs
+                                category_objs.get(default_cat_key)
+                                if cat_name == default_cat and default_cat_key in category_objs
                                 else None
                             )
                             if cat_obj is None:

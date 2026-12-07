@@ -949,7 +949,7 @@ class HurlinghamSpatialMap {
         subtype: fg,
         filterGroup: fg,
         zoneSlug: b.zone_slug || 'hurlingham',
-        spriteKey: 'business',
+        spriteKey: fg === 'salud' ? 'health' : 'business',
         badge: b.category || 'Comercio',
         color: bizColorMap[fg] || '#34d399',
         name: b.name,
@@ -2971,6 +2971,45 @@ class HurlinghamSpatialMap {
     }
   }
 
+  drawPixelPointer(ctx, cx, tipY, nowSec) {
+    // Puntero RPG 16-bit dorado ▼ encima del elemento seleccionado (sin animación debajo)
+    const bob = this.animateWorld ? Math.round(Math.sin(nowSec * 4.2) * 2) : 0;
+    const p = 2; // tamaño de cada bloque pixel
+    const tip = Math.round(tipY + bob);
+    const x0 = Math.round(cx);
+
+    // 5 filas escalonadas de abajo hacia arriba (ancho en bloques impares: 1, 3, 5, 7, 9)
+    const rows = [
+      { half: 0, fill: '#eab308' },
+      { half: 1, fill: '#facc15' },
+      { half: 2, fill: '#facc15' },
+      { half: 3, fill: '#fde047' },
+      { half: 4, fill: '#fef9c3' },
+    ];
+
+    ctx.save();
+    // Sombra/contorno oscuro pixelado
+    ctx.fillStyle = '#0f172a';
+    // Tapa superior del contorno
+    ctx.fillRect(x0 - 5 * p, tip - 6 * p, 10 * p, p);
+    rows.forEach((row, i) => {
+      const y = tip - (i + 1) * p;
+      const w = (row.half * 2 + 1) * p;
+      ctx.fillRect(x0 - Math.floor(w / 2) - p, y, w + 2 * p, p);
+    });
+    // Punta inferior del contorno
+    ctx.fillRect(x0 - Math.floor(p / 2), tip, p, p);
+
+    // Relleno dorado con brillo superior 16-bit
+    rows.forEach((row, i) => {
+      const y = tip - (i + 1) * p;
+      const w = (row.half * 2 + 1) * p;
+      ctx.fillStyle = row.fill;
+      ctx.fillRect(x0 - Math.floor(w / 2), y, w, p);
+    });
+    ctx.restore();
+  }
+
   drawSelectedPillLabel(ctx, text, cx, topY) {
     ctx.save();
     ctx.font = '700 12px system-ui, -apple-system, sans-serif';
@@ -3069,14 +3108,16 @@ class HurlinghamSpatialMap {
         ctx.save();
         if (dimmed) ctx.globalAlpha = 0.45;
 
-        // Anillo pulsante
-        ctx.save();
-        ctx.globalAlpha = (dimmed ? 0.45 : 1) * (containsSelected ? 0.5 : isHover ? 0.42 : 0.2 + pulse * 0.18);
-        ctx.fillStyle = containsSelected ? '#facc15' : baseColor;
-        ctx.beginPath();
-        ctx.arc(x, y, r + 5 + pulse * 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        // Anillo pulsante (solo cuando NO está seleccionado; si está seleccionado usa puntero RPG arriba)
+        if (!containsSelected) {
+          ctx.save();
+          ctx.globalAlpha = (dimmed ? 0.45 : 1) * (isHover ? 0.42 : 0.2 + pulse * 0.18);
+          ctx.fillStyle = baseColor;
+          ctx.beginPath();
+          ctx.arc(x, y, r + 5 + pulse * 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
 
         // Medalla del cluster
         ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
@@ -3099,6 +3140,7 @@ class HurlinghamSpatialMap {
         ctx.restore();
 
         if (containsSelected && this.selectedItem) {
+          this.drawPixelPointer(ctx, x, y - r - 6, nowSec);
           this.drawSelectedPillLabel(ctx, this.selectedItem.name, x, y + r + 8);
         }
         return;
@@ -3111,26 +3153,8 @@ class HurlinghamSpatialMap {
       ctx.save();
       if (dimmed) ctx.globalAlpha = 0.48;
 
-      if (containsSelected) {
-        // Onda expansiva dorada bien visible alrededor del ítem seleccionado
-        const rippleR = 24 + pulse * 14;
-        ctx.save();
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2.5;
-        ctx.globalAlpha = 0.8 - pulse * 0.55;
-        ctx.beginPath();
-        ctx.arc(x, y - 6, rippleR, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Halo cálido de fondo
-        ctx.globalAlpha = 0.3;
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath();
-        ctx.arc(x, y - 6, 26 + pulse * 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      } else {
-        // Anillo pulsante sutil normal
+      if (!containsSelected) {
+        // Anillo pulsante sutil normal solo para ítems no seleccionados
         ctx.save();
         ctx.globalAlpha = (dimmed ? 0.45 : 1) * (isHover ? 0.48 : 0.18 + pulse * 0.2);
         ctx.fillStyle = beaconColor;
@@ -3148,23 +3172,27 @@ class HurlinghamSpatialMap {
         !this.activeLocalitySlug &&
         (it.layer === 'businesses' || it.layer === 'messages' || (it.layer === 'landmarks' && !it.isMajor));
 
+      let pointerTipY = y - 22;
+
       if (isMatrix || compactFarView) {
         const dotR = containsSelected ? 10 : isHover ? 6.5 : it.layer === 'businesses' ? 5 : 4.5;
+        const dotY = containsSelected ? y - 6 : y;
         ctx.save();
         if (containsSelected) {
-          ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
-          ctx.shadowBlur = 12;
+          ctx.shadowColor = 'rgba(2, 6, 23, 0.55)';
+          ctx.shadowBlur = 10;
         }
         ctx.fillStyle = beaconColor;
         ctx.beginPath();
-        ctx.arc(x, containsSelected ? y - 6 : y, dotR, 0, Math.PI * 2);
+        ctx.arc(x, dotY, dotR, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = isHighlighted ? '#facc15' : isDark ? '#020617' : '#ffffff';
         ctx.lineWidth = containsSelected ? 3.2 : 1.6;
         ctx.stroke();
         ctx.restore();
+        pointerTipY = dotY - dotR - 6;
       } else {
-        // Sprite Pixel Art limpio — cuando está seleccionado se agranda ~1.55x sobre un medallón de foco
+        // Sprite Pixel Art limpio — cuando está seleccionado se agranda ~1.55x sobre un medallón fijo
         const drawSize = containsSelected
           ? Math.round(spriteSize * 1.55)
           : isHover
@@ -3190,6 +3218,7 @@ class HurlinghamSpatialMap {
           ctx.lineWidth = 3.5;
           ctx.stroke();
           ctx.restore();
+          pointerTipY = medY - medR - 6;
         } else if (isHover) {
           ctx.save();
           ctx.strokeStyle = '#10b981';
@@ -3213,8 +3242,9 @@ class HurlinghamSpatialMap {
 
       ctx.restore();
 
-      // Etiqueta flotante: píldora bien visible para el ítem seleccionado, texto con halo para hover
+      // Puntero RPG 16-bit arriba + etiqueta píldora abajo cuando está seleccionado
       if (containsSelected) {
+        this.drawPixelPointer(ctx, x, pointerTipY, nowSec);
         this.drawSelectedPillLabel(ctx, it.name, x, y + 10);
       } else if (isHover) {
         ctx.save();
