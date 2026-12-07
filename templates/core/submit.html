@@ -49,6 +49,18 @@
   <form method="POST" id="submission-form" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
     {% csrf_token %}
 
+    <!-- Honeypot anti-bots (invisible para humanos) -->
+    <div class="hidden" aria-hidden="true">
+      <label for="hp-company-fax">No completar este campo</label>
+      <input id="hp-company-fax" type="text" name="company_fax" tabindex="-1" autocomplete="off">
+    </div>
+
+    {% if form_error %}
+    <div class="px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+      ⚠️ {{ form_error }}
+    </div>
+    {% endif %}
+
     <!-- 1. Tipo de Propuesta (Radio Buttons Selector) -->
     <div>
       <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
