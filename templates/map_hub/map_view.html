@@ -14,21 +14,35 @@
 {% block content %}
 <div class="hx-map-shell">
 
-  <!-- Columna 1: Explorador Espacial en Vivo (ordenado por cercanía a la mira central) -->
-  <aside class="hx-map-sidebar" aria-label="Explorador de Hurlingham">
-    <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
+  <!-- Fondo oscuro táctil cuando el panel Explorador está abierto en celular -->
+  <div id="hx-mobile-drawer-backdrop" class="hx-mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Columna 1: Explorador Espacial en Vivo (panel fijo en escritorio, Bottom Sheet deslizable en celular) -->
+  <aside id="hx-map-sidebar" class="hx-map-sidebar" aria-label="Explorador de Hurlingham">
+    <div class="px-4 pt-2.5 pb-3 sm:p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-2.5 sm:space-y-3">
+      <div class="hx-sheet-handle" aria-hidden="true"></div>
       <div class="flex items-center justify-between gap-2">
-        <div>
+        <div class="min-w-0">
           <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Explorador Espacial
           </span>
-          <h1 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+          <h1 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight truncate">
             Mapa de Hurlingham
           </h1>
         </div>
-        <span id="hx-sidebar-cell" class="font-mono text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-emerald-400">
-          #69y6zm · Hurlingham
-        </span>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <span id="hx-sidebar-cell" class="font-mono text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-emerald-400">
+            #69y6zm · Hurlingham
+          </span>
+          <button
+            id="hx-mobile-drawer-close"
+            type="button"
+            class="hx-mobile-only items-center justify-center gap-1 px-2.5 h-8 rounded-lg bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold shadow-xs"
+            aria-label="Volver al mapa"
+          >
+            <span>Ver mapa</span>
+          </button>
+        </div>
       </div>
 
       <!-- Buscador instantáneo del panel lateral -->
@@ -37,9 +51,9 @@
           id="hx-sidebar-search"
           type="text"
           placeholder="Filtrar instituciones, lugares o comercios..."
-          class="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          class="w-full pl-8 pr-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
         >
-        <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+        <span class="absolute left-2.5 top-2.5 sm:top-2 text-slate-400 text-xs">🔍</span>
       </div>
 
       <!-- Cabecera de filtros unificados (mostrar/ocultar sin barra de scroll horizontal) -->
@@ -146,7 +160,10 @@
           <!-- Selector de Estilo Visual (Pixel Art / Radar Handshake / Mapa 2D Leaflet) -->
           <div class="relative">
             <button id="hx-style-menu-btn" type="button" class="hx-icon-btn" title="Cambiar estilo visual del mapa" aria-label="Estilo del mapa">
-              <span id="hx-style-current-label">🕹️ Pixel Día</span>
+              <span id="hx-style-current-label" class="inline-flex items-center gap-1">
+                <span id="hx-style-icon">🕹️</span>
+                <span id="hx-style-text" class="hidden sm:inline">Pixel Día</span>
+              </span>
               <span class="text-[10px] opacity-70">▾</span>
             </button>
 
@@ -185,19 +202,20 @@
       </div>
     </div>
 
-    <!-- Tarjeta Flotante de Detalle (ítem individual o lista de cluster en la misma esquina) -->
-    <div id="pm-detail-card" class="hidden select-text absolute top-28 right-4 w-[calc(100%-2rem)] sm:w-80 z-[480] rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 p-4 shadow-2xl max-h-[60vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2">
+    <!-- Tarjeta de Detalle (panel flotante en escritorio, Bottom Sheet nativo en celular) -->
+    <div id="pm-detail-card" class="hidden select-text hx-detail-card bg-white/96 dark:bg-slate-900/96 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-2xl">
+      <div class="hx-sheet-handle" aria-hidden="true"></div>
+      <div class="flex items-start justify-between gap-2.5">
         <div class="min-w-0">
-          <h3 id="pm-detail-title" class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
-          <p id="pm-detail-sub" class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 mt-0.5 font-mono"></p>
+          <h3 id="pm-detail-title" class="text-[15px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+          <p id="pm-detail-sub" class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 mt-0.5 font-mono truncate"></p>
         </div>
-        <button id="pm-detail-close" type="button" class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 text-xs font-bold flex items-center justify-center transition flex-shrink-0">✕</button>
+        <button id="pm-detail-close" type="button" class="w-8 h-8 sm:w-6 sm:h-6 rounded-xl sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 text-xs font-bold flex items-center justify-center transition flex-shrink-0" aria-label="Cerrar ficha">✕</button>
       </div>
-      <p id="pm-detail-address" class="hidden mt-2 px-2.5 py-1.5 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug break-words"></p>
-      <p id="pm-detail-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2"></p>
-      <p id="pm-detail-meta" class="hidden text-[11px] text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-800"></p>
-      <div id="pm-detail-actions" class="flex flex-wrap gap-2 mt-3"></div>
+      <p id="pm-detail-address" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug break-words"></p>
+      <p id="pm-detail-desc" class="text-[13px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2"></p>
+      <p id="pm-detail-meta" class="hidden text-xs sm:text-[11px] text-slate-500 dark:text-slate-400 mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-800"></p>
+      <div id="pm-detail-actions" class="flex flex-wrap gap-2 mt-3.5"></div>
       <div id="pm-cluster-list" class="hidden mt-3 space-y-1.5 border-t border-slate-200 dark:border-slate-800 pt-2.5"></div>
     </div>
 
@@ -208,16 +226,28 @@
 
       <!-- Barra inferior estilo BitChat / Handshake -->
       <div class="hx-bottom-chrome">
-        <div class="min-w-0 flex flex-col gap-0.5">
+        <!-- Botón Explorar & Filtrar (solo visible en celular, abre el Bottom Sheet del Explorador) -->
+        <button
+          id="hx-mobile-explorer-btn"
+          type="button"
+          class="hx-mobile-only items-center gap-1.5 h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold shadow-sm flex-shrink-0 transition"
+          aria-controls="hx-map-sidebar"
+          aria-expanded="false"
+        >
+          <span>🔍</span>
+          <span id="hx-mobile-explorer-label" class="truncate max-w-[140px]">Explorar</span>
+        </button>
+
+        <div class="min-w-0 flex flex-col gap-0.5 flex-1">
           <div class="flex items-center gap-2">
-            <span id="hx-cell-hash" class="font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+            <span id="hx-cell-hash" class="font-mono text-xs sm:text-base font-bold text-slate-900 dark:text-white truncate">
               #69y6zm
             </span>
             <span id="hx-activity-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-orange-500 bg-orange-500/15">
               <span>🔥</span><span id="hx-activity-count">0</span>
             </span>
           </div>
-          <span id="hx-cell-coverage" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+          <span id="hx-cell-coverage" class="hidden sm:inline text-[11px] text-slate-500 dark:text-slate-400 truncate">
             Barrio · ~1.2 km · Hurlingham · -34.588, -58.638
           </span>
         </div>
@@ -237,7 +267,7 @@
 
 <!-- Leaflet JS (para los modos opcionales de Mapa 2D Calles / Satélite) -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="{% static 'js/pixel_map.js' %}?v=16"></script>
+<script src="{% static 'js/pixel_map.js' %}?v=17"></script>
 <script>
   // Sincronizar botón de tema Claro/Oscuro de la navbar con el mapa Pixel Art
   function updateTileTheme() {

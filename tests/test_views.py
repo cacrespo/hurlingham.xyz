@@ -99,6 +99,10 @@ def test_map_view_and_api(client, sample_data):
     assert 'data-hx-filter="businesses"' not in html
     assert "hx-toggle-filters-btn" in html
     assert "hx-active-locality-pill" in html
+    assert "hx-mobile-explorer-btn" in html
+    assert "hx-mobile-drawer-backdrop" in html
+    assert "hx-detail-card" in html
+    assert "🏫 Educación" in html
 
     # Test Data API (only curated landmarks & businesses; server messages disabled)
     api_resp = client.get(reverse("map_hub:data_api"))

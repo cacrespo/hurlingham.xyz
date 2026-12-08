@@ -746,7 +746,46 @@ class HurlinghamSpatialMap {
     return false;
   }
 
-  focusMapPoint(mx, my, zoom, animate = true) {
+  isMobileViewport() {
+    return typeof window !== 'undefined' && window.innerWidth <= 960;
+  }
+
+  openMobileDrawer() {
+    if (!this.isMobileViewport()) return;
+    const sidebar = document.getElementById('hx-map-sidebar');
+    const backdrop = document.getElementById('hx-mobile-drawer-backdrop');
+    const trigger = document.getElementById('hx-mobile-explorer-btn');
+    if (sidebar) sidebar.classList.add('is-open');
+    if (backdrop) backdrop.classList.add('is-open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  closeMobileDrawer() {
+    const sidebar = document.getElementById('hx-map-sidebar');
+    const backdrop = document.getElementById('hx-mobile-drawer-backdrop');
+    const trigger = document.getElementById('hx-mobile-explorer-btn');
+    if (sidebar) sidebar.classList.remove('is-open');
+    if (backdrop) backdrop.classList.remove('is-open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  updateMobileExplorerButton(filteredCount) {
+    const labelEl = document.getElementById('hx-mobile-explorer-label');
+    if (!labelEl) return;
+    const parts = [];
+    if (this.activeSubtype && this.activeSubtype !== 'all') {
+      const chip = document.querySelector(`[data-hx-subtype="${this.activeSubtype}"]`);
+      if (chip) parts.push(chip.textContent.trim().replace(/^[^\p{L}\p{N}]+\s*/u, ''));
+    }
+    if (this.activeLocalitySlug) {
+      const locNames = { hurlingham: 'Hurlingham', 'villa-tesei': 'Villa Tesei', morris: 'W. C. Morris' };
+      parts.push(locNames[this.activeLocalitySlug] || this.activeLocalitySlug);
+    }
+    const base = parts.length ? parts.join(' · ') : 'Explorar';
+    labelEl.textContent = typeof filteredCount === 'number' ? `${base} (${filteredCount})` : base;
+  }
+
+  focusMapPoint(mx, my, zoom, animate = true, screenYRatio = null) {
     const clampedZoom = Math.max(0.42, Math.min(zoom, 6.5));
     // Asegurar que el punto destino esté dentro del polígono de Hurlingham
     let targetMx = mx;
@@ -760,8 +799,10 @@ class HurlinghamSpatialMap {
         targetMy = px.y;
       }
     }
+    const yRatio =
+      screenYRatio !== null ? screenYRatio : this.isMobileViewport() && this.selectedItem ? 0.3 : 0.5;
     const tx = this.viewW / 2 - targetMx * clampedZoom;
-    const ty = this.viewH / 2 - targetMy * clampedZoom;
+    const ty = this.viewH * yRatio - targetMy * clampedZoom;
 
     this.velX = 0;
     this.velY = 0;
@@ -784,7 +825,14 @@ class HurlinghamSpatialMap {
     const lvl = precision ? levelInfoForPrecision(precision) : null;
     if (this.isLeafletMode() && this.leafletMap) {
       const z = lvl ? lvl.leafletZoom : Math.max(this.leafletMap.getZoom(), 15);
-      this.leafletMap.flyTo([lat, lng], z, { duration: 0.65 });
+      this.leafletMap.flyTo([lat, lng], z, { duration: 0.55 });
+      if (this.isMobileViewport() && this.selectedItem) {
+        setTimeout(() => {
+          if (this.leafletMap && this.selectedItem) {
+            this.leafletMap.panBy([0, Math.round(this.leafletMap.getSize().y * 0.2)], { animate: true });
+          }
+        }, 600);
+      }
       return;
     }
     const px = this.latLngToPixel(lat, lng);
@@ -1271,6 +1319,7 @@ class HurlinghamSpatialMap {
         ? `${list.length} de ${filteredAll.length} en vista`
         : `${list.length} en total`;
     }
+    this.updateMobileExplorerButton(filteredAll.length);
 
     if (list.length === 0) {
       container.innerHTML = `
@@ -1594,6 +1643,14 @@ class HurlinghamSpatialMap {
         this.showDetailCard(it);
         this.renderSidebar();
         this.syncLeafletMarkers();
+        if (this.isMobileViewport() && this.leafletMap) {
+          this.leafletMap.panTo([it.lat, it.lng], { animate: true });
+          setTimeout(() => {
+            if (this.leafletMap && this.selectedItem && this.selectedItem.id === it.id) {
+              this.leafletMap.panBy([0, Math.round(this.leafletMap.getSize().y * 0.2)], { animate: true });
+            }
+          }, 260);
+        }
       });
       marker.addTo(this.leafletMarkersGroup);
       if (isSelected) {
@@ -1604,17 +1661,25 @@ class HurlinghamSpatialMap {
 
   syncStyleUI() {
     const labels = {
-      pixel_day: '🕹️ Pixel Día',
-      pixel_night: '🌙 Pixel Noche',
-      matrix_radar: '📡 Radar Matrix',
-      leaflet_clean: '🗺️ 2D Claro',
-      leaflet_comic: '🎨 2D Cómic',
-      leaflet_streets: '🛣️ 2D Calles',
-      leaflet_satellite: '🛰️ 2D Satélite',
-      leaflet_dark: '🌑 2D Oscuro',
+      pixel_day: ['🕹️', 'Pixel Día'],
+      pixel_night: ['🌙', 'Pixel Noche'],
+      matrix_radar: ['📡', 'Radar Matrix'],
+      leaflet_clean: ['🗺️', '2D Claro'],
+      leaflet_comic: ['🎨', '2D Cómic'],
+      leaflet_streets: ['🛣️', '2D Calles'],
+      leaflet_satellite: ['🛰️', '2D Satélite'],
+      leaflet_dark: ['🌑', '2D Oscuro'],
     };
-    const btnLabel = document.getElementById('hx-style-current-label');
-    if (btnLabel) btnLabel.textContent = labels[this.visualStyle] || 'Capas';
+    const [icon, text] = labels[this.visualStyle] || ['🗺️', 'Capas'];
+    const iconEl = document.getElementById('hx-style-icon');
+    const textEl = document.getElementById('hx-style-text');
+    if (iconEl && textEl) {
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+    } else {
+      const btnLabel = document.getElementById('hx-style-current-label');
+      if (btnLabel) btnLabel.textContent = `${icon} ${text}`;
+    }
 
     document.querySelectorAll('[data-hx-style]').forEach((opt) => {
       opt.classList.toggle('active', opt.getAttribute('data-hx-style') === this.visualStyle);
@@ -1812,17 +1877,37 @@ class HurlinghamSpatialMap {
       });
     }
 
-    // Toggle para mostrar/ocultar la grilla de filtros apilados
+    // Toggle para mostrar/ocultar la grilla de filtros apilados (arranca plegada en celular para mostrar la lista de una)
     const toggleFiltersBtn = document.getElementById('hx-toggle-filters-btn');
     const subRowEl = document.getElementById('hx-subfilter-row');
     const toggleArrowEl = document.getElementById('hx-toggle-filters-arrow');
+    const applyFiltersExpanded = (expanded) => {
+      this.filtersExpanded = expanded;
+      if (subRowEl) subRowEl.classList.toggle('hidden', !expanded);
+      if (toggleFiltersBtn) toggleFiltersBtn.setAttribute('aria-expanded', String(expanded));
+      if (toggleArrowEl) toggleArrowEl.textContent = expanded ? '▴' : '▾';
+    };
     if (toggleFiltersBtn && subRowEl) {
+      if (this.isMobileViewport()) {
+        applyFiltersExpanded(false);
+      }
       toggleFiltersBtn.addEventListener('click', () => {
-        this.filtersExpanded = !this.filtersExpanded;
-        subRowEl.classList.toggle('hidden', !this.filtersExpanded);
-        toggleFiltersBtn.setAttribute('aria-expanded', String(this.filtersExpanded));
-        if (toggleArrowEl) toggleArrowEl.textContent = this.filtersExpanded ? '▴' : '▾';
+        applyFiltersExpanded(!this.filtersExpanded);
       });
+    }
+
+    // Drawer táctil móvil del Explorador
+    const mobileExplorerBtn = document.getElementById('hx-mobile-explorer-btn');
+    const mobileDrawerClose = document.getElementById('hx-mobile-drawer-close');
+    const mobileBackdrop = document.getElementById('hx-mobile-drawer-backdrop');
+    if (mobileExplorerBtn) {
+      mobileExplorerBtn.addEventListener('click', () => this.openMobileDrawer());
+    }
+    if (mobileDrawerClose) {
+      mobileDrawerClose.addEventListener('click', () => this.closeMobileDrawer());
+    }
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => this.closeMobileDrawer());
     }
 
     // Quitar filtro de localidad desde el pill del panel lateral
@@ -1868,8 +1953,11 @@ class HurlinghamSpatialMap {
     }
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.selectedItem) {
-        this.clearSelection();
+      if (e.key === 'Escape') {
+        this.closeMobileDrawer();
+        if (this.selectedItem) {
+          this.clearSelection();
+        }
       }
     });
 
@@ -1986,8 +2074,10 @@ class HurlinghamSpatialMap {
       { passive: false }
     );
 
-    // Touch pan + pinch
+    // Touch pan + pinch (con umbral total de 8px para no confundir un toque con arrastre)
     let lastTouchDist = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
     this.canvas.addEventListener(
       'touchstart',
       (e) => {
@@ -1997,10 +2087,13 @@ class HurlinghamSpatialMap {
         if (e.touches.length === 1) {
           this.isDragging = true;
           this.dragMoved = false;
-          this.lastMouseX = e.touches[0].clientX;
-          this.lastMouseY = e.touches[0].clientY;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          this.lastMouseX = touchStartX;
+          this.lastMouseY = touchStartY;
         } else if (e.touches.length === 2) {
           this.isDragging = false;
+          this.dragMoved = true;
           lastTouchDist = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
             e.touches[0].clientY - e.touches[1].clientY
@@ -2015,13 +2108,17 @@ class HurlinghamSpatialMap {
       (e) => {
         if (e.touches.length === 1 && this.isDragging) {
           e.preventDefault();
-          const dx = e.touches[0].clientX - this.lastMouseX;
-          const dy = e.touches[0].clientY - this.lastMouseY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) this.dragMoved = true;
+          const curX = e.touches[0].clientX;
+          const curY = e.touches[0].clientY;
+          const dx = curX - this.lastMouseX;
+          const dy = curY - this.lastMouseY;
+          if (Math.hypot(curX - touchStartX, curY - touchStartY) > 8) {
+            this.dragMoved = true;
+          }
           this.panX += dx;
           this.panY += dy;
-          this.lastMouseX = e.touches[0].clientX;
-          this.lastMouseY = e.touches[0].clientY;
+          this.lastMouseX = curX;
+          this.lastMouseY = curY;
           this.clampCameraToHurlingham();
           this.syncCenterFromCamera(false);
         } else if (e.touches.length === 2 && lastTouchDist) {
@@ -2272,12 +2369,13 @@ class HurlinghamSpatialMap {
 
   hitTest(sx, sy) {
     const clusters = this.renderedClusters || [];
+    const touchBonus = this.isMobileViewport() ? 6 : 0;
     let best = null;
     let bestDistSq = Infinity;
     for (let i = clusters.length - 1; i >= 0; i--) {
       const cl = clusters[i];
       const isSelected = Boolean(this.selectedItem && cl.items.some((it) => it.id === this.selectedItem.id));
-      const hitR = isSelected ? 26 : cl.isCluster ? 18 : 16;
+      const hitR = (isSelected ? 26 : cl.isCluster ? 18 : 16) + touchBonus;
       const dx = sx - cl.sx;
       const dy = sy - (cl.isCluster ? cl.sy : cl.sy - 6);
       const distSq = dx * dx + dy * dy;
@@ -2355,7 +2453,7 @@ class HurlinghamSpatialMap {
       a.href = item.whatsappUrl;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition';
+      a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
       a.textContent = '💬 WhatsApp';
       actions.appendChild(a);
     }
@@ -2364,7 +2462,7 @@ class HurlinghamSpatialMap {
       a.href = `https://www.instagram.com/${encodeURIComponent(item.instagram)}/`;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-lg transition';
+      a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
       a.textContent = `📸 @${item.instagram}`;
       actions.appendChild(a);
     }
@@ -2373,14 +2471,14 @@ class HurlinghamSpatialMap {
       a.href = item.subsiteUrl || item.websiteUrl;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg transition';
+      a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
       a.textContent = '🌐 Sitio web';
       actions.appendChild(a);
     }
     if (item.detailUrl) {
       const a = document.createElement('a');
       a.href = item.detailUrl;
-      a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold rounded-lg transition';
+      a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold rounded-xl sm:rounded-lg transition';
       a.textContent = 'Ver ficha →';
       actions.appendChild(a);
     }
@@ -2389,7 +2487,7 @@ class HurlinghamSpatialMap {
       gmaps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.lat},${item.lng}`)}`;
       gmaps.target = '_blank';
       gmaps.rel = 'noopener';
-      gmaps.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-lg transition';
+      gmaps.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-xl sm:rounded-lg transition';
       gmaps.textContent = '📍 Google Maps';
       actions.appendChild(gmaps);
     }
@@ -2403,7 +2501,10 @@ class HurlinghamSpatialMap {
       }
     }
 
+    this.closeMobileDrawer();
     card.classList.remove('hidden');
+    const vp = document.getElementById('hurlingham-poster-container');
+    if (vp) vp.classList.add('has-detail-open');
   }
 
   showClusterCard(cluster) {
@@ -2445,12 +2546,17 @@ class HurlinghamSpatialMap {
       listEl.appendChild(btn);
     });
     listEl.classList.remove('hidden');
+    this.closeMobileDrawer();
     card.classList.remove('hidden');
+    const vp = document.getElementById('hurlingham-poster-container');
+    if (vp) vp.classList.add('has-detail-open');
   }
 
   hideDetailCard() {
     const card = document.getElementById('pm-detail-card');
     if (card) card.classList.add('hidden');
+    const vp = document.getElementById('hurlingham-poster-container');
+    if (vp) vp.classList.remove('has-detail-open');
   }
 
   openMessageModal() {
