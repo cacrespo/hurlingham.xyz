@@ -74,7 +74,11 @@ def sanitize_google_website(url: str) -> tuple[str, str]:
         )
     ):
         return "", ""
-    return "", u.split("?utm_")[0]
+    u = re.sub(r"[?&](utm_[^&]*|fbclid=[^&]*|igsh=[^&]*|gclid=[^&]*)", "", u)
+    u = u.rstrip("?&")
+    if len(u) > 200:
+        return "", ""
+    return "", u
 
 PRESETS: dict[str, dict[str, Any]] = {
     "carnicerias": {
@@ -315,17 +319,68 @@ def clean_google_address(formatted_address: str, locality_slug: str) -> str:
     return f"{street}, {loc_name}" if street else loc_name
 
 
+DAY_SHORT = {
+    "lunes": "Lun",
+    "martes": "Mar",
+    "miércoles": "Mié",
+    "miercoles": "Mié",
+    "jueves": "Jue",
+    "viernes": "Vie",
+    "sábado": "Sáb",
+    "sabado": "Sáb",
+    "domingo": "Dom",
+}
+
+
+def compact_hours_string(raw_hours: str, max_len: int = 150) -> str:
+    """Compacta 'lunes: 9:00–19:00 | martes: 9:00–19:00 | ...' en 'Lun a Vie 9:00–19:00 · Sáb ...' <= 150 chars."""
+    if not raw_hours:
+        return ""
+    if " | " not in raw_hours:
+        return raw_hours[:max_len]
+    parts = [p.strip() for p in raw_hours.split(" | ") if p.strip()]
+    parsed: list[tuple[str, str]] = []
+    for p in parts:
+        if ":" not in p:
+            return raw_hours[:max_len]
+        day_raw, sched = p.split(":", 1)
+        day_short = DAY_SHORT.get(day_raw.strip().lower(), day_raw.strip()[:3].capitalize())
+        parsed.append((day_short, sched.strip()))
+    if not parsed:
+        return raw_hours[:max_len]
+
+    # Agrupar días consecutivos con el mismo horario
+    groups: list[tuple[str, str, str]] = []  # (start_day, end_day, sched)
+    for day, sched in parsed:
+        if groups and groups[-1][2] == sched:
+            groups[-1] = (groups[-1][0], day, sched)
+        else:
+            groups.append((day, day, sched))
+
+    # Omitir días "Cerrado" si el texto compacto queda más claro y corto
+    chunks = []
+    for start, end, sched in groups:
+        label = start if start == end else f"{start} a {end}"
+        chunks.append(f"{label} {sched}")
+    result = " · ".join(chunks)
+    if len(result) > max_len:
+        # Si sigue excediendo 150, omitir los bloques "Cerrado"
+        open_chunks = [c for c in chunks if not c.endswith("Cerrado")]
+        if open_chunks:
+            result = " · ".join(open_chunks)
+    if len(result) > max_len:
+        result = result[: max_len - 1].rstrip(" ·,;") + "…"
+    return result
+
+
 def format_opening_hours(regular_hours: dict[str, Any] | None) -> str:
     if not regular_hours:
         return ""
     descs = regular_hours.get("weekdayDescriptions") or []
     if not descs:
         return ""
-    # Compactar días consecutivos con el mismo horario
-    compact: list[str] = []
-    for line in descs:
-        compact.append(line.strip())
-    return " | ".join(compact)[:250]
+    raw = " | ".join(line.strip() for line in descs if line and line.strip())
+    return compact_hours_string(raw, max_len=150)
 
 
 def build_polygon_grid(

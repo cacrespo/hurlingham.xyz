@@ -602,7 +602,12 @@ def test_staged_cultura_and_servicios_data_integrity():
     import json
     from pathlib import Path
 
+    from django.utils.text import slugify
+
     from apps.core.geo import resolve_locality_slug
+    from apps.directory.models import Business
+
+    biz_limits = {f.name: f.max_length for f in Business._meta.fields if getattr(f, "max_length", None)}
 
     for fname in (
         "cultura_danza.json",
@@ -622,6 +627,19 @@ def test_staged_cultura_and_servicios_data_integrity():
             if it.get("latitude") is not None and it.get("longitude") is not None:
                 resolved = resolve_locality_slug(it["latitude"], it["longitude"])
                 assert resolved == it["zone_slug"], f"{it['name']}: {resolved} != {it['zone_slug']}"
+
+    # Validar max_length de PostgreSQL en TODOS los archivos de negocios de staging
+    for path in sorted(Path("data/staging").glob("*.json")):
+        if path.name in ("ubicaciones_importantes.json", "noticias_locales.json"):
+            continue
+        for it in json.loads(path.read_text(encoding="utf-8")):
+            for field_name, limit in biz_limits.items():
+                val = it.get(field_name)
+                if isinstance(val, str):
+                    assert len(val) <= limit, (
+                        f"{path.name} -> {it.get('name')}.{field_name} excede max_length={limit} ({len(val)})"
+                    )
+            assert len(slugify(it.get("name", ""))) <= biz_limits["slug"], it.get("name")
 
 
 
