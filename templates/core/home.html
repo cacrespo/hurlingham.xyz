@@ -10,16 +10,16 @@
   <div></div>
 
   <nav class="flex items-center gap-2 sm:gap-4 font-medium text-slate-700 dark:text-slate-300">
-    <a href="{% url 'map_hub:view' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm">🗺️ Mapa</a>
+    <a href="{% url 'map_hub:view' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm">Mapa</a>
     <a href="{% url 'directory:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm">Guía Comercial</a>
     <a href="{% url 'news:list' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline text-xs sm:text-sm">Noticias</a>
     <a href="{% url 'news:agenda' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition hidden sm:inline text-xs sm:text-sm">Agenda</a>
     <a href="{% url 'core:submit' %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">Sumar al portal</a>
 
     <!-- Theme Toggle -->
-    <button id="theme-toggle-btn" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors" title="Cambiar tema">
-      <span id="theme-icon-light" class="hidden">🌙</span>
-      <span id="theme-icon-dark" class="hidden">☀️</span>
+    <button id="theme-toggle-btn" class="w-9 h-9 inline-flex items-center justify-center flex-shrink-0 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">
+      <span id="theme-icon-light" class="dark:hidden leading-none" aria-hidden="true">🌙</span>
+      <span id="theme-icon-dark" class="hidden dark:inline leading-none" aria-hidden="true">☀️</span>
     </button>
   </nav>
 </header>

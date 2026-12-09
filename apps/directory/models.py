@@ -133,6 +133,12 @@ class Business(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
+        if self.latitude is not None and self.longitude is not None and not self.zone_id:
+            from apps.core.geo import resolve_locality_slug
+
+            resolved = resolve_locality_slug(self.latitude, self.longitude)
+            if resolved:
+                self.zone = Zone.objects.filter(slug=resolved).first()
         super().save(*args, **kwargs)
 
     @staticmethod

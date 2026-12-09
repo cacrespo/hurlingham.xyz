@@ -57,7 +57,7 @@
     "phone": "11 7713-2154",
     "whatsapp": "5491177132154",
     "instagram": "cafemartinez_hurlingham",
-    "website_url": "",
+    "website_url": "http://www.cafemartinez.com/",
     "hours_text": "Lun a Dom 8:00 a 21:00 hs",
     "description": "Cafetería de especialidad, tostados, pastelería y blends de café tostado para llevar o disfrutar en el salón en el corazón comercial de Jauretche.",
     "tags": [
@@ -79,7 +79,7 @@
     "phone": "11 3936-6395",
     "whatsapp": "5491139366395",
     "instagram": "bonafidehurlingham",
-    "website_url": "",
+    "website_url": "http://www.bonafide.com.ar",
     "hours_text": "Lun a Sáb 8:30 a 20:30 hs",
     "description": "Tradicional chocolatería, café al paso, bombones, alfajores y delicias dulces sobre el eje principal de Hurlingham.",
     "tags": [
@@ -141,8 +141,8 @@
     "entity_type": "comercio",
     "zone_slug": "hurlingham",
     "address": "Av. Gdor. Valentín Vergara 4591, Hurlingham",
-    "phone": "",
-    "whatsapp": "",
+    "phone": "11 7174-3030",
+    "whatsapp": "5491171743030",
     "instagram": "lacandelariaresto",
     "website_url": "",
     "hours_text": "Mar a Dom 12:00 a 16:00 y 20:00 a 00:30 hs",

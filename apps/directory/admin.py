@@ -54,6 +54,23 @@ class BusinessAdmin(admin.ModelAdmin):
     filter_horizontal = ("tags",)
     list_editable = ("is_featured", "is_active")
     inlines = [BusinessClickMetricInline]
+    actions = ["recalculate_locality_from_coords"]
+
+    @admin.action(description="Recalcular localidad (Hurlingham / Tesei / Morris) según coordenadas")
+    def recalculate_locality_from_coords(self, request, queryset):
+        from apps.core.geo import resolve_locality_slug
+
+        zones = {z.slug: z for z in Zone.objects.all()}
+        updated = 0
+        for obj in queryset:
+            if obj.latitude is None or obj.longitude is None:
+                continue
+            slug = resolve_locality_slug(obj.latitude, obj.longitude)
+            if slug and slug in zones and obj.zone_id != zones[slug].id:
+                obj.zone = zones[slug]
+                obj.save(update_fields=["zone"])
+                updated += 1
+        self.message_user(request, f"Se actualizaron {updated} localidades según polígonos oficiales.")
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)

@@ -52,6 +52,15 @@ class Landmark(models.Model):
     def __str__(self):
         return f"{self.name} ({self.get_landmark_type_display()})"
 
+    def save(self, *args, **kwargs):
+        if self.latitude is not None and self.longitude is not None and not self.zone_id:
+            from apps.core.geo import resolve_locality_slug
+
+            resolved = resolve_locality_slug(self.latitude, self.longitude)
+            if resolved:
+                self.zone = Zone.objects.filter(slug=resolved).first()
+        super().save(*args, **kwargs)
+
 
 class MapMessage(models.Model):
     """Mensajes, recuerdos, recomendaciones y saludos anclados por los vecinos en el mapa."""

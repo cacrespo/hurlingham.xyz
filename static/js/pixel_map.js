@@ -980,6 +980,8 @@ class HurlinghamSpatialMap {
       gastronomia: 'gastronomia',
       'cafe-pasteleria': 'gastronomia',
       salud: 'salud',
+      'mascotas-veterinarias': 'salud',
+      odontologia: 'salud',
       educacion: 'educacion',
       seguridad: 'policia',
     };
@@ -988,11 +990,13 @@ class HurlinghamSpatialMap {
       canchas: '#10b981',
       gastronomia: '#fb7185',
       salud: '#f43f5e',
+      educacion: '#6366f1',
+      comercios: '#14b8a6',
     };
 
     (data.businesses || []).forEach((b) => {
       const p = this.latLngToPixel(b.lat, b.lng);
-      const fg = bizGroupMap[b.category_slug] || 'gastronomia';
+      const fg = bizGroupMap[b.category_slug] || 'comercios';
       list.push({
         id: `biz-${b.id}`,
         rawId: b.id,
@@ -1309,6 +1313,7 @@ class HurlinghamSpatialMap {
       if (it.filterGroup === 'canchas') return '⚽';
       if (it.filterGroup === 'gastronomia') return '🍽️';
       if (it.filterGroup === 'salud') return '🏥';
+      if (it.filterGroup === 'educacion') return '🏫';
       return '🛍️';
     }
     if (it.layer === 'messages') return '💬';

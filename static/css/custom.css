@@ -5,6 +5,25 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Theme toggle sin parpadeo ni layout shift (resuelto por CSS antes del primer paint) */
+#theme-toggle-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+[data-bs-theme="dark"] #theme-icon-light {
+  display: none;
+}
+
+[data-bs-theme="light"] #theme-icon-dark {
+  display: none;
+}
+
 /* Custom Leaflet Styling */
 .leaflet-container {
   font-family: inherit;

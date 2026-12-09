@@ -8,7 +8,7 @@ solo cuando se quiera resincronizar registros ya existentes desde los JSON de st
 Uso:
     python manage.py import_staged_data --list
     python manage.py import_staged_data --dry-run
-    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|bien|noticias]
+    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|bien|cultura|servicios|alimentos|odontologia|noticias]
     python manage.py import_staged_data --category=automotor --update-existing
 """
 
@@ -53,7 +53,7 @@ class Command(BaseCommand):
             "--category",
             type=str,
             default="all",
-            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, bien, noticias",
+            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, bien, cultura, servicios, alimentos, odontologia, noticias",
         )
         parser.add_argument(
             "--staging-dir",
@@ -93,6 +93,10 @@ class Command(BaseCommand):
             "automotor": staging_dir / "automotor_talleres.json",
             "farmacias": staging_dir / "farmacias_salud.json",
             "bien": staging_dir / "bien_de_hurlingham.json",
+            "cultura": staging_dir / "cultura_danza.json",
+            "servicios": staging_dir / "servicios_esenciales.json",
+            "alimentos": staging_dir / "alimentos_barrio.json",
+            "odontologia": staging_dir / "odontologia_salud.json",
             "noticias": staging_dir / "noticias_locales.json",
         }
 
@@ -145,6 +149,8 @@ class Command(BaseCommand):
             "belleza": ("Belleza & Bienestar", "belleza-bienestar", "sparkles", "rose"),
             "servicios": ("Servicios & Oficios", "servicios-oficios", "wrench", "slate"),
             "mascotas": ("Mascotas & Veterinarias", "mascotas-veterinarias", "paw-print", "emerald"),
+            "alimentos": ("Carnicerías & Verdulerías", "carnicerias-verdulerias", "shopping-basket", "emerald"),
+            "odontologia": ("Odontología", "odontologia", "heart-pulse", "sky"),
             "emprendimientos": ("Emprendimientos Locales", "emprendimientos-locales", "store", "amber"),
         }
 
@@ -200,6 +206,10 @@ class Command(BaseCommand):
                 ("automotor", "Automotor & Talleres", "automotor"),
                 ("farmacias", "Salud & Farmacias", "salud"),
                 ("bien", "Emprendimientos Locales", "emprendimientos"),
+                ("cultura", "Educación & Cursos", "educacion"),
+                ("servicios", "Servicios & Oficios", "servicios"),
+                ("alimentos", "Carnicerías & Verdulerías", "alimentos"),
+                ("odontologia", "Odontología", "odontologia"),
             ):
                 if target_category in ("all", biz_key) and staging_files[biz_key].exists():
                     with open(staging_files[biz_key], encoding="utf-8") as f:

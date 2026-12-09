@@ -553,6 +553,77 @@ def test_b2b_outbound_click_metrics_and_bot_filtering(client, sample_data):
     assert "Disallow: /ir/" in robots
 
 
+@pytest.mark.django_db
+def test_auto_resolve_locality_on_save_business_and_landmark(sample_data):
+    from decimal import Decimal
+
+    from apps.directory.models import Business, Zone
+    from apps.map_hub.models import Landmark
+
+    tesei = Zone.objects.create(name="Villa Tesei", slug="villa-tesei")
+    morris = Zone.objects.create(name="W. C. Morris", slug="morris")
+
+    # Business sin zone pero con coordenadas en Villa Tesei -> asigna villa-tesei automáticamente
+    biz = Business.objects.create(
+        name="Veterinaria Auto Zona",
+        category=sample_data["category"],
+        zone=None,
+        address="Av. Vergara 3061, Villa Tesei",
+        latitude=Decimal("-34.605513"),
+        longitude=Decimal("-58.635018"),
+    )
+    assert biz.zone_id == tesei.id
+
+    # Landmark sin zone pero con coordenadas en W. C. Morris -> asigna morris automáticamente
+    lm = Landmark.objects.create(
+        name="Plaza Auto Zona Morris",
+        landmark_type="plaza",
+        zone=None,
+        address="Villegas 2200, W. C. Morris",
+        latitude=Decimal("-34.582596"),
+        longitude=Decimal("-58.658714"),
+    )
+    assert lm.zone_id == morris.id
+
+
+@pytest.mark.django_db
+def test_seo_canonical_and_og_url_strip_query_params(client, sample_data):
+    biz = sample_data["business"]
+    url = reverse("directory:detail", kwargs={"slug": biz.slug})
+    resp = client.get(f"{url}?utm_source=whatsapp&ref=test")
+    assert resp.status_code == 200
+    html = resp.content.decode("utf-8")
+    assert f'<link rel="canonical" href="http://testserver{url}">' in html
+    assert f'<meta property="og:url" content="http://testserver{url}">' in html
+    assert "utm_source=" not in html
+
+
+def test_staged_cultura_and_servicios_data_integrity():
+    import json
+    from pathlib import Path
+
+    from apps.core.geo import resolve_locality_slug
+
+    for fname in (
+        "cultura_danza.json",
+        "servicios_esenciales.json",
+        "alimentos_barrio.json",
+        "odontologia_salud.json",
+    ):
+        path = Path("data/staging") / fname
+        assert path.exists(), f"Falta {path}"
+        items = json.loads(path.read_text(encoding="utf-8"))
+        assert len(items) >= 15
+        for it in items:
+            assert it.get("name"), f"Sin nombre en {fname}"
+            assert it.get("zone_slug") in ("hurlingham", "villa-tesei", "morris"), it["name"]
+            assert "<p>" not in it.get("description", ""), f"HTML crudo en {it['name']}"
+            if it.get("latitude") is not None and it.get("longitude") is not None:
+                resolved = resolve_locality_slug(it["latitude"], it["longitude"])
+                assert resolved == it["zone_slug"], f"{it['name']}: {resolved} != {it['zone_slug']}"
+
+
+
 
 
 
