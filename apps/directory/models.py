@@ -180,6 +180,42 @@ class Business(models.Model):
         return f"https://wa.me/{clean_num}?text={encoded_msg}"
 
     @property
+    def has_official_subsite(self) -> bool:
+        return bool(self.subsite_url and ".hurlingham.xyz" in self.subsite_url.lower())
+
+    @property
+    def tracked_whatsapp_url(self):
+        if not self.whatsapp_url:
+            return None
+        from django.urls import reverse
+
+        return reverse("business_outbound", kwargs={"slug": self.slug, "channel": "whatsapp"})
+
+    @property
+    def tracked_website_url(self):
+        if not (self.subsite_url or self.website_url):
+            return None
+        from django.urls import reverse
+
+        return reverse("business_outbound", kwargs={"slug": self.slug, "channel": "website"})
+
+    @property
+    def tracked_instagram_url(self):
+        if not self.instagram:
+            return None
+        from django.urls import reverse
+
+        return reverse("business_outbound", kwargs={"slug": self.slug, "channel": "instagram"})
+
+    @property
+    def phone_ping_url(self):
+        if not self.phone_tel_url:
+            return None
+        from django.urls import reverse
+
+        return reverse("directory:click_ping", kwargs={"slug": self.slug, "channel": "phone"})
+
+    @property
     def phone_tel_url(self):
         """Builds a clickable tel: URI from the first phone number."""
         if not self.phone:
@@ -353,3 +389,39 @@ class PharmacyDuty(models.Model):
         if len(digits) == 10 and digits.startswith("11"):
             return f"tel:+549{digits}"
         return f"tel:{digits}"
+
+
+class BusinessClickMetric(models.Model):
+    """Métricas mensuales agregadas de clics salientes por comercio (sin tracking personal ni IPs)."""
+
+    CHANNEL_CHOICES = [
+        ("whatsapp", "💬 WhatsApp"),
+        ("phone", "📞 Teléfono"),
+        ("website", "🌐 Sitio web / Subsitio"),
+        ("instagram", "📸 Instagram"),
+    ]
+
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="click_metrics",
+        verbose_name="Comercio",
+    )
+    channel = models.CharField("Canal", max_length=16, choices=CHANNEL_CHOICES)
+    month = models.DateField("Mes", db_index=True, help_text="Primer día del mes (YYYY-MM-01)")
+    clicks = models.PositiveIntegerField("Clics", default=0)
+    updated_at = models.DateTimeField("Última actualización", auto_now=True)
+
+    class Meta:
+        verbose_name = "Métrica mensual de clics"
+        verbose_name_plural = "Métricas mensuales de clics (B2B)"
+        ordering = ["-month", "-clicks", "business__name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["business", "channel", "month"],
+                name="unique_business_click_metric_per_month",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.month:%Y-%m} · {self.business.name} · {self.channel}: {self.clicks}"

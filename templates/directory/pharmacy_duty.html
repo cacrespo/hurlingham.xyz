@@ -98,14 +98,18 @@
         </a>
         {% endif %}
 
-        {% if d.whatsapp_url %}
+        {% if d.business and d.business.tracked_whatsapp_url %}
+        <a href="{{ d.business.tracked_whatsapp_url }}" target="_blank" rel="noopener nofollow" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+          <span>💬</span> WhatsApp
+        </a>
+        {% elif d.whatsapp_url %}
         <a href="{{ d.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
           <span>💬</span> WhatsApp
         </a>
         {% endif %}
 
         {% if d.phone_tel_url %}
-        <a href="{{ d.phone_tel_url }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+        <a href="{{ d.phone_tel_url }}" {% if d.business and d.business.phone_ping_url %}data-hx-click-ping="{{ d.business.phone_ping_url }}"{% endif %} class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
           <span>📞</span> Llamar
         </a>
         {% endif %}

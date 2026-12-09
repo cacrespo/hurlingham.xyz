@@ -1,6 +1,8 @@
 from django.contrib import admin
+from django.db.models import Q, Sum
+from django.utils import timezone
 
-from .models import Business, Category, CommunityGroup, PharmacyDuty, Tag, Zone
+from .models import Business, BusinessClickMetric, Category, CommunityGroup, PharmacyDuty, Tag, Zone
 
 
 @admin.register(Zone)
@@ -25,14 +27,56 @@ class CategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
 
 
+class BusinessClickMetricInline(admin.TabularInline):
+    model = BusinessClickMetric
+    extra = 0
+    can_delete = False
+    readonly_fields = ("month", "channel", "clicks", "updated_at")
+    ordering = ("-month", "-clicks")
+
+
 @admin.register(Business)
 class BusinessAdmin(admin.ModelAdmin):
-    list_display = ("name", "entity_type", "category", "zone", "verification_status", "verified_at", "is_featured", "is_active")
+    list_display = (
+        "name",
+        "entity_type",
+        "category",
+        "zone",
+        "clicks_this_month",
+        "verification_status",
+        "verified_at",
+        "is_featured",
+        "is_active",
+    )
     list_filter = ("entity_type", "verification_status", "is_featured", "is_verified", "is_active", "has_delivery", "category", "zone")
     search_fields = ("name", "address", "description", "instagram", "tags__name")
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("tags",)
     list_editable = ("is_featured", "is_active")
+    inlines = [BusinessClickMetricInline]
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        month_start = timezone.localdate().replace(day=1)
+        return qs.annotate(
+            _clicks_this_month=Sum(
+                "click_metrics__clicks",
+                filter=Q(click_metrics__month=month_start),
+            )
+        )
+
+    @admin.display(description="Clics este mes", ordering="_clicks_this_month")
+    def clicks_this_month(self, obj):
+        return obj._clicks_this_month or 0
+
+
+@admin.register(BusinessClickMetric)
+class BusinessClickMetricAdmin(admin.ModelAdmin):
+    list_display = ("month", "business", "channel", "clicks", "updated_at")
+    list_filter = ("month", "channel", "business__zone", "business__category")
+    search_fields = ("business__name",)
+    readonly_fields = ("updated_at",)
+    ordering = ("-month", "-clicks")
 
 
 @admin.register(CommunityGroup)

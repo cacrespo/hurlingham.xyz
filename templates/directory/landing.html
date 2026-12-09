@@ -93,11 +93,11 @@
         {% if b.latitude and b.longitude %}
         <a href="{% url 'map_hub:view' %}?business={{ b.id }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-700 font-semibold transition">🗺️ Mapa</a>
         {% endif %}
-        {% if b.whatsapp_url %}
-        <a href="{{ b.whatsapp_url }}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition">💬 WhatsApp</a>
+        {% if b.tracked_whatsapp_url %}
+        <a href="{{ b.tracked_whatsapp_url }}" target="_blank" rel="noopener nofollow" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition">💬 WhatsApp</a>
         {% endif %}
         {% if b.phone_tel_url %}
-        <a href="{{ b.phone_tel_url }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition">📞 Llamar</a>
+        <a href="{{ b.phone_tel_url }}" {% if b.phone_ping_url %}data-hx-click-ping="{{ b.phone_ping_url }}"{% endif %} class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition">📞 Llamar</a>
         {% endif %}
         <a href="{% url 'directory:detail' b.slug %}" class="ml-auto text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">Ficha →</a>
       </div>

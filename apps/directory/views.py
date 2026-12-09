@@ -1,11 +1,13 @@
 import json
 
-from django.db.models import Q
-from django.http import JsonResponse
+from django.db.models import F, Q
+from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.csrf import csrf_exempt
 
-from .models import Business, Category, Zone
+from .models import Business, BusinessClickMetric, Category, Zone
 from .pharmacy_duty import (
     COLFARMA_DUTY_URL,
     get_todays_duty_business_ids,
@@ -246,3 +248,81 @@ def business_geojson_api(request):
         "type": "FeatureCollection",
         "features": features,
     })
+
+
+_BOT_UA_TOKENS = (
+    "googlebot",
+    "bingbot",
+    "yandexbot",
+    "baiduspider",
+    "duckduckbot",
+    "slurp",
+    "ahrefsbot",
+    "semrushbot",
+    "mj12bot",
+    "dotbot",
+    "bytespider",
+    "gptbot",
+    "petalbot",
+    "facebookexternalhit",
+    "twitterbot",
+    "linkedinbot",
+)
+
+
+def _is_bot_request(request) -> bool:
+    ua = (request.META.get("HTTP_USER_AGENT") or "").lower()
+    return any(tok in ua for tok in _BOT_UA_TOKENS)
+
+
+def _record_business_click(business: Business, channel: str, request) -> None:
+    """Incrementa atómicamente el contador mensual agregado (sin IPs ni cookies)."""
+    if _is_bot_request(request):
+        return
+    valid_channels = {c[0] for c in BusinessClickMetric.CHANNEL_CHOICES}
+    if channel not in valid_channels:
+        return
+    month_start = timezone.localdate().replace(day=1)
+    metric, _ = BusinessClickMetric.objects.get_or_create(
+        business=business,
+        channel=channel,
+        month=month_start,
+        defaults={"clicks": 0},
+    )
+    BusinessClickMetric.objects.filter(pk=metric.pk).update(clicks=F("clicks") + 1)
+
+
+def _resolve_outbound_target(business: Business, channel: str) -> str | None:
+    if channel == "whatsapp":
+        return business.whatsapp_url
+    if channel == "website":
+        return business.subsite_url or business.website_url or None
+    if channel == "instagram" and business.instagram:
+        handle = business.instagram.lstrip("@").strip()
+        return f"https://www.instagram.com/{handle}/"
+    if channel == "phone":
+        return business.phone_tel_url
+    return None
+
+
+def business_outbound_view(request, slug, channel):
+    """Redirección segura (/ir/<slug>/<channel>/) que contabiliza clics salientes sin open-redirect."""
+    business = get_object_or_404(Business, slug=slug, is_active=True)
+    target = _resolve_outbound_target(business, channel)
+    if not target:
+        raise Http404("Canal de contacto no disponible para este comercio.")
+    _record_business_click(business, channel, request)
+    return HttpResponseRedirect(target)
+
+
+@csrf_exempt
+def business_click_ping_view(request, slug, channel):
+    """Endpoint liviano para registrar clics en enlaces tel: vía sendBeacon/fetch."""
+    if request.method not in ("POST", "GET"):
+        return JsonResponse({"status": "method_not_allowed"}, status=405)
+    business = get_object_or_404(Business, slug=slug, is_active=True)
+    valid_channels = {c[0] for c in BusinessClickMetric.CHANNEL_CHOICES}
+    if channel not in valid_channels:
+        return JsonResponse({"status": "invalid_channel"}, status=400)
+    _record_business_click(business, channel, request)
+    return JsonResponse({"status": "ok"})

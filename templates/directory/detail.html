@@ -33,6 +33,11 @@
             De turno hoy
           </span>
           {% endif %}
+          {% if business.has_official_subsite %}
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700 inline-flex items-center gap-1">
+            ✨ Sitio .hurlingham.xyz
+          </span>
+          {% endif %}
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1">
             ✓ {{ business.get_verification_status_display }}
           </span>
@@ -45,7 +50,7 @@
         </p>
         {% if business.phone %}
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1.5 flex items-center gap-1.5">
-          <span>📞</span> <a href="tel:{{ business.phone }}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">{{ business.phone }}</a>
+          <span>📞</span> <a href="{{ business.phone_tel_url|default:'#' }}" {% if business.phone_ping_url %}data-hx-click-ping="{{ business.phone_ping_url }}"{% endif %} class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">{{ business.phone }}</a>
         </p>
         {% endif %}
       </div>
@@ -57,28 +62,25 @@
           <span>🗺️</span> Ver en el mapa
         </a>
         {% endif %}
-        {% if business.whatsapp_url %}
-        <a href="{{ business.whatsapp_url }}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
+        {% if business.tracked_whatsapp_url %}
+        <a href="{{ business.tracked_whatsapp_url }}" target="_blank" rel="noopener nofollow" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
           <span>💬</span> Contactar por WhatsApp
         </a>
         {% endif %}
-        {% if business.instagram %}
-        <a href="https://www.instagram.com/{{ business.instagram }}/" target="_blank" rel="noopener" class="bg-pink-50 hover:bg-pink-100 dark:bg-pink-950/40 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-800 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
+        {% if business.tracked_instagram_url %}
+        <a href="{{ business.tracked_instagram_url }}" target="_blank" rel="noopener nofollow" class="bg-pink-50 hover:bg-pink-100 dark:bg-pink-950/40 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-800 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
           <span>📸</span> @{{ business.instagram }}
         </a>
         {% endif %}
         {% if business.subsite_url %}
-        <a href="{{ business.subsite_url }}" target="_blank" rel="noopener" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
+        <a href="{{ business.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
           <span>✨</span> Visitar Sitio Oficial
         </a>
         {% elif business.website_url %}
-        <a href="{{ business.website_url }}" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
+        <a href="{{ business.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
           <span>🌐</span> Sitio Web Oficial
         </a>
         {% endif %}
-        <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-          <span>🛠️</span> Reportar dato incorrecto / cerró
-        </a>
       </div>
     </div>
 
@@ -109,8 +111,8 @@
         Estado: <strong>{{ business.get_verification_status_display }}</strong>
         {% if business.verified_at %} · Verificado el {{ business.verified_at|date:"d/m/Y" }}{% else %} · Actualizado el {{ business.updated_at|date:"d/m/Y" }}{% endif %}
       </span>
-      <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold">
-        ¿Cerró o cambió algún dato? Avisanos →
+      <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:underline font-semibold inline-flex items-center gap-1 transition">
+        <span>🛠️</span> ¿Cerró o cambió algún dato? Avisanos →
       </a>
     </div>
 

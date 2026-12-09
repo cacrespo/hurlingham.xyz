@@ -1009,10 +1009,13 @@ class HurlinghamSpatialMap {
         description: b.description,
         hours: b.hours,
         phone: b.phone,
+        phonePingUrl: b.phone_ping_url || '',
         instagram: b.instagram,
+        instagramUrl: b.instagram_url || '',
         websiteUrl: b.website_url,
         whatsappUrl: b.whatsapp_url,
         subsiteUrl: b.subsite_url,
+        hasOfficialSubsite: Boolean(b.has_official_subsite),
         detailUrl: b.detail_url,
         onDutyToday: Boolean(b.on_duty_today),
         verificationLabel: b.verification_label || '',
@@ -2508,9 +2511,9 @@ class HurlinghamSpatialMap {
     }
     if (item.instagram) {
       const a = document.createElement('a');
-      a.href = `https://www.instagram.com/${encodeURIComponent(item.instagram)}/`;
+      a.href = item.instagramUrl || `https://www.instagram.com/${encodeURIComponent(item.instagram)}/`;
       a.target = '_blank';
-      a.rel = 'noopener';
+      a.rel = 'noopener nofollow';
       a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
       a.textContent = `📸 @${item.instagram}`;
       actions.appendChild(a);
@@ -2519,9 +2522,11 @@ class HurlinghamSpatialMap {
       const a = document.createElement('a');
       a.href = item.subsiteUrl || item.websiteUrl;
       a.target = '_blank';
-      a.rel = 'noopener';
-      a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
-      a.textContent = '🌐 Sitio web';
+      a.rel = 'noopener nofollow';
+      a.className = item.hasOfficialSubsite
+        ? 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl sm:rounded-lg transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
+      a.textContent = item.hasOfficialSubsite ? '✨ Sitio oficial' : '🌐 Sitio web';
       actions.appendChild(a);
     }
     if (item.detailUrl) {
@@ -2545,6 +2550,7 @@ class HurlinghamSpatialMap {
             : `tel:${digits}`;
         const call = document.createElement('a');
         call.href = telHref;
+        if (item.phonePingUrl) call.setAttribute('data-hx-click-ping', item.phonePingUrl);
         call.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-xl sm:rounded-lg transition';
         call.textContent = `📞 ${firstPhone}`;
         actions.appendChild(call);

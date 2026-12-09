@@ -166,7 +166,7 @@ def search_view(request):
                     results.append({
                         "score": score,
                         "type": "comercio",
-                        "type_display": type_disp,
+                        "type_display": b.category.name if b.category else "",
                         "badge_color": badge_col,
                         "icon": icon_disp,
                         "title": b.name,
@@ -178,9 +178,11 @@ def search_view(request):
                         "hours": b.hours_text,
                         "phone": b.phone,
                         "phone_tel_url": b.phone_tel_url,
+                        "phone_ping_url": b.phone_ping_url,
                         "on_duty_today": on_duty_today,
-                        "whatsapp_url": b.whatsapp_url,
-                        "subsite_url": b.subsite_url or b.website_url,
+                        "has_official_subsite": b.has_official_subsite,
+                        "whatsapp_url": b.tracked_whatsapp_url,
+                        "subsite_url": b.tracked_website_url,
                         "map_url": f"{reverse('map_hub:view')}?business={b.id}" if b.latitude and b.longitude else "",
                         "tags": list(b.tags.all()[:4]),
                         "item": b,
@@ -684,6 +686,7 @@ def robots_txt_view(request):
         "User-agent: *",
         "Allow: /",
         "Disallow: /admin/",
+        "Disallow: /ir/",
         f"Sitemap: {sitemap_url}",
     ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")

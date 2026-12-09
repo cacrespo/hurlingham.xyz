@@ -248,6 +248,19 @@
         mobileMenu.classList.toggle('hidden');
       });
     }
+
+    // Ping liviano sin tracking personal para clics en enlaces tel:
+    document.addEventListener('click', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-hx-click-ping]') : null;
+      if (!target) return;
+      const pingUrl = target.getAttribute('data-hx-click-ping');
+      if (!pingUrl) return;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(pingUrl);
+      } else {
+        fetch(pingUrl, { method: 'POST', keepalive: true }).catch(() => {});
+      }
+    });
   </script>
 
   <!-- Leaflet JS -->

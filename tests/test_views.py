@@ -507,6 +507,53 @@ def test_seo_sitemap_robots_landings_and_trust(client, sample_data):
     assert 'value="Roca 100"' in rep_html
 
 
+@pytest.mark.django_db
+def test_b2b_outbound_click_metrics_and_bot_filtering(client, sample_data):
+    from apps.directory.models import BusinessClickMetric
+
+    biz = sample_data["business"]
+    biz.phone = "11 6454-6785"
+    biz.instagram = "juarezdownes"
+    biz.subsite_url = "https://facu.hurlingham.xyz/"
+    biz.save()
+
+    assert biz.has_official_subsite is True
+
+    # 1. Human click on /ir/<slug>/whatsapp/ redirects to wa.me and increments metric
+    wa_resp = client.get(reverse("business_outbound", kwargs={"slug": biz.slug, "channel": "whatsapp"}))
+    assert wa_resp.status_code == 302
+    assert wa_resp["Location"].startswith("https://wa.me/")
+    assert BusinessClickMetric.objects.get(business=biz, channel="whatsapp").clicks == 1
+
+    # 2. Bot UA does NOT inflate click metrics
+    bot_resp = client.get(
+        reverse("business_outbound", kwargs={"slug": biz.slug, "channel": "whatsapp"}),
+        HTTP_USER_AGENT="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    )
+    assert bot_resp.status_code == 302
+    assert BusinessClickMetric.objects.get(business=biz, channel="whatsapp").clicks == 1
+
+    # 3. Website redirect points to official subsite
+    web_resp = client.get(reverse("business_outbound", kwargs={"slug": biz.slug, "channel": "website"}))
+    assert web_resp.status_code == 302
+    assert web_resp["Location"] == "https://facu.hurlingham.xyz/"
+    assert BusinessClickMetric.objects.get(business=biz, channel="website").clicks == 1
+
+    # 4. Phone ping endpoint increments phone metric
+    ping_resp = client.post(reverse("directory:click_ping", kwargs={"slug": biz.slug, "channel": "phone"}))
+    assert ping_resp.status_code == 200
+    assert BusinessClickMetric.objects.get(business=biz, channel="phone").clicks == 1
+
+    # 5. Unknown channel returns 404 (no open redirect)
+    bad_resp = client.get(reverse("business_outbound", kwargs={"slug": biz.slug, "channel": "evil"}))
+    assert bad_resp.status_code == 404
+
+    # 6. robots.txt disallows /ir/
+    robots = client.get(reverse("robots_txt")).content.decode("utf-8")
+    assert "Disallow: /ir/" in robots
+
+
+
 
 
 
