@@ -2009,8 +2009,15 @@ class HurlinghamSpatialMap {
         this.hoverCluster = hit;
         this.hoverItem = hit && !hit.isCluster ? hit.lead : null;
         this.canvas.style.cursor = hit ? 'pointer' : 'grab';
-        if (hit) this.showTooltip(hit, sx, sy);
-        else this.hideTooltip();
+        const isCoarsePointer = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        const hitsSelected = Boolean(
+          hit && this.selectedItem && hit.items && hit.items.some((it) => it.id === this.selectedItem.id)
+        );
+        if (hit && !isCoarsePointer && !this.lastInputWasTouch && !hitsSelected) {
+          this.showTooltip(hit, sx, sy);
+        } else {
+          this.hideTooltip();
+        }
       }
     });
 
@@ -2020,6 +2027,7 @@ class HurlinghamSpatialMap {
 
     this.canvas.addEventListener('click', (e) => {
       if (this.dragMoved) return;
+      this.hideTooltip();
       const rect = this.canvas.getBoundingClientRect();
       const sx = e.clientX - rect.left;
       const sy = e.clientY - rect.top;
@@ -2081,6 +2089,8 @@ class HurlinghamSpatialMap {
     this.canvas.addEventListener(
       'touchstart',
       (e) => {
+        this.lastInputWasTouch = true;
+        this.hideTooltip();
         this.isAnimatingCamera = false;
         this.velX = 0;
         this.velY = 0;
@@ -2393,6 +2403,14 @@ class HurlinghamSpatialMap {
   showTooltip(cluster, sx, sy) {
     const tip = document.getElementById('pm-tooltip');
     if (!tip) return;
+    if (this.lastInputWasTouch || (window.matchMedia && window.matchMedia('(hover: none)').matches)) {
+      tip.classList.add('hidden');
+      return;
+    }
+    if (this.selectedItem && cluster.items && cluster.items.some((it) => it.id === this.selectedItem.id)) {
+      tip.classList.add('hidden');
+      return;
+    }
     if (cluster.isCluster) {
       const names = cluster.items.slice(0, 2).map((it) => it.name).join(', ');
       const extra = cluster.items.length > 2 ? ` +${cluster.items.length - 2}` : '';
@@ -2501,6 +2519,7 @@ class HurlinghamSpatialMap {
       }
     }
 
+    this.hideTooltip();
     this.closeMobileDrawer();
     card.classList.remove('hidden');
     const vp = document.getElementById('hurlingham-poster-container');
@@ -2546,6 +2565,7 @@ class HurlinghamSpatialMap {
       listEl.appendChild(btn);
     });
     listEl.classList.remove('hidden');
+    this.hideTooltip();
     this.closeMobileDrawer();
     card.classList.remove('hidden');
     const vp = document.getElementById('hurlingham-poster-container');

@@ -153,162 +153,6 @@ html {
   display: none;
 }
 
-@media (max-width: 960px) {
-  .hx-map-shell {
-    display: block;
-    height: calc(100vh - 3.5rem);
-    height: calc(100dvh - 3.5rem);
-    min-height: 440px;
-    overflow: hidden;
-  }
-
-  .hx-map-viewport {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .hx-mobile-only {
-    display: inline-flex;
-  }
-
-  /* Explorador como Bottom Sheet deslizable en mobile */
-  .hx-map-sidebar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 82vh;
-    height: 82dvh;
-    max-height: 82dvh;
-    border-right: none;
-    border-top: 1px solid var(--hx-border);
-    border-radius: 22px 22px 0 0;
-    box-shadow: 0 -16px 48px rgba(2, 6, 23, 0.35);
-    z-index: 620;
-    transform: translateY(105%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  .hx-map-sidebar.is-open {
-    transform: translateY(0);
-  }
-
-  .hx-mobile-drawer-backdrop.is-open {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.48);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    z-index: 610;
-  }
-
-  .hx-sheet-handle {
-    display: block;
-  }
-
-  /* Ficha de detalle como Bottom Sheet limpio (nunca tapado ni cortado) */
-  .hx-detail-card {
-    position: fixed;
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-height: 54vh;
-    max-height: 54dvh;
-    border-radius: 22px 22px 0 0;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-    padding: 0.65rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-    z-index: 640;
-    box-shadow: 0 -14px 40px rgba(2, 6, 23, 0.32);
-  }
-
-  /* Top chrome en dos filas limpias sin aplastarse */
-  .hx-top-chrome-stack {
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    gap: 6px;
-  }
-
-  .hx-top-chrome {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .hx-bookmarks-row {
-    gap: 5px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-
-  .hx-bookmarks-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hx-bookmark-chip {
-    height: 29px;
-    padding: 0 10px;
-    font-size: 11px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .hx-top-actions {
-    justify-content: flex-end;
-    gap: 6px;
-  }
-
-  .hx-icon-btn {
-    height: 36px;
-    min-width: 36px;
-    padding: 0 10px;
-  }
-
-  /* Bottom HUD delgado: ocultamos tira de niveles redundante y ocultamos HUD al abrir ficha */
-  .hx-level-strip {
-    display: none;
-  }
-
-  .hx-bottom-stack {
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    left: 10px;
-    right: 10px;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-
-  .hx-map-viewport.has-detail-open .hx-bottom-stack {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(14px);
-  }
-
-  .hx-bottom-chrome {
-    padding: 7px 9px;
-    gap: 8px;
-    border-radius: 16px;
-  }
-
-  .hx-stepper-btn {
-    width: 36px;
-    height: 36px;
-  }
-
-  .hx-style-dropdown {
-    width: 220px;
-    max-height: 60vh;
-    overflow-y: auto;
-  }
-}
-
 .hx-map-sidebar {
   display: flex;
   flex-direction: column;
@@ -686,4 +530,163 @@ html {
 
 .hx-cta-btn:hover {
   opacity: 0.92;
+}
+
+/* ============================================================================
+   Mobile / Tablet Layout (<= 960px) — MUST stay at bottom to override desktop
+   ============================================================================ */
+@media (max-width: 960px) {
+  .hx-map-shell {
+    display: block;
+    height: calc(100vh - 3.5rem);
+    height: calc(100dvh - 3.5rem);
+    min-height: 440px;
+    overflow: hidden;
+  }
+
+  .hx-map-viewport {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .hx-mobile-only {
+    display: inline-flex;
+  }
+
+  /* Explorador como Bottom Sheet deslizable en mobile */
+  .hx-map-sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 82vh;
+    height: 82dvh;
+    max-height: 82dvh;
+    border-right: none;
+    border-top: 1px solid var(--hx-border);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -16px 48px rgba(2, 6, 23, 0.35);
+    z-index: 620;
+    transform: translateY(105%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .hx-map-sidebar.is-open {
+    transform: translateY(0);
+  }
+
+  .hx-mobile-drawer-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 610;
+  }
+
+  .hx-sheet-handle {
+    display: block;
+  }
+
+  /* Ficha de detalle como Bottom Sheet limpio (nunca tapado ni cortado) */
+  .hx-detail-card {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 54vh;
+    max-height: 54dvh;
+    border-radius: 22px 22px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 0.65rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 640;
+    box-shadow: 0 -14px 40px rgba(2, 6, 23, 0.32);
+  }
+
+  /* Top chrome en dos filas limpias sin aplastarse */
+  .hx-top-chrome-stack {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .hx-top-chrome {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .hx-bookmarks-row {
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .hx-bookmarks-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hx-bookmark-chip {
+    height: 29px;
+    padding: 0 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hx-top-actions {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .hx-icon-btn {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 10px;
+  }
+
+  /* Bottom HUD delgado: ocultamos tira de niveles redundante y ocultamos HUD al abrir ficha */
+  .hx-level-strip {
+    display: none;
+  }
+
+  .hx-bottom-stack {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .hx-map-viewport.has-detail-open .hx-bottom-stack {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+
+  .hx-bottom-chrome {
+    padding: 7px 9px;
+    gap: 8px;
+    border-radius: 16px;
+  }
+
+  .hx-stepper-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hx-style-dropdown {
+    width: 220px;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
 }
