@@ -50,28 +50,32 @@
         <input
           id="hx-sidebar-search"
           type="text"
-          placeholder="Filtrar instituciones, lugares o comercios..."
-          class="w-full pl-8 pr-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+          autocomplete="off"
+          placeholder="Buscar comercio, rubro, calle o lugar..."
+          class="w-full pl-8 pr-8 py-2 text-sm sm:text-xs rounded-xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
         >
-        <span class="absolute left-2.5 top-2.5 sm:top-2 text-slate-400 text-xs">🔍</span>
+        <span class="absolute left-2.5 top-2.5 sm:top-2 text-slate-400 text-xs pointer-events-none">🔍</span>
+        <button
+          id="hx-sidebar-search-clear"
+          type="button"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center text-xs transition"
+          aria-label="Limpiar búsqueda"
+          title="Limpiar búsqueda"
+        >✕</button>
       </div>
 
-      <!-- Cabecera de filtros unificados (mostrar/ocultar sin barra de scroll horizontal) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            id="hx-toggle-filters-btn"
-            type="button"
-            aria-expanded="true"
-            aria-controls="hx-subfilter-row"
-            class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
-          >
-            <span>Filtros</span>
-            <span id="hx-active-filter-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">Todo</span>
-            <span id="hx-toggle-filters-arrow" class="text-[10px] opacity-70">▴</span>
-          </button>
-
-          <!-- Pill de localidad activa (combinable con cualquier categoría) -->
+      <!-- Alcance contextual + localidad activa -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/90 p-0.5 border border-slate-200/80 dark:border-slate-700/80 text-[10.5px] font-semibold">
+            <button type="button" data-hx-scope="viewport" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs transition">
+              📍 En vista
+            </button>
+            <button type="button" data-hx-scope="all" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+              🗺️ Todo el partido
+            </button>
+          </div>
+          <!-- Pill de localidad activa (cuando se toca Hurlingham / Villa Tesei / W. C. Morris arriba) -->
           <button
             id="hx-active-locality-pill"
             type="button"
@@ -80,37 +84,6 @@
           >
             <span id="hx-active-locality-label"></span>
             <span class="opacity-75">✕</span>
-          </button>
-        </div>
-
-        <!-- Filtros unificados apilados (flex-wrap, sin scroll horizontal) -->
-        <div id="hx-subfilter-row" class="flex flex-wrap items-center gap-1 text-[10.5px] font-semibold">
-          <button type="button" data-hx-subtype="all" class="px-2 py-1 rounded-full bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 transition">Todo</button>
-          <button type="button" data-hx-subtype="bomberos" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🚒 Bomberos</button>
-          <button type="button" data-hx-subtype="policia" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">👮 Policía</button>
-          <button type="button" data-hx-subtype="salud" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🏥 Salud</button>
-          <button type="button" data-hx-subtype="educacion" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🏫 Educación</button>
-          <button type="button" data-hx-subtype="iglesia" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⛪ Iglesias</button>
-          <button type="button" data-hx-subtype="transporte" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🚂 Trenes</button>
-          <button type="button" data-hx-subtype="civico" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🏛️ Cívico</button>
-          <button type="button" data-hx-subtype="deporte" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🏆 Clubes</button>
-          <button type="button" data-hx-subtype="canchas" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">⚽ Canchas</button>
-          <button type="button" data-hx-subtype="plaza" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🌳 Plazas</button>
-          <button type="button" data-hx-subtype="cultural" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🎭 Cultura</button>
-          <button type="button" data-hx-subtype="gastronomia" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🍽️ Gastro</button>
-          <button type="button" data-hx-subtype="comercios" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🛍️ Comercios</button>
-          <button type="button" data-hx-subtype="automotor" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🚗 Automotor</button>
-        </div>
-      </div>
-
-      <!-- Alcance contextual: En vista actual vs Todo el partido -->
-      <div class="flex items-center justify-between gap-2 pt-0.5">
-        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/90 p-0.5 border border-slate-200/80 dark:border-slate-700/80 text-[10.5px] font-semibold">
-          <button type="button" data-hx-scope="viewport" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs transition">
-            📍 En vista
-          </button>
-          <button type="button" data-hx-scope="all" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
-            🗺️ Todo el partido
           </button>
         </div>
         <span id="hx-sidebar-showing" class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium"></span>
@@ -268,7 +241,7 @@
 
 <!-- Leaflet JS (para los modos opcionales de Mapa 2D Calles / Satélite) -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="{% static 'js/pixel_map.js' %}?v=23"></script>
+<script src="{% static 'js/pixel_map.js' %}?v=24"></script>
 <script>
   // Sincronizar botón de tema Claro/Oscuro de la navbar con el mapa Pixel Art
   function updateTileTheme() {

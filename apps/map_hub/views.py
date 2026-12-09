@@ -57,7 +57,7 @@ def map_data_api(request):
     duty_ids = get_todays_duty_business_ids()
     businesses = Business.objects.filter(
         is_active=True, latitude__isnull=False, longitude__isnull=False
-    ).select_related("category", "zone")
+    ).select_related("category", "zone").prefetch_related("tags")
     businesses_data = [
         {
             "id": b.id,
@@ -85,18 +85,21 @@ def map_data_api(request):
             "verified_at": b.verified_at.strftime("%d/%m/%Y") if b.verified_at else b.updated_at.strftime("%d/%m/%Y"),
             "hours": b.hours_text,
             "description": b.description,
+            "tags": " ".join(t.name for t in b.tags.all()),
             "lat": float(b.latitude),
             "lng": float(b.longitude),
         }
         for b in businesses
     ]
 
-    return JsonResponse({
+    response = JsonResponse({
         "status": "success",
         "landmarks": landmarks_data,
         "messages": [],
         "businesses": businesses_data,
     })
+    response["Cache-Control"] = "public, max-age=120"
+    return response
 
 
 def landmark_detail_view(request, slug):

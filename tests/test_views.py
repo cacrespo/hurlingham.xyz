@@ -94,19 +94,23 @@ def test_map_view_and_api(client, sample_data):
     assert "W. C. Morris" in html
     assert "pm-msg-modal" not in html
     assert "hx-compose-btn" not in html
-    # Unified filters without Lugares/Comercios split and with collapsible wrap grid + locality pill
+    # Clean search-first map sidebar without emoji category filter chips
     assert 'data-hx-filter="landmarks"' not in html
     assert 'data-hx-filter="businesses"' not in html
-    assert "hx-toggle-filters-btn" in html
+    assert "hx-toggle-filters-btn" not in html
+    assert "hx-subfilter-row" not in html
+    assert "hx-sidebar-search" in html
+    assert "hx-sidebar-search-clear" in html
     assert "hx-active-locality-pill" in html
     assert "hx-mobile-explorer-btn" in html
     assert "hx-mobile-drawer-backdrop" in html
     assert "hx-detail-card" in html
-    assert "🏫 Educación" in html
+    assert "🏫 Educación" not in html
 
     # Test Data API (only curated landmarks & businesses; server messages disabled)
     api_resp = client.get(reverse("map_hub:data_api"))
     assert api_resp.status_code == 200
+    assert "max-age=" in api_resp.get("Cache-Control", "")
     data = api_resp.json()
     assert data["status"] == "success"
     assert len(data["landmarks"]) >= 1

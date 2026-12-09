@@ -141,6 +141,66 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+const MAP_SEARCH_SYNONYMS = [
+  [['odontologo', 'odontologa', 'odontologos', 'odontologia', 'odontologico', 'dentista', 'dentistas', 'dental', 'ortodoncia'], ['odontolog', 'dentist', 'dental', 'ortodon']],
+  [['carniceria', 'carnicerias', 'carnicero', 'carne', 'carnes', 'frigorifico', 'polleria', 'granja'], ['carnic', 'frigorif', 'poller', 'granja', 'carne']],
+  [['verduleria', 'verdulerias', 'verdulero', 'fruteria', 'verdura', 'verduras', 'fruta', 'frutas'], ['verdul', 'fruter', 'huerta']],
+  [['veterinaria', 'veterinarias', 'veterinario', 'vet', 'mascota', 'mascotas', 'perro', 'gato'], ['veterin', 'mascot', 'pet shop']],
+  [['ferreteria', 'ferreterias', 'ferretero', 'bulonera', 'herramientas'], ['ferret', 'buloner', 'herramient']],
+  [['cerrajeria', 'cerrajerias', 'cerrajero', 'llave', 'llaves'], ['cerraj', 'llave']],
+  [['farmacia', 'farmacias', 'remedio', 'remedios'], ['farmac']],
+  [['peluqueria', 'peluquerias', 'peluquero', 'barberia', 'barbero'], ['peluquer', 'barber']],
+  [['panaderia', 'panaderias', 'panadero', 'facturas', 'confiteria', 'pasteleria'], ['panader', 'confiter', 'pastel']],
+  [['pizzeria', 'pizzerias', 'pizza', 'pizzas', 'empanadas'], ['pizz', 'empanad']],
+  [['heladeria', 'heladerias', 'helado', 'helados'], ['helad']],
+  [['cafeteria', 'cafe', 'cafes'], ['cafe', 'pastel']],
+  [['restaurante', 'restaurantes', 'resto', 'parrilla', 'comida'], ['restaur', 'gastronom', 'parrill', 'bodegon']],
+  [['mecanico', 'mecanica', 'taller', 'talleres', 'gomeria', 'lavadero', 'automotor', 'auto'], ['mecanic', 'taller', 'automot', 'gomer', 'lavadero']],
+  [['gimnasio', 'gimnasios', 'gym', 'fitness', 'pilates'], ['gimnas', 'gym', 'fitness', 'pilates']],
+  [['libreria', 'librerias', 'papeleria'], ['librer', 'papeler']],
+  [['optica', 'opticas', 'anteojos', 'lentes'], ['optic', 'lentes']],
+  [['kinesiologo', 'kinesiologa', 'kinesiologia', 'fisioterapia', 'fisio'], ['kines', 'fisioter', 'rehabilit']],
+  [['supermercado', 'supermercados', 'super', 'almacen'], ['supermerc', 'almacen', 'autoservicio']],
+  [['dietetica', 'dieteticas', 'natural'], ['dietet', 'almacen natural', 'sin tacc']],
+  [['inmobiliaria', 'inmobiliarias', 'alquiler', 'propiedades'], ['inmobiliar', 'propiedad']],
+  [['pintureria', 'pinturerias', 'pintura'], ['pintur']],
+  [['corralon', 'corralones', 'materiales'], ['corralon', 'construcc']],
+  [['electricidad', 'electricista', 'iluminacion'], ['electric', 'iluminac']],
+  [['ropa', 'indumentaria', 'calzado', 'zapateria'], ['indumentar', 'ropa', 'calzad', 'zapater']],
+  [['jugueteria', 'jugueterias', 'juguetes'], ['jugueter', 'infancia']],
+  [['danza', 'baile', 'ballet', 'folklore', 'tango'], ['danza', 'bail', 'ballet', 'folkl', 'tango']],
+];
+
+function normalizeMapSearch(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function expandMapSearchTerms(rawQuery) {
+  const norm = normalizeMapSearch(rawQuery);
+  if (!norm) return [];
+  const words = norm.split(/\s+/).filter((w) => w && !['de', 'del', 'la', 'las', 'el', 'los', 'en', 'y'].includes(w));
+  const targetWords = words.length ? words : [norm];
+  // Cada palabra del query se convierte en un grupo OR de raíces/sinónimos (y entre palabras es AND)
+  return targetWords.map((w) => {
+    const group = new Set([w]);
+    if (w.length > 4 && w.endsWith('s')) group.add(w.slice(0, -1));
+    if (w.length > 5 && w.endsWith('es')) group.add(w.slice(0, -2));
+    for (const [triggers, expansions] of MAP_SEARCH_SYNONYMS) {
+      if (
+        triggers.includes(w) ||
+        (w.length >= 5 && triggers.some((t) => t.length >= 5 && (w.startsWith(t) || t.startsWith(w))))
+      ) {
+        expansions.forEach((e) => group.add(e));
+      }
+    }
+    return Array.from(group);
+  });
+}
+
 function formatDistance(meters) {
   if (meters < 1000) return `${Math.round(meters / 10) * 10} m`;
   return `${(meters / 1000).toFixed(1)} km`;
@@ -1024,6 +1084,7 @@ class HurlinghamSpatialMap {
         onDutyToday: Boolean(b.on_duty_today),
         verificationLabel: b.verification_label || '',
         verifiedAt: b.verified_at || '',
+        tags: b.tags || '',
         lat: b.lat,
         lng: b.lng,
         geohash: encodeGeohash(b.lat, b.lng, 8),
@@ -1032,10 +1093,19 @@ class HurlinghamSpatialMap {
       });
     });
 
-    // Los mensajes vecinales no se sirven desde el servidor por ahora:
-    // en una próxima etapa se conectarán vía capa descentralizada/P2P (estilo Handshake) por #geohash.
+    // Pre-computar índice de búsqueda sin acentos una sola vez para filtrado en <2ms
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i];
+      it._searchText = normalizeMapSearch(
+        `${it.name} ${it.subtitle || ''} ${it.badge || ''} ${it.tags || ''} ${it.address || ''} ${it.description || ''} #${it.geohash}`
+      );
+    }
 
     this.items = list;
+    this._filteredCacheKey = null;
+    this._filteredCache = list;
+    this._clusterCacheKey = null;
+    this._sidebarRenderLimit = 45;
     this.syncCenterFromCamera(true);
     this.syncSubtypeButtons();
     this.syncActiveLocalityPill();
@@ -1083,25 +1153,36 @@ class HurlinghamSpatialMap {
   }
 
   getFilteredItems() {
-    const q = this.sidebarQuery.trim().toLowerCase();
-    return this.items.filter((it) => {
-      // 1. Filtro de farmacias de turno hoy (cuando se entra por ?turno=1)
-      if (this.onlyOnDuty && !it.onDutyToday) {
-        return false;
+    const q = this.sidebarQuery.trim();
+    const cacheKey = `${this.items.length}|${this.onlyOnDuty ? 1 : 0}|${this.activeLocalitySlug || ''}|${this.activeSubtype}|${q}`;
+    if (this._filteredCacheKey === cacheKey && this._filteredCache) {
+      return this._filteredCache;
+    }
+
+    const termGroups = expandMapSearchTerms(q);
+    const out = this.items.filter((it) => {
+      if (this.onlyOnDuty && !it.onDutyToday) return false;
+      if (this.activeLocalitySlug && it.zoneSlug !== this.activeLocalitySlug) return false;
+      if (this.activeSubtype !== 'all' && it.filterGroup !== this.activeSubtype) return false;
+      if (!termGroups.length) return true;
+      const hay = it._searchText || '';
+      for (let g = 0; g < termGroups.length; g++) {
+        const alts = termGroups[g];
+        let matched = false;
+        for (let a = 0; a < alts.length; a++) {
+          if (hay.includes(alts[a])) {
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) return false;
       }
-      // 2. Filtro de localidad (se combina con categoría y búsqueda)
-      if (this.activeLocalitySlug && it.zoneSlug !== this.activeLocalitySlug) {
-        return false;
-      }
-      // 2. Filtro unificado de categoría / tipo
-      if (this.activeSubtype !== 'all' && it.filterGroup !== this.activeSubtype) {
-        return false;
-      }
-      // 3. Filtro de texto
-      if (!q) return true;
-      const hay = `${it.name} ${it.subtitle || ''} ${it.address || ''} ${it.description || ''} #${it.geohash}`.toLowerCase();
-      return hay.includes(q);
+      return true;
     });
+
+    this._filteredCacheKey = cacheKey;
+    this._filteredCache = out;
+    return out;
   }
 
   updateFilterCounts() {
@@ -1367,7 +1448,11 @@ class HurlinghamSpatialMap {
     }
 
     container.innerHTML = '';
-    list.forEach((it) => {
+    const pageLimit = this._sidebarRenderLimit || 45;
+    const slice = list.slice(0, pageLimit);
+    const frag = document.createDocumentFragment();
+
+    slice.forEach((it) => {
       const isSelected = this.selectedItem && this.selectedItem.id === it.id;
       const isMessage = it.layer === 'messages';
       const card = document.createElement('button');
@@ -1383,7 +1468,6 @@ class HurlinghamSpatialMap {
       const iconEmoji = this.getItemEmoji(it);
 
       if (isMessage) {
-        // Tarjeta limpia y clara especial para mensajes y menciones vecinales
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 w-full">
             <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${iconEmoji} ${this.escapeHtml(it.name)}</span>
@@ -1412,7 +1496,6 @@ class HurlinghamSpatialMap {
         `;
       }
 
-      // Hover sync bidireccional con el mapa
       card.addEventListener('mouseenter', () => {
         this.hoveredSidebarItemId = it.id;
       });
@@ -1428,8 +1511,23 @@ class HurlinghamSpatialMap {
         if (this.leafletMap) this.syncLeafletMarkers();
       });
 
-      container.appendChild(card);
+      frag.appendChild(card);
     });
+
+    if (list.length > slice.length) {
+      const remaining = list.length - slice.length;
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold text-slate-700 dark:text-slate-200 transition';
+      moreBtn.textContent = `Mostrar más (${remaining} restantes)`;
+      moreBtn.addEventListener('click', () => {
+        this._sidebarRenderLimit = (this._sidebarRenderLimit || 45) + 50;
+        this.renderSidebar();
+      });
+      frag.appendChild(moreBtn);
+    }
+
+    container.appendChild(frag);
   }
 
   escapeHtml(str) {
@@ -1499,10 +1597,6 @@ class HurlinghamSpatialMap {
       this.leafletMap.on('moveend zoomend', () => {
         if (this.isLeafletMode()) {
           this.syncCenterFromCamera(false);
-        }
-      });
-      this.leafletMap.on('zoomend', () => {
-        if (this.isLeafletMode()) {
           this.syncLeafletMarkers();
         }
       });
@@ -1571,9 +1665,71 @@ class HurlinghamSpatialMap {
     if (!this.leafletMap || !this.leafletMarkersGroup) return;
     this.leafletMarkersGroup.clearLayers();
 
-    const filtered = this.getFilteredItems();
+    const filteredAll = this.getFilteredItems();
     const zoom = this.leafletMap.getZoom();
+    const bounds = this.leafletMap.getBounds().pad(0.15);
+    const filtered = filteredAll.filter(
+      (it) => bounds.contains([it.lat, it.lng]) || (this.selectedItem && this.selectedItem.id === it.id)
+    );
     const hasSelected = Boolean(this.selectedItem && filtered.some((it) => it.id === this.selectedItem.id));
+
+    // En zoom alejado con muchos puntos visibles, agrupar por grilla rápida para mantener Leaflet fluido
+    if (zoom < 16 && filtered.length > 90) {
+      const cellPx = zoom <= 13 ? 52 : zoom === 14 ? 44 : 36;
+      const grid = new Map();
+      filtered.forEach((it) => {
+        const pt = this.leafletMap.latLngToContainerPoint([it.lat, it.lng]);
+        const key = `${Math.floor(pt.x / cellPx)}:${Math.floor(pt.y / cellPx)}`;
+        let cl = grid.get(key);
+        if (!cl) {
+          cl = { latSum: 0, lngSum: 0, items: [] };
+          grid.set(key, cl);
+        }
+        cl.latSum += it.lat;
+        cl.lngSum += it.lng;
+        cl.items.push(it);
+      });
+
+      grid.forEach((cl) => {
+        const n = cl.items.length;
+        const cLat = cl.latSum / n;
+        const cLng = cl.lngSum / n;
+        if (n === 1) {
+          const it = cl.items[0];
+          const marker = L.circleMarker([it.lat, it.lng], {
+            radius: it.layer === 'landmarks' ? 8 : 6.5,
+            color: '#0f172a',
+            weight: 2,
+            fillColor: it.color,
+            fillOpacity: 0.92,
+          });
+          marker.bindTooltip(it.name, { direction: 'top', offset: [0, -6] });
+          marker.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            this.selectedItem = it;
+            this.showDetailCard(it);
+            this.renderSidebar();
+            this.syncLeafletMarkers();
+          });
+          marker.addTo(this.leafletMarkersGroup);
+        } else {
+          const sz = n >= 50 ? 38 : n >= 15 ? 34 : 28;
+          const icon = L.divIcon({
+            className: 'hx-leaflet-cluster',
+            html: `<div style="width:${sz}px;height:${sz}px;border-radius:9999px;background:#059669;color:#fff;border:2.5px solid #0f172a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.28);">${n}</div>`,
+            iconSize: [sz, sz],
+            iconAnchor: [sz / 2, sz / 2],
+          });
+          const m = L.marker([cLat, cLng], { icon });
+          m.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            this.leafletMap.setView([cLat, cLng], Math.min(17, zoom + 2), { animate: true });
+          });
+          m.addTo(this.leafletMarkersGroup);
+        }
+      });
+      return;
+    }
 
     // En zoom alto (>= 17), separar ligeramente ítems con coordenadas casi idénticas para que se vean pegaditos
     const displayPos = new Map();
@@ -1901,14 +2057,31 @@ class HurlinghamSpatialMap {
       composeBtn.addEventListener('click', () => this.openMessageModal());
     }
 
-    // Sidebar search & filter tabs
+    // Sidebar search (debounced 120ms + botón limpiar)
     const sideSearch = document.getElementById('hx-sidebar-search');
+    const sideSearchClear = document.getElementById('hx-sidebar-search-clear');
+    let searchDebounce = null;
     if (sideSearch) {
-      sideSearch.addEventListener('input', () => {
-        this.sidebarQuery = sideSearch.value;
+      const applySearch = (val) => {
+        this.sidebarQuery = val;
+        this._sidebarRenderLimit = 45;
+        if (sideSearchClear) sideSearchClear.classList.toggle('hidden', !val.trim());
         this.renderSidebar();
         if (this.leafletMap) this.syncLeafletMarkers();
+      };
+      sideSearch.addEventListener('input', () => {
+        const val = sideSearch.value;
+        if (sideSearchClear) sideSearchClear.classList.toggle('hidden', !val.trim());
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => applySearch(val), 120);
       });
+      if (sideSearchClear) {
+        sideSearchClear.addEventListener('click', () => {
+          sideSearch.value = '';
+          applySearch('');
+          sideSearch.focus();
+        });
+      }
     }
 
     // Toggle para mostrar/ocultar la grilla de filtros apilados (arranca plegada en celular para mostrar la lista de una)
@@ -2214,6 +2387,13 @@ class HurlinghamSpatialMap {
 
   computeScreenClusters() {
     const visible = this.getFilteredItems();
+    const selId = this.selectedItem ? this.selectedItem.id : '';
+    const hovId = this.hoveredSidebarItemId || '';
+    const cacheKey = `${this.zoom.toFixed(3)}|${this.panX.toFixed(1)}|${this.panY.toFixed(1)}|${this.viewW}x${this.viewH}|${this._filteredCacheKey || ''}|${selId}|${hovId}`;
+    if (this._clusterCacheKey === cacheKey && this._clusterCache) {
+      return this._clusterCache;
+    }
+
     const priority = (it) => {
       if (this.selectedItem && this.selectedItem.id === it.id) return 200;
       if (this.hoveredSidebarItemId === it.id) return 180;
@@ -2322,41 +2502,28 @@ class HurlinghamSpatialMap {
 
       // Dibujar al final (siempre encima) el ítem seleccionado o resaltado desde el panel
       singles.sort((a, b) => priority(a.lead) - priority(b.lead));
+      this._clusterCacheKey = cacheKey;
+      this._clusterCache = singles;
       return singles;
     }
 
-    const sorted = [...visible].sort((a, b) => priority(b) - priority(a));
-    // Radio de agrupamiento en pantalla (píxeles) en vistas alejadas/medias
-    const clusterRadius = this.zoom < 0.95 ? 34 : this.zoom < 1.9 ? 28 : 22;
-    const radiusSq = clusterRadius * clusterRadius;
-    const clusters = [];
+    // Spatial Grid Hashing O(N) — reemplaza el doble bucle O(N²) para mantener 60 FPS con 2.000+ puntos
+    const cellSize = this.zoom < 0.95 ? 48 : this.zoom < 1.9 ? 38 : 28;
+    const grid = new Map();
 
-    for (let i = 0; i < sorted.length; i++) {
-      const it = sorted[i];
+    for (let i = 0; i < visible.length; i++) {
+      const it = visible[i];
       const sp = this.mapToScreen(it.x, it.y);
       if (sp.x < -50 || sp.x > this.viewW + 50 || sp.y < -50 || sp.y > this.viewH + 50) continue;
 
-      let assigned = null;
-      for (let c = 0; c < clusters.length; c++) {
-        const cl = clusters[c];
-        const dx = sp.x - cl.sx;
-        const dy = sp.y - cl.sy;
-        if (dx * dx + dy * dy <= radiusSq) {
-          assigned = cl;
-          break;
-        }
-      }
-
-      if (assigned) {
-        assigned.items.push(it);
-        const n = assigned.items.length;
-        assigned.sx = assigned.sx + (sp.x - assigned.sx) / n;
-        assigned.sy = assigned.sy + (sp.y - assigned.sy) / n;
-        assigned.mx = assigned.mx + (it.x - assigned.mx) / n;
-        assigned.my = assigned.my + (it.y - assigned.my) / n;
-      } else {
-        clusters.push({
+      const gx = Math.floor(sp.x / cellSize);
+      const gy = Math.floor(sp.y / cellSize);
+      const gKey = `${gx}:${gy}`;
+      let cl = grid.get(gKey);
+      if (!cl) {
+        cl = {
           lead: it,
+          leadPriority: priority(it),
           items: [it],
           sx: sp.x,
           sy: sp.y,
@@ -2365,9 +2532,23 @@ class HurlinghamSpatialMap {
           isOffset: false,
           mx: it.x,
           my: it.y,
-        });
+        };
+        grid.set(gKey, cl);
+      } else {
+        cl.items.push(it);
+        const n = cl.items.length;
+        cl.sx += (sp.x - cl.sx) / n;
+        cl.sy += (sp.y - cl.sy) / n;
+        cl.mx += (it.x - cl.mx) / n;
+        cl.my += (it.y - cl.my) / n;
+        const p = priority(it);
+        if (p > cl.leadPriority) {
+          cl.lead = it;
+          cl.leadPriority = p;
+        }
       }
     }
+    const clusters = Array.from(grid.values());
 
     // Finalizar metadatos de cada cluster y dejar el seleccionado/resaltado al final (siempre arriba)
     const finalized = clusters.map((cl) => {
@@ -2409,6 +2590,8 @@ class HurlinghamSpatialMap {
       const bHov = this.hoveredSidebarItemId && b.items.some((i) => i.id === this.hoveredSidebarItemId) ? 1 : 0;
       return aSel + aHov - (bSel + bHov);
     });
+    this._clusterCacheKey = cacheKey;
+    this._clusterCache = finalized;
     return finalized;
   }
 

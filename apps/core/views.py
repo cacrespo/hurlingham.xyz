@@ -76,7 +76,6 @@ def search_view(request):
     page_num = request.GET.get("page", 1)
 
     results = []
-    knowledge_panel = None
     selected_zone = None
     duty_ids = get_todays_duty_business_ids()
     show_pharmacy_duty_banner = False
@@ -360,10 +359,6 @@ def search_view(request):
         # Ordenar por puntaje de relevancia decreciente
         results.sort(key=lambda r: r["score"], reverse=True)
 
-        # Determinar si hay un Knowledge Panel (solo en búsqueda con texto, no al explorar una localidad)
-        if query and results and results[0]["score"] >= 50 and results[0]["type"] in ("comercio", "lugar", "comunidad"):
-            knowledge_panel = results[0]
-
     elapsed = f"{time.perf_counter() - t_start:.2f}"
 
     paginator = Paginator(results, 10)
@@ -393,7 +388,6 @@ def search_view(request):
         "total_results": len(results),
         "show_pharmacy_duty_banner": show_pharmacy_duty_banner,
         "elapsed_seconds": elapsed,
-        "knowledge_panel": knowledge_panel,
         "query_string": query_string,
         "categories": Category.objects.all()[:8],
         "zones": Zone.objects.all(),
