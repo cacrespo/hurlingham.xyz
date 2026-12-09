@@ -609,6 +609,7 @@ def test_staged_cultura_and_servicios_data_integrity():
         "servicios_esenciales.json",
         "alimentos_barrio.json",
         "odontologia_salud.json",
+        "rubros_ciudad.json",
     ):
         path = Path("data/staging") / fname
         assert path.exists(), f"Falta {path}"

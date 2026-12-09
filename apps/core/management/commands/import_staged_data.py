@@ -8,7 +8,7 @@ solo cuando se quiera resincronizar registros ya existentes desde los JSON de st
 Uso:
     python manage.py import_staged_data --list
     python manage.py import_staged_data --dry-run
-    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|bien|cultura|servicios|alimentos|odontologia|noticias]
+    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|bien|cultura|servicios|alimentos|odontologia|rubros|noticias]
     python manage.py import_staged_data --category=automotor --update-existing
 """
 
@@ -53,7 +53,7 @@ class Command(BaseCommand):
             "--category",
             type=str,
             default="all",
-            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, bien, cultura, servicios, alimentos, odontologia, noticias",
+            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, bien, cultura, servicios, alimentos, odontologia, rubros, noticias",
         )
         parser.add_argument(
             "--staging-dir",
@@ -97,6 +97,7 @@ class Command(BaseCommand):
             "servicios": staging_dir / "servicios_esenciales.json",
             "alimentos": staging_dir / "alimentos_barrio.json",
             "odontologia": staging_dir / "odontologia_salud.json",
+            "rubros": staging_dir / "rubros_ciudad.json",
             "noticias": staging_dir / "noticias_locales.json",
         }
 
@@ -150,6 +151,7 @@ class Command(BaseCommand):
             "servicios": ("Servicios & Oficios", "servicios-oficios", "wrench", "slate"),
             "mascotas": ("Mascotas & Veterinarias", "mascotas-veterinarias", "paw-print", "emerald"),
             "alimentos": ("Carnicerías & Verdulerías", "carnicerias-verdulerias", "shopping-basket", "emerald"),
+            "almacenes": ("Almacenes & Supermercados", "almacenes-supermercados", "shopping-cart", "emerald"),
             "odontologia": ("Odontología", "odontologia", "heart-pulse", "sky"),
             "emprendimientos": ("Emprendimientos Locales", "emprendimientos-locales", "store", "amber"),
         }
@@ -186,7 +188,7 @@ class Command(BaseCommand):
                                 "name": it["name"],
                                 "landmark_type": it.get("landmark_type", "historico"),
                                 "zone": zone,
-                                "address": it.get("address", "Partido de Hurlingham"),
+                                "address": it.get("address", "Hurlingham"),
                                 "latitude": Decimal(str(it["latitude"])),
                                 "longitude": Decimal(str(it["longitude"])),
                                 "description": it.get("description", ""),
@@ -210,6 +212,7 @@ class Command(BaseCommand):
                 ("servicios", "Servicios & Oficios", "servicios"),
                 ("alimentos", "Carnicerías & Verdulerías", "alimentos"),
                 ("odontologia", "Odontología", "odontologia"),
+                ("rubros", "Servicios & Oficios", "servicios"),
             ):
                 if target_category in ("all", biz_key) and staging_files[biz_key].exists():
                     with open(staging_files[biz_key], encoding="utf-8") as f:

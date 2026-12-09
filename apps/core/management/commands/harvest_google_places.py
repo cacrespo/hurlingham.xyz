@@ -47,7 +47,34 @@ LOCALITY_DISPLAY = {
     "morris": "W. C. Morris",
 }
 
-LANDLINE_PREFIXES = ("445", "466", "462", "448", "465", "469", "446", "444", "464", "475", "476")
+# En AMBA (área 11), los números locales de 8 dígitos que comienzan con 4 son líneas fijas
+def _is_amba_landline(local_8_digits: str) -> bool:
+    return local_8_digits.startswith("4")
+
+
+def sanitize_google_website(url: str) -> tuple[str, str]:
+    """Devuelve (instagram_handle, clean_website_url) filtrando redirects/redes."""
+    u = (url or "").strip()
+    if not u:
+        return "", ""
+    m = re.search(r"instagram\.com/([A-Za-z0-9._]+)/?", u, flags=re.I)
+    if m and m.group(1).lower() not in ("p", "reel", "explore", "stories", "accounts"):
+        return m.group(1).strip("@/"), ""
+    low = u.lower()
+    if any(
+        bad in low
+        for bad in (
+            "l.instagram.com",
+            "l.facebook.com",
+            "facebook.com",
+            "fb.com",
+            "wa.me",
+            "api.whatsapp.com",
+            "whatsapp.com",
+        )
+    ):
+        return "", ""
+    return "", u.split("?utm_")[0]
 
 PRESETS: dict[str, dict[str, Any]] = {
     "carnicerias": {
@@ -97,6 +124,119 @@ class GridCell:
     locality_hint: str
 
 
+GENERIC_ONLY_NAMES = {
+    "carniceria",
+    "verduleria",
+    "fruteria",
+    "polleria",
+    "granja",
+    "almacen",
+    "verduleria almacen",
+    "almacen verduleria",
+    "carniceria verduleria",
+    "ferreteria",
+    "cerrajeria",
+    "veterinaria",
+    "farmacia",
+    "odontologo",
+    "odontologia",
+    "dentista",
+    "peluqueria",
+    "barberia",
+    "panaderia",
+    "pizzeria",
+    "heladeria",
+    "cafeteria",
+    "restaurante",
+    "kiosco",
+    "maxikiosco",
+    "libreria",
+    "optica",
+    "kinesiologia",
+    "supermercado",
+    "dietetica",
+    "inmobiliaria",
+    "pintureria",
+    "corralon",
+    "jugueteria",
+    "gimnasio",
+    "gomeria",
+    "lavadero",
+    "lavadero de autos",
+    "taller",
+    "taller mecanico",
+    "algo mas",
+    "casa",
+    "mi casa",
+    "local",
+    "negocio",
+    "comercio",
+    "sin nombre",
+    "test",
+    "prueba",
+}
+
+PROFANITY_OR_TROLL_WORDS = {
+    "choto",
+    "chota",
+    "pija",
+    "pito",
+    "verga",
+    "culo",
+    "concha",
+    "puto",
+    "puta",
+    "putos",
+    "putas",
+    "boludo",
+    "boluda",
+    "pelotudo",
+    "pelotuda",
+    "forro",
+    "mierda",
+    "caca",
+    "poronga",
+    "garcha",
+    "trola",
+    "pajero",
+    "coger",
+    "cojer",
+    "gilada",
+    "vergas",
+    "chupapija",
+    "pijudo",
+    "tetas",
+    "orto",
+    "cagada",
+    "pene",
+    "vagina",
+    "falopa",
+    "merca",
+    "faso",
+    "porro",
+}
+
+
+def is_suspicious_name(name: str) -> str | None:
+    """Devuelve motivo si el nombre es troll, profano, genérico vacío o raro."""
+    raw = (name or "").strip()
+    norm = normalize_text(raw)
+    if not norm:
+        return "nombre vacío"
+    if norm in GENERIC_ONLY_NAMES:
+        return f"nombre genérico sin marca ({raw})"
+    words = norm.split()
+    if any(w in PROFANITY_OR_TROLL_WORDS for w in words):
+        return f"nombre inapropiado/troll ({raw})"
+    if len(norm.replace(" ", "")) < 3:
+        return f"nombre demasiado corto ({raw})"
+    if re.fullmatch(r"[\d\s\-]+", norm):
+        return f"nombre solo numérico ({raw})"
+    if re.search(r"\b(mi casa|casa de mi|lo de mi|prueba|testeo)\b", norm):
+        return f"nombre personal/prueba ({raw})"
+    return None
+
+
 def normalize_text(value: str) -> str:
     value = unicodedata.normalize("NFKD", value or "")
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
@@ -122,13 +262,13 @@ def infer_whatsapp_from_phone(phone: str) -> str:
         return digits
     if digits.startswith("5411") and len(digits) == 12:
         local = digits[4:]
-        return f"54911{local}" if not local.startswith(LANDLINE_PREFIXES) else ""
+        return f"54911{local}" if not _is_amba_landline(local) else ""
     if digits.startswith("011") and len(digits) == 11:
         local = digits[3:]
-        return f"54911{local}" if not local.startswith(LANDLINE_PREFIXES) else ""
+        return f"54911{local}" if not _is_amba_landline(local) else ""
     if digits.startswith("11") and len(digits) == 10:
         local = digits[2:]
-        return f"54911{local}" if not local.startswith(LANDLINE_PREFIXES) else ""
+        return f"54911{local}" if not _is_amba_landline(local) else ""
     if digits.startswith("15") and len(digits) == 10:
         return f"54911{digits[2:]}"
     return ""
@@ -153,15 +293,25 @@ def clean_google_address(formatted_address: str, locality_slug: str) -> str:
         if normalize_text(p_no_cp) in (
             "hurlingham",
             "villa tesei",
+            "santo tesei",
             "william morris",
             "william c morris",
             "william case morris",
             "w c morris",
             "partido de hurlingham",
+            "moron",
+            "ituzaingo",
+            "el palomar",
+            "tres de febrero",
+            "san miguel",
         ):
             continue
         cleaned_parts.append(p_no_cp)
-    street = ", ".join(cleaned_parts[:2]).strip()
+    # Quedarse solo con calle + altura (evitando duplicados de calle tipo "Av. Vergara, Av. Vergara 2210")
+    if len(cleaned_parts) >= 2 and any(ch.isdigit() for ch in cleaned_parts[1]) and not any(ch.isdigit() for ch in cleaned_parts[0]):
+        street = cleaned_parts[1]
+    else:
+        street = cleaned_parts[0] if cleaned_parts else ""
     return f"{street}, {loc_name}" if street else loc_name
 
 
@@ -284,6 +434,7 @@ def search_places_cell(
                 "places.nationalPhoneNumber",
                 "places.websiteUri",
                 "places.regularOpeningHours.weekdayDescriptions",
+                "places.userRatingCount",
             ]
         )
 
@@ -350,6 +501,7 @@ class Command(BaseCommand):
         parser.add_argument("--category-name", type=str, help="Nombre exacto de categoría para staging")
         parser.add_argument("--entity-type", type=str, default="comercio", help="comercio | profesional | institucion")
         parser.add_argument("--tags", type=str, default="", help="Tags separados por coma")
+        parser.add_argument("--excluded-types", type=str, default="", help="primaryTypes excluidos separados por coma")
         parser.add_argument("--output", type=str, help="Ruta del JSON de staging destino")
         parser.add_argument(
             "--locality",
@@ -368,6 +520,17 @@ class Command(BaseCommand):
             type=int,
             default=2,
             help="Máximo de páginas (20 resultados c/u) por celda (1 a 3, default: 2)",
+        )
+        parser.add_argument(
+            "--min-reviews",
+            type=int,
+            default=1,
+            help="Mínimo de reseñas/comentarios en Google Maps para aceptar un lugar nuevo (default: 1; 0 desactiva)",
+        )
+        parser.add_argument(
+            "--allow-no-contact",
+            action="store_true",
+            help="Permitir guardar lugares nuevos sin teléfono, WhatsApp, Instagram ni sitio web",
         )
         parser.add_argument(
             "--no-contact",
@@ -431,7 +594,8 @@ class Command(BaseCommand):
         )
         expected_keywords = tuple(cfg.get("expected_keywords", ()))
         expected_types = tuple(cfg.get("expected_types", ()))
-        excluded_types = tuple(cfg.get("excluded_types", ()))
+        cli_excluded = tuple(t.strip() for t in (options.get("excluded_types") or "").split(",") if t.strip())
+        excluded_types = tuple(set(cfg.get("excluded_types", ())) | set(cli_excluded) | {"shopping_mall"})
         desc_tpl = cfg.get("description_template", "{category} en {locality}.")
 
         if not query or not category_name or not str(output_path):
@@ -440,6 +604,8 @@ class Command(BaseCommand):
         locality = options.get("locality")
         step_meters = max(400, int(options["step_meters"]))
         max_pages = max(1, min(3, int(options["max_pages"])))
+        min_reviews = max(0, int(options.get("min_reviews", 1)))
+        require_contact = not bool(options.get("allow_no_contact", False))
         include_contact = not bool(options["no_contact"])
         dry_run = bool(options["dry_run"])
 
@@ -517,6 +683,8 @@ class Command(BaseCommand):
         skipped_closed = 0
         skipped_outside = 0
         skipped_excluded = 0
+        skipped_no_reviews = 0
+        skipped_suspicious = 0
         skipped_duplicate = 0
         doubtful_rows: list[dict[str, Any]] = []
 
@@ -570,10 +738,13 @@ class Command(BaseCommand):
             name = ((pl.get("displayName") or {}).get("text") or "").strip()
             if not name:
                 continue
+            if is_suspicious_name(name):
+                skipped_suspicious += 1
+                continue
             name_norm = normalize_text(name)
             phone = (pl.get("nationalPhoneNumber") or "").strip()
             whatsapp = infer_whatsapp_from_phone(phone)
-            website = (pl.get("websiteUri") or "").strip()
+            instagram, website = sanitize_google_website(pl.get("websiteUri") or "")
             hours = format_opening_hours(pl.get("regularOpeningHours"))
             address = clean_google_address(pl.get("formattedAddress") or "", zone_slug)
 
@@ -586,6 +757,9 @@ class Command(BaseCommand):
                     changed = True
                 if whatsapp and not existing.get("whatsapp"):
                     existing["whatsapp"] = whatsapp
+                    changed = True
+                if instagram and not existing.get("instagram"):
+                    existing["instagram"] = instagram
                     changed = True
                 if website and not existing.get("website_url"):
                     existing["website_url"] = website
@@ -620,6 +794,9 @@ class Command(BaseCommand):
                 if whatsapp and not matched_other.get("whatsapp"):
                     matched_other["whatsapp"] = whatsapp
                     changed = True
+                if instagram and not matched_other.get("instagram"):
+                    matched_other["instagram"] = instagram
+                    changed = True
                 if website and not matched_other.get("website_url"):
                     matched_other["website_url"] = website
                     changed = True
@@ -634,6 +811,19 @@ class Command(BaseCommand):
                 continue
 
             loc_display = LOCALITY_DISPLAY[zone_slug]
+            # Exigir al menos min_reviews reseñas en Google Maps para aceptar lugares nuevos
+            rating_count = int(pl.get("userRatingCount") or 0)
+            if include_contact and min_reviews > 0 and rating_count < min_reviews:
+                skipped_no_reviews += 1
+                continue
+            # Exigir al menos un canal de contacto (teléfono, WhatsApp, Instagram o web)
+            if include_contact and require_contact and not any((phone, whatsapp, instagram, website)):
+                skipped_excluded += 1
+                continue
+            # Descartar pines fantasma sin dirección real (solo localidad) y sin teléfono ni horarios
+            if address == loc_display and not phone and not hours:
+                skipped_excluded += 1
+                continue
             record = {
                 "name": name,
                 "category_name": category_name,
@@ -642,7 +832,7 @@ class Command(BaseCommand):
                 "address": address,
                 "phone": phone,
                 "whatsapp": whatsapp,
-                "instagram": "",
+                "instagram": instagram,
                 "website_url": website,
                 "hours_text": hours,
                 "description": desc_tpl.format(category=category_name, locality=loc_display),
@@ -697,7 +887,8 @@ class Command(BaseCommand):
             self.style.SUCCESS(
                 f"✓ Listo ({total_calls} llamadas API, {len(raw_places_by_id)} únicos crudos): "
                 f"+{added} nuevos, {enriched} enriquecidos, {skipped_duplicate} duplicados, "
-                f"{skipped_closed} cerrados, {skipped_outside} fuera del partido, {skipped_excluded} excluidos.\n"
+                f"{skipped_closed} cerrados, {skipped_outside} fuera del partido, "
+                f"{skipped_no_reviews} sin reseñas, {skipped_suspicious} nombres raros, {skipped_excluded} excluidos.\n"
                 f"  Total en {output_path}: {len(output_items)} | Localidades: {dict(zones_summary)} | Dudosos: {len(doubtful_rows)}"
             )
         )

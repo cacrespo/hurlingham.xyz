@@ -76,7 +76,7 @@ def test_harvest_google_places_filters_closed_outside_and_enriches(tmp_path, mon
             "primaryType": "butcher_shop",
             "nationalPhoneNumber": "011 3913-4321",
         },
-        # 2. Brand new valid butcher in Villa Tesei
+        # 2. Brand new valid butcher in Villa Tesei (with reviews)
         {
             "id": "p-new-tesei",
             "displayName": {"text": "Carnicería Don Tito"},
@@ -86,6 +86,41 @@ def test_harvest_google_places_filters_closed_outside_and_enriches(tmp_path, mon
             "types": ["butcher_shop"],
             "primaryType": "butcher_shop",
             "nationalPhoneNumber": "011 4459-1111",
+            "userRatingCount": 14,
+        },
+        # 2b. Zero reviews -> must be skipped
+        {
+            "id": "p-no-reviews",
+            "displayName": {"text": "Carnicería Sin Reseñas"},
+            "formattedAddress": "Av. Gdor. Vergara 2150, Villa Tesei",
+            "location": {"latitude": -34.617100, "longitude": -58.634150},
+            "businessStatus": "OPERATIONAL",
+            "types": ["butcher_shop"],
+            "primaryType": "butcher_shop",
+            "userRatingCount": 0,
+        },
+        # 2c. Suspicious / troll name -> must be skipped
+        {
+            "id": "p-troll",
+            "displayName": {"text": "Don Choto"},
+            "formattedAddress": "Av. Gdor. Vergara 2160, Villa Tesei",
+            "location": {"latitude": -34.617000, "longitude": -58.634160},
+            "businessStatus": "OPERATIONAL",
+            "types": ["butcher_shop"],
+            "primaryType": "butcher_shop",
+            "nationalPhoneNumber": "011 5555-1234",
+            "userRatingCount": 5,
+        },
+        # 2d. No phone, no website/social -> must be skipped
+        {
+            "id": "p-no-contact",
+            "displayName": {"text": "Carnicería Sin Contacto"},
+            "formattedAddress": "Av. Gdor. Vergara 2170, Villa Tesei",
+            "location": {"latitude": -34.616900, "longitude": -58.634170},
+            "businessStatus": "OPERATIONAL",
+            "types": ["butcher_shop"],
+            "primaryType": "butcher_shop",
+            "userRatingCount": 12,
         },
         # 3. Closed permanently -> must be skipped
         {

@@ -246,7 +246,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -266,7 +268,10 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor",
+      "Lavadero"
     ]
   },
   {
@@ -307,7 +312,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "rectificacion"
+      "rectificacion",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -348,7 +355,9 @@
       "mecanico",
       "diesel",
       "inyeccion",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -428,7 +437,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -441,14 +452,16 @@
     "longitude": -58.65191,
     "phone": "11 6676-3481",
     "whatsapp": "5491166763481",
-    "instagram": "",
+    "instagram": "facundoperformance",
     "website_url": "",
     "hours_text": "Lunes a viernes",
     "description": "Taller mecánico y preparación/mantenimiento automotor en W. C. Morris.",
     "tags": [
       "mecanico",
       "taller",
-      "performance"
+      "performance",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -562,7 +575,7 @@
     "phone": "011 4452-2800 / 4662-1833",
     "whatsapp": "",
     "instagram": "",
-    "website_url": "",
+    "website_url": "http://www.neumaticoscoscolla.com.ar/",
     "hours_text": "Lunes a viernes 8 a 18 hs / Sábados 8 a 13 hs",
     "description": "Centro oficial Bridgestone y Firestone en Hurlingham: venta de neumáticos, alineación, balanceo y tren delantero.",
     "tags": [
@@ -570,7 +583,10 @@
       "neumaticos",
       "alineacion",
       "balanceo",
-      "bridgestone"
+      "bridgestone",
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
     ]
   },
   {
@@ -582,9 +598,9 @@
     "latitude": -34.598286,
     "longitude": -58.63566,
     "phone": "011 4665-4024",
-    "whatsapp": "",
+    "whatsapp": "5491178901898",
     "instagram": "",
-    "website_url": "",
+    "website_url": "https://lusqtoffmegastore.com.ar/",
     "hours_text": "Lunes a viernes 8 a 18 hs / Sábados 8 a 13 hs",
     "description": "Gomería y centro de neumáticos multimarca (Fate, Michelin, Pirelli): alineación computarizada, balanceo, frenos y tren delantero.",
     "tags": [
@@ -592,7 +608,9 @@
       "neumaticos",
       "alineacion",
       "balanceo",
-      "frenos"
+      "frenos",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -613,7 +631,9 @@
       "alineacion",
       "balanceo",
       "tren-delantero",
-      "gomeria"
+      "gomeria",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -644,7 +664,7 @@
     "address": "Av. Julio A. Roca y Goethe, W. C. Morris",
     "latitude": -34.577972,
     "longitude": -58.642546,
-    "phone": "",
+    "phone": "011 4452-3502",
     "whatsapp": "",
     "instagram": "",
     "website_url": "",
@@ -653,7 +673,11 @@
     "tags": [
       "gomeria",
       "neumaticos",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor",
+      "Gomería",
+      "Neumáticos"
     ]
   },
   {
@@ -695,7 +719,9 @@
       "lubricentro",
       "aceite",
       "filtros",
-      "mecanico"
+      "mecanico",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -968,10 +994,10 @@
     "address": "Av. Julio A. Roca 555, Hurlingham",
     "latitude": -34.594491,
     "longitude": -58.621401,
-    "phone": "",
+    "phone": "011 15-3357-3254",
     "whatsapp": "",
     "instagram": "",
-    "website_url": "",
+    "website_url": "https://www.nrtallerintegral.com.ar/",
     "hours_text": "Lunes a viernes",
     "description": "Taller mecánico de la red oficial Bosch Car Service en Hurlingham: diagnóstico computarizado, inyección, frenos y service integral.",
     "tags": [
@@ -979,7 +1005,9 @@
       "bosch",
       "taller",
       "diagnostico",
-      "inyeccion"
+      "inyeccion",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -990,8 +1018,8 @@
     "address": "Jáchal 1991, Hurlingham",
     "latitude": -34.597477,
     "longitude": -58.650017,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 6427-7607",
+    "whatsapp": "5491164277607",
     "instagram": "",
     "website_url": "https://mecanicapiscione.com/",
     "hours_text": "Lunes a viernes",
@@ -1000,7 +1028,9 @@
       "mecanico",
       "inyeccion",
       "aire-acondicionado",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1020,7 +1050,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1031,16 +1063,18 @@
     "address": "Roma 108, Hurlingham",
     "latitude": -34.608655,
     "longitude": -58.623122,
-    "phone": "",
-    "whatsapp": "",
-    "instagram": "",
+    "phone": "011 3272-8400",
+    "whatsapp": "5491132728400",
+    "instagram": "olivastri_motor.garage",
     "website_url": "",
     "hours_text": "Lunes a viernes",
     "description": "Taller de mecánica general e inyección electrónica en Parque Quirno, Hurlingham.",
     "tags": [
       "mecanico",
       "inyeccion",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1051,8 +1085,8 @@
     "address": "Mayor Víctor Bergamini 2320, Hurlingham",
     "latitude": -34.606438,
     "longitude": -58.630058,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 6899-0114",
+    "whatsapp": "5491168990114",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1060,7 +1094,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1113,8 +1149,8 @@
     "address": "Av. Gdor. Valentín Vergara 4500, Hurlingham",
     "latitude": -34.586002,
     "longitude": -58.63867,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 3593-1009",
+    "whatsapp": "5491135931009",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1122,7 +1158,10 @@
     "tags": [
       "gomeria",
       "neumaticos",
-      "automotor"
+      "automotor",
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
     ]
   },
   {
@@ -1176,7 +1215,7 @@
     "latitude": -34.61523,
     "longitude": -58.633036,
     "phone": "011 7708-8964",
-    "whatsapp": "",
+    "whatsapp": "5491177088964",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1184,7 +1223,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "service"
+      "service",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1225,7 +1266,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1245,7 +1288,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1256,8 +1301,8 @@
     "address": "Tte. Manuel Origone 49, Villa Tesei",
     "latitude": -34.618443,
     "longitude": -58.634865,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 2468-2729",
+    "whatsapp": "5491124682729",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1265,7 +1310,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1276,7 +1323,7 @@
     "address": "Manuel A. Padilla 262, Villa Tesei",
     "latitude": -34.614742,
     "longitude": -58.636917,
-    "phone": "",
+    "phone": "4459-2157",
     "whatsapp": "",
     "instagram": "",
     "website_url": "",
@@ -1285,7 +1332,9 @@
     "tags": [
       "mecanico",
       "frenos",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1296,8 +1345,8 @@
     "address": "Guayrá 4272, Villa Tesei",
     "latitude": -34.625439,
     "longitude": -58.641299,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 6711-4389",
+    "whatsapp": "5491167114389",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1305,7 +1354,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1365,7 +1416,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "service"
+      "service",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1376,7 +1429,7 @@
     "address": "Juan de Garay 2419, W. C. Morris",
     "latitude": -34.58022,
     "longitude": -58.64866,
-    "phone": "",
+    "phone": "011 4662-3206",
     "whatsapp": "",
     "instagram": "",
     "website_url": "",
@@ -1386,7 +1439,9 @@
       "inyeccion",
       "mecanico",
       "diagnostico",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1397,8 +1452,8 @@
     "address": "El Chasque 3036, W. C. Morris",
     "latitude": -34.583616,
     "longitude": -58.671428,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 6128-2881",
+    "whatsapp": "5491161282881",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1406,7 +1461,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1417,8 +1474,8 @@
     "address": "Juana Manuela Gorriti 2717, W. C. Morris",
     "latitude": -34.595085,
     "longitude": -58.662773,
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 6142-0674",
+    "whatsapp": "5491161420674",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lunes a viernes",
@@ -1426,7 +1483,9 @@
     "tags": [
       "mecanico",
       "taller",
-      "automotor"
+      "automotor",
+      "Taller Mecánico",
+      "Automotor"
     ]
   },
   {
@@ -1437,7 +1496,7 @@
     "address": "Eva Perón (ex Bustamante y Guevara) 3038, W. C. Morris",
     "latitude": -34.580467,
     "longitude": -58.665669,
-    "phone": "",
+    "phone": "011 4662-9003",
     "whatsapp": "",
     "instagram": "",
     "website_url": "",
@@ -1446,7 +1505,10 @@
     "tags": [
       "lubricentro",
       "gomeria",
-      "automotor"
+      "automotor",
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
     ]
   },
   {
@@ -1466,7 +1528,2328 @@
     "tags": [
       "mecanico",
       "inyeccion",
-      "taller"
+      "taller",
+      "Taller Mecánico",
+      "Automotor"
     ]
+  },
+  {
+    "name": "Correa Claudio Alejandro",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juramento 1040, Villa Tesei",
+    "phone": "011 4450-3291",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.620135,
+    "longitude": -58.659924
+  },
+  {
+    "name": "Mecánica Al tacco",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "La Patria 4383, Villa Tesei",
+    "phone": "011 3574-1638",
+    "whatsapp": "5491135741638",
+    "instagram": "altacco.mec",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–17:30 | martes: 8:30–17:30 | miércoles: 8:30–17:30 | jueves: 8:30–17:30 | viernes: 8:30–17:30 | sábado: 8:00–12:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.623052,
+    "longitude": -58.645922
+  },
+  {
+    "name": "Mecánica RS",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Sta. Isabel 4708, Villa Tesei",
+    "phone": "011 3822-2796",
+    "whatsapp": "5491138222796",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–16:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.628722,
+    "longitude": -58.644831
+  },
+  {
+    "name": "Berho Motor Sport Mecanica",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Franklin 646, Villa Tesei",
+    "phone": "011 5496-9156",
+    "whatsapp": "5491154969156",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.629651,
+    "longitude": -58.642404
+  },
+  {
+    "name": "Taller Mecánico EL TIO",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Las Tunas 5105, Villa Tesei",
+    "phone": "011 2454-0378",
+    "whatsapp": "5491124540378",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.630315,
+    "longitude": -58.650394
+  },
+  {
+    "name": "Taller Electromecánico PABLO",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Don Cristóbal 5161, Villa Tesei",
+    "phone": "011 6126-2241",
+    "whatsapp": "5491161262241",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–14:00 | domingo: 8:00–14:00",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.626989,
+    "longitude": -58.653776
+  },
+  {
+    "name": "Sánchez Racing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "J. Batlle y Ordoñez 1398, Villa Tesei",
+    "phone": "011 4917-2198",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.629448,
+    "longitude": -58.64911
+  },
+  {
+    "name": "Mecanica e inyección Jmb Sport",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Miramar 298, Villa Tesei",
+    "phone": "011 15-4023-5640",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.621852,
+    "longitude": -58.643953
+  },
+  {
+    "name": "GPS Taller - Taller Carlos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "J. Batlle y Ordoñez 1398, Villa Tesei",
+    "phone": "011 4450-9951",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–12:00, 14:00–19:00 | martes: 8:00–12:00, 14:00–19:00 | miércoles: 8:00–12:00, 14:00–19:00 | jueves: 8:00–12:00, 14:00–19:00 | viernes: 8:00–12:00, 14:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.629361,
+    "longitude": -58.649102
+  },
+  {
+    "name": "RiveroRacing Motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juan de Langara 683, Villa Tesei",
+    "phone": "011 6019-8695",
+    "whatsapp": "5491160198695",
+    "instagram": "riveroracingg",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.618977,
+    "longitude": -58.651179
+  },
+  {
+    "name": "Mecanica malarredo",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "José de Malarredo 1034, Villa Tesei",
+    "phone": "011 6105-4272",
+    "whatsapp": "5491161054272",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 9:00–24:00 | domingo: 8:00–20:00",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.622725,
+    "longitude": -58.639553
+  },
+  {
+    "name": "Taller Mecánico Adesso Motorsport",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "J. Batlle y Ordoñez 5, Villa Tesei",
+    "phone": "011 5697-1320",
+    "whatsapp": "5491156971320",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.631127,
+    "longitude": -58.63005
+  },
+  {
+    "name": "Taller mecanico ALE performance",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Ramón Espinola 124, Villa Tesei",
+    "phone": "011 3143-2283",
+    "whatsapp": "5491131432283",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.631037,
+    "longitude": -58.628815
+  },
+  {
+    "name": "Mecanica LRB",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Miramar 32, Villa Tesei",
+    "phone": "011 3384-8591",
+    "whatsapp": "5491133848591",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.623645,
+    "longitude": -58.641626
+  },
+  {
+    "name": "Multiservicios RM",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Julián de Charras 3774, Villa Tesei",
+    "phone": "011 2682-7996",
+    "whatsapp": "5491126827996",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: 9:00–12:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.618137,
+    "longitude": -58.640842
+  },
+  {
+    "name": "Mecanica Maradei | Mecanica Pesada",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "El Cóndor 488, Villa Tesei",
+    "phone": "011 3760-7574",
+    "whatsapp": "5491137607574",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:30–18:00 | martes: 9:30–18:00 | miércoles: 9:30–18:00 | jueves: 9:30–18:00 | viernes: 9:30–18:00 | sábado: 9:30–0:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.628457,
+    "longitude": -58.635017
+  },
+  {
+    "name": "Taller Mecánico \"JJC\"",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Ontiveros 4391, Villa Tesei",
+    "phone": "011 6415-3720",
+    "whatsapp": "5491164153720",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.626299,
+    "longitude": -58.640733
+  },
+  {
+    "name": "Taller mecánico jj",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Horacio Oyhanarte 692, Villa Tesei",
+    "phone": "011 2325-0053",
+    "whatsapp": "5491123250053",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.626403,
+    "longitude": -58.636553
+  },
+  {
+    "name": "The Japaneses House Electronica Automot",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 1302, Villa Tesei",
+    "phone": "011 4450-6935",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–12:30, 14:30–20:00 | martes: 8:30–12:30, 14:30–20:00 | miércoles: 8:30–12:30, 14:30–20:00 | jueves: 8:30–12:30, 14:30–20:00 | viernes: 8:30–12:30, 14:30–20:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.628143,
+    "longitude": -58.631233
+  },
+  {
+    "name": "JnMotors",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juan Jufré 743, Villa Tesei",
+    "phone": "011 6238-5137",
+    "whatsapp": "5491162385137",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 7:30–19:00 | martes: 7:30–19:00 | miércoles: 7:30–19:00 | jueves: 7:30–19:00 | viernes: 7:30–19:00 | sábado: 7:30–15:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.62523,
+    "longitude": -58.625318
+  },
+  {
+    "name": "St Motors Taller Mecanico",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Gibraltar 1067, Villa Tesei",
+    "phone": "011 2359-4101",
+    "whatsapp": "5491123594101",
+    "instagram": "",
+    "website_url": "https://sites.google.com/view/stmecanicapesada/inicio?authuser=0",
+    "hours_text": "lunes: 9:30–7:30 | martes: 9:30–7:30 | miércoles: 9:30–7:30 | jueves: 9:30–7:30 | viernes: 9:30–7:30 | sábado: 9:30–7:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.609709,
+    "longitude": -58.646801
+  },
+  {
+    "name": "GPS Taller - Taller RB",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Pedro Díaz 1455, Hurlingham",
+    "phone": "011 4662-0451",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–12:00, 14:00–19:00 | martes: 8:00–12:00, 14:00–19:00 | miércoles: 8:00–12:00, 14:00–19:00 | jueves: 8:00–12:00, 14:00–19:00 | viernes: 8:00–12:00, 14:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.60416,
+    "longitude": -58.64866
+  },
+  {
+    "name": "Taller mecánico “Nahuel inyección”",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Pedro Díaz 1328, Hurlingham",
+    "phone": "011 5345-7349",
+    "whatsapp": "5491153457349",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.605189,
+    "longitude": -58.647666
+  },
+  {
+    "name": "Parras MotorSport",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Pedro Díaz 1345, Hurlingham",
+    "phone": "011 15-2273-8615",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.604967,
+    "longitude": -58.647689
+  },
+  {
+    "name": "Chocados-fundidos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Floresta 3776, Villa Tesei",
+    "phone": "011 4450-2208",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.614703,
+    "longitude": -58.646433
+  },
+  {
+    "name": "Boxes H.D. Lubricentro",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 2825, Villa Tesei",
+    "phone": "011 6675-3940",
+    "whatsapp": "5491166753940",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–13:00, 14:30–18:00 | martes: 9:00–13:00, 14:30–18:00 | miércoles: 9:00–13:00, 14:30–18:00 | jueves: 9:00–13:00, 14:30–18:00 | viernes: 9:00–13:00, 14:30–18:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.609419,
+    "longitude": -58.634681
+  },
+  {
+    "name": "MT racing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Wolf Schcolnik 158, Villa Tesei",
+    "phone": "011 5637-5910",
+    "whatsapp": "5491156375910",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.613941,
+    "longitude": -58.631336
+  },
+  {
+    "name": "Taller Mecánico Lederhos.",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Gral. Pedro Díaz 561, Villa Tesei",
+    "phone": "011 2017-2014",
+    "whatsapp": "5491120172014",
+    "instagram": "tallermecanicoll",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–12:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.611252,
+    "longitude": -58.639786
+  },
+  {
+    "name": "TALLER MECANICO JUAN AFB",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Sgto. R. Castillo 2853, Villa Tesei",
+    "phone": "011 5332-6623",
+    "whatsapp": "5491153326623",
+    "instagram": "mecanica_juan_afb",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.61157,
+    "longitude": -58.633619
+  },
+  {
+    "name": "Mecanica MDR",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Gral. Pedro Díaz 652, Villa Tesei",
+    "phone": "011 3404-0038",
+    "whatsapp": "5491134040038",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–17:00 | martes: 8:00–17:00 | miércoles: 8:00–17:00 | jueves: 8:00–17:00 | viernes: 8:00–17:00 | sábado: 9:00–14:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.610748,
+    "longitude": -58.640753
+  },
+  {
+    "name": "JC Motor Sport",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Sigmund Freud 2627, Villa Tesei",
+    "phone": "011 15-6052-7949",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.611116,
+    "longitude": -58.629972
+  },
+  {
+    "name": "JOTA Servicio Integral Automotriz",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 2725, Villa Tesei",
+    "phone": "011 3345-0274",
+    "whatsapp": "5491133450274",
+    "instagram": "jota_sia",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:07 | martes: 9:00–18:07 | miércoles: 9:00–18:07 | jueves: 9:00–18:07 | viernes: 9:00–18:07 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.610486,
+    "longitude": -58.634468
+  },
+  {
+    "name": "Taller Mecánico Víctor",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Gral. Alfredo Rodríguez 2749, Villa Tesei",
+    "phone": "5435-6659",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.609447,
+    "longitude": -58.634309
+  },
+  {
+    "name": "Taller Mecánico Garby",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Rosas Castillo 2341, Hurlingham",
+    "phone": "011 15-2442-8000",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–12:30, 14:30–18:30 | martes: 8:30–12:30, 14:30–18:30 | miércoles: 8:30–12:30, 14:30–18:30 | jueves: 8:30–12:30, 14:30–18:30 | viernes: 8:30–12:30, 14:30–18:30 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.607677,
+    "longitude": -58.628933
+  },
+  {
+    "name": "Neumáticos Punto Rodado",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Concepción Arenal 1987, Hurlingham",
+    "phone": "011 15-5102-3334",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.607694,
+    "longitude": -58.623734
+  },
+  {
+    "name": "GPS Taller - Taller J. C.",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Sigmund Freud 2627, Villa Tesei",
+    "phone": "011 4459-0345",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–12:00, 14:00–19:00 | martes: 8:00–12:00, 14:00–19:00 | miércoles: 8:00–12:00, 14:00–19:00 | jueves: 8:00–12:00, 14:00–19:00 | viernes: 8:00–12:00, 14:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.611293,
+    "longitude": -58.629885
+  },
+  {
+    "name": "Taller mecánico melii racing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Eva Perón 2460, Hurlingham",
+    "phone": "011 4179-7734",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.590984,
+    "longitude": -58.65269
+  },
+  {
+    "name": "LR TURBOS",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Juana Manuela Gorriti 2208, W. C. Morris",
+    "phone": "011 15-7360-3840",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.599425,
+    "longitude": -58.657939
+  },
+  {
+    "name": "Taller mecánico Cucu Racing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Albania 2509 hurlingham, Hurlingham",
+    "phone": "011 2170-0528",
+    "whatsapp": "5491121700528",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 7:30–14:00 | martes: 7:30–14:00 | miércoles: 7:30–14:00 | jueves: 7:30–14:00 | viernes: 7:30–14:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.590455,
+    "longitude": -58.653458
+  },
+  {
+    "name": "JrMechanica",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Alejandro Malaspina 1789, Hurlingham",
+    "phone": "011 5323-0639",
+    "whatsapp": "5491153230639",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.598805,
+    "longitude": -58.648154
+  },
+  {
+    "name": "Taller Mecánico Palazzo",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Adrian de Rosario Luna 1440, Hurlingham",
+    "phone": "011 3260-9469",
+    "whatsapp": "5491132609469",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:30–19:00 | martes: 9:30–19:00 | miércoles: 9:30–19:00 | jueves: 9:30–19:00 | viernes: 9:30–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.60194,
+    "longitude": -58.64583
+  },
+  {
+    "name": "Electromecánica meliiracing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Eva Perón 2460, Hurlingham",
+    "phone": "011 4179-7734",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 7:30–18:00 | martes: 7:30–18:00 | miércoles: 7:30–18:00 | jueves: 7:30–18:00 | viernes: 7:30–18:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.590949,
+    "longitude": -58.652703
+  },
+  {
+    "name": "GPS Taller - Electric Power",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Hurlingham",
+    "phone": "011 4452-2522",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:30 | martes: 9:00–18:30 | miércoles: 9:00–18:30 | jueves: 9:00–18:30 | viernes: 9:00–18:30 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.592134,
+    "longitude": -58.652002
+  },
+  {
+    "name": "Turri Motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Dip. Hector Finochietto 1965, Hurlingham",
+    "phone": "011 4665-4988",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: 10:00–19:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.592296,
+    "longitude": -58.642897
+  },
+  {
+    "name": "Taller Luciano Mecánica",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Massenet 499, Hurlingham",
+    "phone": "011 2488-2518",
+    "whatsapp": "5491124882518",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–14:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.605694,
+    "longitude": -58.630699
+  },
+  {
+    "name": "GPS Taller - Vialcam",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Conscripto Bernardi 1882, Hurlingham",
+    "phone": "011 4452-0605",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–12:00, 14:00–19:00 | martes: 8:00–12:00, 14:00–19:00 | miércoles: 8:00–12:00, 14:00–19:00 | jueves: 8:00–12:00, 14:00–19:00 | viernes: 8:00–12:00, 14:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.601682,
+    "longitude": -58.629486
+  },
+  {
+    "name": "Autogham S.A.",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3879, Hurlingham",
+    "phone": "011 4452-7300",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "http://www.autogham.com.ar/",
+    "hours_text": "lunes: 8:30–12:30, 15:00–18:30 | martes: 8:30–12:30, 15:00–18:30 | miércoles: 8:30–12:30, 15:00–18:30 | jueves: 8:30–12:30, 15:00–18:30 | viernes: 8:30–12:30, 15:00–18:30 | sábado: 8:30–13:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.596115,
+    "longitude": -58.635801
+  },
+  {
+    "name": "Kreidler motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3487, Hurlingham",
+    "phone": "011 4665-8867",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.601058,
+    "longitude": -58.635403
+  },
+  {
+    "name": "Dirección hidráulica martin",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3163, Hurlingham",
+    "phone": "011 5435-4941",
+    "whatsapp": "5491154354941",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–12:00, 14:30–18:00 | martes: 8:30–12:00, 14:30–18:00 | miércoles: 8:30–12:00, 14:30–18:00 | jueves: 8:30–12:00, 14:30–18:00 | viernes: 8:30–12:00, 14:30–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.604331,
+    "longitude": -58.635136
+  },
+  {
+    "name": "Indy Automotores",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3545, Hurlingham",
+    "phone": "011 4452-0482",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "https://listado.mercadolibre.com.ar/44520482",
+    "hours_text": "lunes: 9:00–13:00, 15:00–18:30 | martes: 9:00–13:00, 15:00–18:30 | miércoles: 9:00–13:00, 15:00–18:30 | jueves: 9:00–13:00, 15:00–18:30 | viernes: 9:00–13:00, 15:00–18:30 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.600358,
+    "longitude": -58.635422
+  },
+  {
+    "name": "GC Motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Debussy 2842, Hurlingham",
+    "phone": "011 4980-9597",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 10:00–18:00 | martes: 10:00–18:00 | miércoles: 10:00–18:00 | jueves: 10:00–18:00 | viernes: 10:00–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.601486,
+    "longitude": -58.646059
+  },
+  {
+    "name": "Motos power",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 3015, Villa Tesei",
+    "phone": "011 15-7150-8176",
+    "whatsapp": "",
+    "instagram": "motopower2023",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.60637,
+    "longitude": -58.634892
+  },
+  {
+    "name": "LF - GNC",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 3072, Villa Tesei",
+    "phone": "011 3255-7763",
+    "whatsapp": "5491132557763",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–17:00 | martes: 8:00–17:00 | miércoles: 8:00–17:00 | jueves: 8:00–17:00 | viernes: 8:00–17:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.605369,
+    "longitude": -58.635339
+  },
+  {
+    "name": "Carrera Dos Sport",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Martín Güemes 653, Hurlingham",
+    "phone": "011 2457-7575",
+    "whatsapp": "5491124577575",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–17:00 | martes: 8:30–17:00 | miércoles: 8:30–17:00 | jueves: 8:30–17:00 | viernes: 8:30–17:00 | sábado: 8:30–1:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.594674,
+    "longitude": -58.622663
+  },
+  {
+    "name": "ARG Mecánica",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Conscripto Bernardi 1086, Hurlingham",
+    "phone": "011 3044-6079",
+    "whatsapp": "5491130446079",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.595766,
+    "longitude": -58.62265
+  },
+  {
+    "name": "Mecanica e Inyección R.I.12",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Albeniz 3324, W. C. Morris",
+    "phone": "011 6565-9648",
+    "whatsapp": "5491165659648",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.582443,
+    "longitude": -58.661843
+  },
+  {
+    "name": "NC Mecanica integral",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Jáchal 2943, W. C. Morris",
+    "phone": "011 15-6481-4231",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–17:00 | martes: 8:00–17:00 | miércoles: 8:00–17:00 | jueves: 8:00–17:00 | viernes: 8:00–17:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.589666,
+    "longitude": -58.661433
+  },
+  {
+    "name": "EDDI MULTIMARCA Mecanica_Electricidad_Inyeccion Electronica_Inyección Diesel",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Poeta Risso 3675, W. C. Morris",
+    "phone": "011 5954-4304",
+    "whatsapp": "5491159544304",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 8:00–19:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.584875,
+    "longitude": -58.669133
+  },
+  {
+    "name": "Taller Automotriz Raijin Motors",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "El Maestro Argentino 2871, W. C. Morris",
+    "phone": "011 6249-8958",
+    "whatsapp": "5491162498958",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:30 | martes: 8:30–19:00 | miércoles: 8:30–19:00 | jueves: 8:30–19:00 | viernes: 8:30–19:00 | sábado: 8:30–19:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.589165,
+    "longitude": -58.663195
+  },
+  {
+    "name": "#SUSPENPLOT taller integral",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "El Maestro Argentino, W. C. Morris",
+    "phone": "011 7236-3759",
+    "whatsapp": "5491172363759",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–17:00 | martes: 9:00–17:00 | miércoles: 9:00–17:00 | jueves: 9:00–17:00 | viernes: 9:00–17:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.586987,
+    "longitude": -58.660512
+  },
+  {
+    "name": "REPUESTOS OMAR",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Eva Perón 3102, W. C. Morris",
+    "phone": "011 2724-5892",
+    "whatsapp": "5491127245892",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–19:00 | martes: 8:30–20:00 | miércoles: 8:30–20:00 | jueves: 8:30–20:00 | viernes: 8:30–20:00 | sábado: 8:30–20:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.585638,
+    "longitude": -58.659282
+  },
+  {
+    "name": "Taller mecanico \" mustoni\"",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "W. C. Morris",
+    "phone": "011 3519-9302",
+    "whatsapp": "5491135199302",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–19:30 | martes: 9:00–19:30 | miércoles: 9:30–19:30 | jueves: 9:30–19:30 | viernes: 9:30–19:30 | sábado: 9:30–19:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.577962,
+    "longitude": -58.64861
+  },
+  {
+    "name": "Taller mecánico Aviles 1462",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Marqués de Avilés 1462, Hurlingham",
+    "phone": "011 6800-7132",
+    "whatsapp": "5491168007132",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–13:00, 14:00–19:00 | martes: 8:00–13:00, 14:00–19:00 | miércoles: 8:00–13:00, 14:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–13:00, 14:00–19:00 | sábado: 8:30–14:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.582822,
+    "longitude": -58.645102
+  },
+  {
+    "name": "Taller Adrián Ibarra",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Int. Mustoni 2393, W. C. Morris",
+    "phone": "011 4665-0284",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 8:00–16:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.579192,
+    "longitude": -58.647048
+  },
+  {
+    "name": "VigoWorkshop",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Vigo 2155, Hurlingham",
+    "phone": "011 5509-4900",
+    "whatsapp": "5491155094900",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.588735,
+    "longitude": -58.648109
+  },
+  {
+    "name": "Pro Shock Racing",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Tte. Gral. Julio Argentino Roca 2423, W. C. Morris",
+    "phone": "011 4452-5808",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.576805,
+    "longitude": -58.643719
+  },
+  {
+    "name": "Mecánica JG",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Cañada de Gómez 271, Hurlingham",
+    "phone": "011 15-3669-8638",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–19:30 | martes: 8:30–19:30 | miércoles: 8:30–19:30 | jueves: 8:30–19:30 | viernes: 8:30–19:30 | sábado: Abierto 24 horas | domingo: Abierto 24 horas",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.576858,
+    "longitude": -58.633464
+  },
+  {
+    "name": "RR Sport Mecánica integral",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 4400, Hurlingham",
+    "phone": "011 4093-3315",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–13:00, 14:00–18:00 | martes: 8:00–13:00, 14:00–18:00 | miércoles: 8:00–13:00, 14:00–18:00 | jueves: 8:00–13:00, 14:00–18:00 | viernes: 8:00–13:00, 14:00–18:00 | sábado: 8:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.587089,
+    "longitude": -58.638485
+  },
+  {
+    "name": "Taller Ng y gomeria",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 4480, Hurlingham",
+    "phone": "011 3218-2616",
+    "whatsapp": "5491132182616",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–20:00 | jueves: 8:00–20:00 | viernes: 8:00–20:00 | sábado: 8:00–17:00 | domingo: 9:00–13:00",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.58652,
+    "longitude": -58.638731
+  },
+  {
+    "name": "Taller Roca",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Tte. Gral. Julio Argentino Roca 1825, Hurlingham",
+    "phone": "011 5618-4938",
+    "whatsapp": "5491156184938",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.581765,
+    "longitude": -58.637249
+  },
+  {
+    "name": "ROCA ALINEACIÓN",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Tte. Gral. Julio Argentino Roca 1977, Hurlingham",
+    "phone": "011 4662-7954",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–12:00, 14:00–18:00 | martes: 8:00–12:00, 14:00–18:00 | miércoles: 8:00–12:00, 14:00–18:00 | jueves: 8:00–12:00, 14:00–18:00 | viernes: 8:00–12:00, 14:00–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.580459,
+    "longitude": -58.639002
+  },
+  {
+    "name": "GPS Taller - Auto Centro",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Tte. Gral. Julio Argentino Roca 2073, Hurlingham",
+    "phone": "011 5434-7366",
+    "whatsapp": "5491154347366",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–13:00, 14:30–18:00 | martes: 8:00–13:00, 14:30–18:00 | miércoles: 8:00–13:00, 14:30–18:00 | jueves: 8:00–13:00, 14:30–18:00 | viernes: 8:00–13:00, 14:30–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.579451,
+    "longitude": -58.640369
+  },
+  {
+    "name": "Taller Integral \"RBV\"",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Londres 1662, Hurlingham",
+    "phone": "011 6249-0103",
+    "whatsapp": "5491162490103",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.585741,
+    "longitude": -58.63751
+  },
+  {
+    "name": "JAL climatizacion y mecanica",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Crucero Gral. Belgrano 821, Hurlingham",
+    "phone": "011 6206-2590",
+    "whatsapp": "5491162062590",
+    "instagram": "jal_climatizacion",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:30 | martes: 8:30–18:30 | miércoles: 8:30–18:30 | jueves: 8:30–18:30 | viernes: 8:30–18:30 | sábado: 8:30–14:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.587896,
+    "longitude": -58.628495
+  },
+  {
+    "name": "For Export Motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Tte. Gral. Julio Argentino Roca 1280, Hurlingham",
+    "phone": "011 2776-0764",
+    "whatsapp": "5491127760764",
+    "instagram": "",
+    "website_url": "https://forexportmotos.com/",
+    "hours_text": "lunes: 9:30–19:00 | martes: 9:30–19:00 | miércoles: 9:30–19:00 | jueves: 9:30–19:00 | viernes: 9:30–19:00 | sábado: 9:30–14:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.588711,
+    "longitude": -58.628877
+  },
+  {
+    "name": "Taller de motos MS",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Toribio de Luzuriaga 567, Hurlingham",
+    "phone": "011 5018-5752",
+    "whatsapp": "5491150185752",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–13:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.592812,
+    "longitude": -58.618769
+  },
+  {
+    "name": "Taller chiche",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Juan José Borda 853, W. C. Morris",
+    "phone": "011 3401-3402",
+    "whatsapp": "5491134013402",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.5758,
+    "longitude": -58.644509
+  },
+  {
+    "name": "GPS Taller - Mecánica Wendler",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Gral. Levalle 1851, W. C. Morris",
+    "phone": "011 4662-1149",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–12:00, 14:30–19:00 | martes: 8:30–12:00, 14:30–19:00 | miércoles: 8:30–12:00, 14:30–19:00 | jueves: 8:30–12:00, 14:30–19:00 | viernes: 8:30–12:00, 14:30–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.576975,
+    "longitude": -58.658186
+  },
+  {
+    "name": "Tecnimotors",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Tte. Gral. Julio Argentino Roca 2355, W. C. Morris",
+    "phone": "011 2080-6422",
+    "whatsapp": "5491120806422",
+    "instagram": "",
+    "website_url": "https://tecnimotors.com.ar/",
+    "hours_text": "lunes: 7:00–16:45 | martes: 7:00–16:45 | miércoles: 7:00–16:45 | jueves: 7:00–16:45 | viernes: 7:00–16:45 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.576639,
+    "longitude": -58.6439
+  },
+  {
+    "name": "Taller Mecánico K.S Motos",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Francisco, W. C. Morris",
+    "phone": "011 5731-7702",
+    "whatsapp": "5491157317702",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:30–20:30 | martes: 9:30–20:30 | miércoles: 9:30–20:30 | jueves: 9:30–20:30 | viernes: 9:30–21:00 | sábado: 9:30–16:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.57349,
+    "longitude": -58.646221
+  },
+  {
+    "name": "Mecanica FG",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Jorge Daniel Thevenin 2643, Hurlingham",
+    "phone": "011 5630-1487",
+    "whatsapp": "5491156301487",
+    "instagram": "mecanica.fg.94",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Taller Mecánico",
+      "Automotor"
+    ],
+    "latitude": -34.570068,
+    "longitude": -58.639366
+  },
+  {
+    "name": "Gomería La Plaza",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "J. Batlle y Ordoñez 111, Villa Tesei",
+    "phone": "011 3615-5066",
+    "whatsapp": "5491136155066",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.630881,
+    "longitude": -58.630358
+  },
+  {
+    "name": "Centro Integral neumáticos s.a.",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gaona 5245, Villa Tesei",
+    "phone": "011 4459-7969",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–17:00 | martes: 8:00–18:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–12:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.631763,
+    "longitude": -58.635067
+  },
+  {
+    "name": "Gomería león de juda",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Álvarez Prado 3781, Villa Tesei",
+    "phone": "011 5047-6547",
+    "whatsapp": "5491150476547",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–20:00 | martes: 8:00–20:00 | miércoles: 8:00–24:00 | jueves: 0:00–20:00 | viernes: 8:00–20:00 | sábado: 8:00–12:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.615491,
+    "longitude": -58.645668
+  },
+  {
+    "name": "Gomeria La 15",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Pedro Martínez 131, Villa Tesei",
+    "phone": "011 5240-6905",
+    "whatsapp": "5491152406905",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 7:00–20:00 | martes: 7:00–20:00 | miércoles: 7:00–20:00 | jueves: 7:00–20:00 | viernes: 7:00–20:00 | sábado: 7:30–4:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.616472,
+    "longitude": -58.633252
+  },
+  {
+    "name": "Gomeria El Peludo",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Félix Frías, Hurlingham",
+    "phone": "011 5847-0254",
+    "whatsapp": "5491158470254",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:30 | martes: 9:00–18:30 | miércoles: 9:00–18:30 | jueves: 9:00–18:30 | viernes: 9:00–18:30 | sábado: 9:00–18:30 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.603742,
+    "longitude": -58.638103
+  },
+  {
+    "name": "Alberto M Miranda",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Mascagni 2873, Hurlingham",
+    "phone": "011 4662-3154",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–7:30 | martes: 8:00–7:30 | miércoles: 8:00–7:30 | jueves: 8:00–7:30 | viernes: 8:00–7:30 | sábado: 8:00–2:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.600847,
+    "longitude": -58.647523
+  },
+  {
+    "name": "Neumaticos El Griego",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3802, Hurlingham",
+    "phone": "011 4662-0911",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–21:00 | martes: 8:00–21:00 | miércoles: 8:00–21:00 | jueves: 8:00–21:00 | viernes: 8:00–21:00 | sábado: 8:00–21:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.597646,
+    "longitude": -58.636034
+  },
+  {
+    "name": "Gomeria Esteban",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Ofelia Ojeda 2372, W. C. Morris",
+    "phone": "011 3082-3742",
+    "whatsapp": "5491130823742",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–20:30 | martes: 8:00–22:00 | miércoles: 9:00–17:00 | jueves: 8:00–22:00 | viernes: 8:00–22:00 | sábado: 10:00–22:00 | domingo: 10:00–24:00",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.579969,
+    "longitude": -58.663778
+  },
+  {
+    "name": "Gomería JJ",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "José Garibaldi 2320, W. C. Morris",
+    "phone": "011 3307-7802",
+    "whatsapp": "5491133077802",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Abierto 24 horas | martes: Abierto 24 horas | miércoles: Abierto 24 horas | jueves: Abierto 24 horas | viernes: Abierto 24 horas | sábado: Abierto 24 horas | domingo: Abierto 24 horas",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Gomería",
+      "Neumáticos",
+      "Automotor"
+    ],
+    "latitude": -34.58052,
+    "longitude": -58.647289
+  },
+  {
+    "name": "Lavadero \"Elias\"",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "El Rancho 861, Villa Tesei",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "eliiasdetail",
+    "website_url": "",
+    "hours_text": "lunes: 10:30–19:30 | martes: 10:30–19:30 | miércoles: 10:30–19:30 | jueves: 10:30–19:30 | viernes: 10:30–19:30 | sábado: 10:30–19:30 | domingo: 10:30–19:30",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.624446,
+    "longitude": -58.658946
+  },
+  {
+    "name": "Lavadero (elprimo detailing)",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juana Azurduy 33, Villa Tesei",
+    "phone": "011 2691-0891",
+    "whatsapp": "5491126910891",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 10:00–20:00 | martes: 10:00–20:00 | miércoles: 10:00–20:00 | jueves: 10:00–20:00 | viernes: 10:00–20:00 | sábado: 10:00–20:00 | domingo: 10:00–20:00",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.617537,
+    "longitude": -58.634503
+  },
+  {
+    "name": "Los Amigos lavadero artesanal",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Colombo 116, Villa Tesei",
+    "phone": "011 3489-7001",
+    "whatsapp": "5491134897001",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Cerrado | martes: 9:30–17:00 | miércoles: 9:30–17:00 | jueves: 9:30–17:00 | viernes: 9:30–17:00 | sábado: 9:30–17:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.617107,
+    "longitude": -58.630247
+  },
+  {
+    "name": "Lava Autos Artesanal Claxon",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Eduardo Bradley 50, Villa Tesei",
+    "phone": "011 6760-4378",
+    "whatsapp": "5491167604378",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.624581,
+    "longitude": -58.631638
+  },
+  {
+    "name": "Glasgow Estética Vehicular",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Juana Azurduy 36, Villa Tesei",
+    "phone": "011 5751-4922",
+    "whatsapp": "5491157514922",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.617926,
+    "longitude": -58.63441
+  },
+  {
+    "name": "West Detail",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Reyes Catolicos 398, Villa Tesei",
+    "phone": "011 15-3756-7589",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "https://westdetail.com.ar/",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 10:00–16:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.631787,
+    "longitude": -58.628159
+  },
+  {
+    "name": "Lava Autos PARADOR TESEI",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Pedro Díaz 1500, Hurlingham",
+    "phone": "011 6985-2489",
+    "whatsapp": "5491169852489",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: 8:30–18:00 | domingo: 9:00–14:00",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.603992,
+    "longitude": -58.649287
+  },
+  {
+    "name": "Lava Autos Tesei",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Gral. Pedro Díaz 820, Villa Tesei",
+    "phone": "011 5875-4164",
+    "whatsapp": "5491158754164",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:30–18:00 | martes: 8:30–18:00 | miércoles: 8:30–18:00 | jueves: 8:30–18:00 | viernes: 8:30–18:00 | sábado: 8:30–18:00 | domingo: 8:30–18:00",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.609781,
+    "longitude": -58.642065
+  },
+  {
+    "name": "Quintela Car Detail",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "villa-tesei",
+    "address": "Av. Gdor. Vergara 2891, Villa Tesei",
+    "phone": "011 5696-3637",
+    "whatsapp": "5491156963637",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–12:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Villa Tesei.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.608782,
+    "longitude": -58.634647
+  },
+  {
+    "name": "Lave-Cars Hurlingham",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "José de Minoguye 3592, W. C. Morris",
+    "phone": "011 3319-8989",
+    "whatsapp": "5491133198989",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 10:00–18:00 | martes: Cerrado | miércoles: 10:00–18:00 | jueves: Cerrado | viernes: 10:00–18:00 | sábado: 15:30–18:00 | domingo: 10:00–18:00",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.596368,
+    "longitude": -58.667395
+  },
+  {
+    "name": "Lavadero Caribe",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Av. Gdor. Vergara 3567, Hurlingham",
+    "phone": "011 6711-0465",
+    "whatsapp": "5491167110465",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 8:00–19:00 | domingo: 8:00–14:00",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.60014,
+    "longitude": -58.635521
+  },
+  {
+    "name": "SpaCars Hurlingham",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Tte. Gral. Julio Argentino Roca 944, Hurlingham",
+    "phone": "011 4662-0028",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 9:00–18:00 | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 9:00–18:00 | sábado: 9:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.591413,
+    "longitude": -58.625509
+  },
+  {
+    "name": "LAD HURLINGHAM",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Suboficial Filemon Garnica 1440, Hurlingham",
+    "phone": "011 3113-9285",
+    "whatsapp": "5491131139285",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–20:30 | martes: 8:00–20:30 | miércoles: 8:00–20:30 | jueves: 8:00–20:30 | viernes: 8:00–20:30 | sábado: 8:00–20:30 | domingo: 8:00–20:30",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.601126,
+    "longitude": -58.622415
+  },
+  {
+    "name": "Estética Vehicular El Detalle",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Jáchal 3437, W. C. Morris",
+    "phone": "011 3367-1297",
+    "whatsapp": "5491133671297",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "lunes: Cerrado | martes: 9:00–18:00 | miércoles: 9:00–18:00 | jueves: 9:00–18:00 | viernes: 8:30–18:00 | sábado: 8:30–17:00 | domingo: 9:00–18:00",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.58637,
+    "longitude": -58.664072
+  },
+  {
+    "name": "Lavadero el Chueci",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Eva Perón 3671, W. C. Morris",
+    "phone": "011 4188-5132",
+    "whatsapp": "",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.581122,
+    "longitude": -58.664637
+  },
+  {
+    "name": "Hurling Shine",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Albarinos 2371, Hurlingham",
+    "phone": "011 2358-9494",
+    "whatsapp": "5491123589494",
+    "instagram": "hurlingshine",
+    "website_url": "",
+    "hours_text": "lunes: 10:00–19:00 | martes: 10:00–19:00 | miércoles: 10:00–19:00 | jueves: 10:00–19:00 | viernes: 10:00–19:00 | sábado: Cerrado | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.586209,
+    "longitude": -58.647567
+  },
+  {
+    "name": "Lavando Ando",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Marqués de Avilés 2070, W. C. Morris",
+    "phone": "011 7045-0727",
+    "whatsapp": "5491170450727",
+    "instagram": "",
+    "website_url": "https://www.lavandoando.com.ar/",
+    "hours_text": "lunes: 9:00–19:00 | martes: 9:00–19:00 | miércoles: 9:00–19:00 | jueves: 9:00–19:00 | viernes: 9:00–19:00 | sábado: 9:00–19:00 | domingo: 9:00–19:00",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.587062,
+    "longitude": -58.650952
+  },
+  {
+    "name": "El Autito Rojo 2",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Arturo Jauretche 973, Hurlingham",
+    "phone": "011 3487-5045",
+    "whatsapp": "5491134875045",
+    "instagram": "",
+    "website_url": "",
+    "hours_text": "",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.588491,
+    "longitude": -58.631665
+  },
+  {
+    "name": "LAVA AUTOS FAVIWASH",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "morris",
+    "address": "Tte. Gral. Julio Argentino Roca 2695, W. C. Morris",
+    "phone": "011 15-5055-3544",
+    "whatsapp": "",
+    "instagram": "faviwash",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–19:00 | martes: 8:00–19:00 | miércoles: 8:00–19:00 | jueves: 8:00–19:00 | viernes: 8:00–19:00 | sábado: 8:00–19:00 | domingo: 8:00–15:00",
+    "description": "Automotor & Talleres en W. C. Morris.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.574933,
+    "longitude": -58.646052
+  },
+  {
+    "name": "Limpieza de tapizados (Jere Detail)",
+    "category_name": "Automotor & Talleres",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Cañada de Gómez 162, Hurlingham",
+    "phone": "011 6175-8030",
+    "whatsapp": "5491161758030",
+    "instagram": "jeredetail",
+    "website_url": "",
+    "hours_text": "lunes: 8:00–18:00 | martes: 8:00–17:00 | miércoles: 8:00–18:00 | jueves: 8:00–18:00 | viernes: 8:00–18:00 | sábado: 8:00–18:00 | domingo: Cerrado",
+    "description": "Automotor & Talleres en Hurlingham.",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "tags": [
+      "Lavadero",
+      "Automotor"
+    ],
+    "latitude": -34.576295,
+    "longitude": -58.632546
   }
 ]
