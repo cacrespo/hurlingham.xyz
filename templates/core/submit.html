@@ -69,7 +69,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
         
         <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
-          <input type="radio" name="submission_type" value="comercio" checked class="text-emerald-600 focus:ring-emerald-500">
+          <input type="radio" name="submission_type" value="comercio" {% if not prefill.tipo or prefill.tipo == 'comercio' %}checked{% endif %} class="text-emerald-600 focus:ring-emerald-500">
           <div>
             <div class="font-bold text-slate-900 dark:text-white">🛍️ Comercio</div>
             <div class="text-[11px] text-slate-500">Local o negocio a la calle</div>
@@ -109,10 +109,18 @@
         </label>
 
         <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50 dark:has-[:checked]:bg-emerald-950/30">
-          <input type="radio" name="submission_type" value="noticia" class="text-emerald-600 focus:ring-emerald-500">
+          <input type="radio" name="submission_type" value="noticia" {% if prefill.tipo == 'noticia' %}checked{% endif %} class="text-emerald-600 focus:ring-emerald-500">
           <div>
             <div class="font-bold text-slate-900 dark:text-white">📰 Noticia o Novedad</div>
             <div class="text-[11px] text-slate-500">Info o aviso comunitario</div>
+          </div>
+        </label>
+
+        <label class="relative flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-rose-500 dark:hover:border-rose-500 cursor-pointer transition has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/50 dark:has-[:checked]:bg-rose-950/30 sm:col-span-3">
+          <input type="radio" name="submission_type" value="correccion" {% if prefill.tipo == 'correccion' %}checked{% endif %} class="text-rose-600 focus:ring-rose-500">
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white">🛠️ Reportar dato incorrecto / cerró</div>
+            <div class="text-[11px] text-slate-500">Dirección corrida, teléfono viejo, horario distinto o comercio cerrado</div>
           </div>
         </label>
 
@@ -132,6 +140,7 @@
             type="text" 
             name="title" 
             id="title-input"
+            value="{{ prefill.titulo }}"
             required
             placeholder="Ej: Pizzería El Trébol / Ferretería San Juan"
             class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
@@ -261,6 +270,7 @@
             type="text" 
             name="address" 
             id="address-input"
+            value="{{ prefill.direccion }}"
             placeholder="Ej: Av. Jauretche 1024"
             class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
           >

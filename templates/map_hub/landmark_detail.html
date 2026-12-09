@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ landmark.name }} en {{ landmark.zone.name|default:"Hurlingham" }} | Hurlingham.xyz{% endblock %}
+{% block meta_description %}{{ landmark.name }} ({{ landmark.get_landmark_type_display }}) en {{ landmark.address }}. Ubicación exacta en el mapa interactivo de Partido de Hurlingham.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+  <!-- Breadcrumbs -->
+  <nav class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6">
+    <a href="{% url 'core:home' %}" class="hover:text-brand-600">Inicio</a>
+    <span>/</span>
+    <a href="{% url 'map_hub:view' %}" class="hover:text-brand-600">Mapa de Hurlingham</a>
+    <span>/</span>
+    <span class="text-slate-800 dark:text-slate-200 font-semibold">{{ landmark.name }}</span>
+  </nav>
+
+  <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-xs uppercase font-bold tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800">
+            {{ landmark.get_landmark_type_display }}
+          </span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            ✓ {{ landmark.get_verification_status_display }}
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          {{ landmark.name }}
+        </h1>
+
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 flex items-start gap-1.5">
+          <span>📍</span>
+          <span>{{ landmark.address }}{% if landmark.zone and landmark.zone.name not in landmark.address %} · {{ landmark.zone.name }}{% endif %}</span>
+        </p>
+
+        {% if landmark.year_established %}
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+          🏛️ Año de fundación / inauguración: <strong>{{ landmark.year_established }}</strong>
+        </p>
+        {% endif %}
+      </div>
+
+      <div class="flex flex-col gap-2 min-w-[200px]">
+        <a href="{% url 'map_hub:view' %}?landmark={{ landmark.id }}" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
+          <span>🗺️</span> Ver en el mapa
+        </a>
+        <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ landmark.name|urlencode }}&direccion={{ landmark.address|urlencode }}" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2.5 px-4 rounded-2xl flex items-center justify-center gap-1.5 transition">
+          <span>🛠️</span> Reportar dato incorrecto
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-7 pt-6 border-t border-slate-100 dark:border-slate-800">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Información y reseña</h2>
+      <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        {{ landmark.description }}
+      </p>
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>
+        Estado: <strong>{{ landmark.get_verification_status_display }}</strong>
+        {% if landmark.verified_at %} · Verificado el {{ landmark.verified_at|date:"d/m/Y" }}{% endif %}
+      </span>
+      <span>Partido de Hurlingham, Buenos Aires</span>
+    </div>
+  </article>
+
+  {% if related %}
+  <div class="mt-10">
+    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Otros lugares similares en Hurlingham</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for r in related %}
+      <a href="{% url 'landmark_detail' r.slug %}" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition block">
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">{{ r.name }}</h3>
+        <p class="text-xs text-slate-500 mt-1">📍 {{ r.address }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock content %}

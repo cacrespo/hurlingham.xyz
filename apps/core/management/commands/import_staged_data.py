@@ -8,7 +8,7 @@ solo cuando se quiera resincronizar registros ya existentes desde los JSON de st
 Uso:
     python manage.py import_staged_data --list
     python manage.py import_staged_data --dry-run
-    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|noticias]
+    python manage.py import_staged_data [--category=all|ubicaciones|comercios|deportes|automotor|farmacias|bien|noticias]
     python manage.py import_staged_data --category=automotor --update-existing
 """
 
@@ -53,7 +53,7 @@ class Command(BaseCommand):
             "--category",
             type=str,
             default="all",
-            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, noticias",
+            help="Filtrar por conjunto: all, ubicaciones, comercios, deportes, automotor, farmacias, bien, noticias",
         )
         parser.add_argument(
             "--staging-dir",
@@ -92,6 +92,7 @@ class Command(BaseCommand):
             "deportes": staging_dir / "canchas_deportes.json",
             "automotor": staging_dir / "automotor_talleres.json",
             "farmacias": staging_dir / "farmacias_salud.json",
+            "bien": staging_dir / "bien_de_hurlingham.json",
             "noticias": staging_dir / "noticias_locales.json",
         }
 
@@ -137,6 +138,14 @@ class Command(BaseCommand):
             "cafe": ("Café & Pastelería", "cafe-pasteleria", "coffee", "amber"),
             "deportes": ("Deportes & Canchas", "deportes-canchas", "trophy", "emerald"),
             "automotor": ("Automotor & Talleres", "automotor", "car", "amber"),
+            "hogar": ("Hogar, Deco & Bazar", "hogar-deco-bazar", "home", "teal"),
+            "indumentaria": ("Indumentaria & Accesorios", "indumentaria-accesorios", "shirt", "purple"),
+            "artesanias": ("Artesanías & Regalos", "artesanias-regalos", "gift", "pink"),
+            "infancias": ("Infancias & Juguetes", "infancias-juguetes", "smile", "sky"),
+            "belleza": ("Belleza & Bienestar", "belleza-bienestar", "sparkles", "rose"),
+            "servicios": ("Servicios & Oficios", "servicios-oficios", "wrench", "slate"),
+            "mascotas": ("Mascotas & Veterinarias", "mascotas-veterinarias", "paw-print", "emerald"),
+            "emprendimientos": ("Emprendimientos Locales", "emprendimientos-locales", "store", "amber"),
         }
 
         stats = {k: {"created": 0, "updated": 0, "skipped": 0} for k in staging_files}
@@ -144,6 +153,7 @@ class Command(BaseCommand):
         ctx = nullcontext() if dry_run else transaction.atomic()
         with ctx:
             category_objs = {}
+            category_by_name = {}
             if not dry_run:
                 for c_key, (c_name, c_slug, c_icon, c_badge) in cats.items():
                     obj, _ = Category.objects.get_or_create(
@@ -151,6 +161,7 @@ class Command(BaseCommand):
                         defaults={"name": c_name, "icon": c_icon, "badge_color": c_badge},
                     )
                     category_objs[c_key] = obj
+                    category_by_name[c_name] = obj
 
             # A. Ubicaciones Importantes -> Landmark
             if target_category in ("all", "ubicaciones") and staging_files["ubicaciones"].exists():
@@ -175,17 +186,20 @@ class Command(BaseCommand):
                                 "description": it.get("description", ""),
                                 "year_established": it.get("year_established"),
                                 "order": it.get("order", 50),
+                                "verification_status": it.get("verification_status", "team"),
+                                "verified_at": timezone.localdate(),
                             },
                             update_existing=update_existing,
                         )
                     stats["ubicaciones"][status] += 1
 
-            # B. Comercios, Deportes & Canchas, Automotor & Talleres, Salud & Farmacias -> Business
+            # B. Comercios, Deportes & Canchas, Automotor & Talleres, Salud & Farmacias, Bien de Hurlingham -> Business
             for biz_key, default_cat, default_cat_key in (
                 ("comercios", "Gastronomía & Bares", "gastronomia"),
                 ("deportes", "Deportes & Canchas", "deportes"),
                 ("automotor", "Automotor & Talleres", "automotor"),
                 ("farmacias", "Salud & Farmacias", "salud"),
+                ("bien", "Emprendimientos Locales", "emprendimientos"),
             ):
                 if target_category in ("all", biz_key) and staging_files[biz_key].exists():
                     with open(staging_files[biz_key], encoding="utf-8") as f:
@@ -198,16 +212,21 @@ class Command(BaseCommand):
                             exists = Business.objects.filter(name=name).exists()
                             status = ("updated" if update_existing else "skipped") if exists else "created"
                         else:
-                            cat_obj = (
-                                category_objs.get(default_cat_key)
-                                if cat_name == default_cat and default_cat_key in category_objs
-                                else None
-                            )
+                            cat_obj = category_by_name.get(cat_name)
+                            if cat_obj is None:
+                                cat_obj = (
+                                    category_objs.get(default_cat_key)
+                                    if cat_name == default_cat and default_cat_key in category_objs
+                                    else None
+                                )
+                            if cat_obj is None:
+                                cat_obj = Category.objects.filter(name=cat_name).first()
                             if cat_obj is None:
                                 cat_obj, _ = Category.objects.get_or_create(
-                                    name=cat_name,
-                                    defaults={"slug": slugify(cat_name), "icon": "store", "badge_color": "emerald"},
+                                    slug=slugify(cat_name),
+                                    defaults={"name": cat_name, "icon": "store", "badge_color": "emerald"},
                                 )
+                                category_by_name[cat_name] = cat_obj
                             defaults = {
                                 "entity_type": it.get("entity_type", "comercio"),
                                 "category": cat_obj,
@@ -223,6 +242,8 @@ class Command(BaseCommand):
                                 "has_delivery": bool(it.get("has_delivery", False)),
                                 "is_featured": bool(it.get("is_featured", False)),
                                 "is_verified": bool(it.get("is_verified", False)),
+                                "verification_status": it.get("verification_status", "team"),
+                                "verified_at": timezone.localdate(),
                                 "is_active": True,
                             }
                             if it.get("latitude") is not None and it.get("longitude") is not None:

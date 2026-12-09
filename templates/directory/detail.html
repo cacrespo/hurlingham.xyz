@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}{{ business.name }} | Comercio en {{ business.zone.name }} - Hurlingham.xyz{% endblock %}
+{% block title %}{{ business.name }} | Comercio en {{ business.zone.name|default:"Hurlingham" }} - Hurlingham.xyz{% endblock %}
+{% block meta_description %}{{ business.name }} en {{ business.address }}. {{ business.description|truncatechars:140 }}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock extra_head %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -22,11 +27,15 @@
           <span class="text-xs uppercase font-bold tracking-wider px-3 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800">
             {{ business.category.name }}
           </span>
-          {% if business.is_verified %}
-          <span class="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-            ✓ Verificado
+          {% if is_on_duty_today %}
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            De turno hoy
           </span>
           {% endif %}
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1">
+            ✓ {{ business.get_verification_status_display }}
+          </span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {{ business.name }}
@@ -67,6 +76,9 @@
           <span>🌐</span> Sitio Web Oficial
         </a>
         {% endif %}
+        <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>🛠️</span> Reportar dato incorrecto / cerró
+        </a>
       </div>
     </div>
 
@@ -90,6 +102,16 @@
           {% if business.has_delivery %}🛵 Sí, cuenta con delivery en la zona{% else %}Solo atención en el local{% endif %}
         </span>
       </div>
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>
+        Estado: <strong>{{ business.get_verification_status_display }}</strong>
+        {% if business.verified_at %} · Verificado el {{ business.verified_at|date:"d/m/Y" }}{% else %} · Actualizado el {{ business.updated_at|date:"d/m/Y" }}{% endif %}
+      </span>
+      <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-emerald-700 dark:text-emerald-400 hover:underline font-semibold">
+        ¿Cerró o cambió algún dato? Avisanos →
+      </a>
     </div>
 
   </div>

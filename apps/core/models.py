@@ -14,6 +14,7 @@ class CommunitySubmission(models.Model):
         ("grupo", "♟️ Grupo o Movida Vecinal"),
         ("evento", "📅 Evento / Agenda"),
         ("noticia", "📰 Noticia o Novedad"),
+        ("correccion", "🛠️ Reportar dato incorrecto / cerró"),
     ]
 
     STATUS_CHOICES = [

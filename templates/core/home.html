@@ -113,12 +113,20 @@
     </button>
   </div>
 
-  <!-- Neighborhood Exploration Chips -->
+  <!-- Neighborhood Exploration Chips + Farmacias de turno -->
   <div class="mt-6 sm:mt-7 text-xs text-slate-500 dark:text-slate-400 text-center flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap px-2">
     <span class="w-full sm:w-auto mb-1 sm:mb-0">Explorá por localidad:</span>
     <a href="{% url 'core:search' %}?zona=hurlingham" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">Hurlingham</a>
     <a href="{% url 'core:search' %}?zona=tesei" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">Villa Tesei</a>
     <a href="{% url 'core:search' %}?zona=morris" class="font-medium text-emerald-700 dark:text-emerald-400 hover:underline px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700">W. C. Morris</a>
+  </div>
+
+  <div class="mt-4 flex justify-center px-2">
+    <a href="{% url 'pharmacy_duty' %}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>💊 Farmacias de turno hoy en Hurlingham</span>
+      <span class="opacity-70">→</span>
+    </a>
   </div>
 
   <!-- Hidden container with featured businesses so tests and screen readers find them -->

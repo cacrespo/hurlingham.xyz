@@ -374,4 +374,139 @@ def test_prod_settings_rejects_missing_or_insecure_secret_key():
         assert "ImproperlyConfigured" in res.stderr
 
 
+@pytest.mark.django_db
+def test_business_whatsapp_fallback_and_phone_tel_url(sample_data):
+    # Mobile phone without explicit whatsapp auto-generates wa.me/54911...
+    mob = Business.objects.create(
+        name="Taller Móvil Test",
+        category=sample_data["category"],
+        zone=sample_data["zone"],
+        address="Av. Roca 1200",
+        phone="11 5555-4321",
+        whatsapp="",
+    )
+    assert mob.whatsapp_url is not None
+    assert "https://wa.me/5491155554321" in mob.whatsapp_url
+    assert mob.phone_tel_url == "tel:+5491155554321"
+
+    # Landline phone does NOT fake WhatsApp, but exposes clickable tel: URI
+    land = Business.objects.create(
+        name="Farmacia Fijo Test",
+        category=sample_data["category"],
+        zone=sample_data["zone"],
+        address="Av. Vergara 1500",
+        phone="011 4665-1234",
+        whatsapp="",
+    )
+    assert land.whatsapp_url is None
+    assert land.phone_tel_url == "tel:+541146651234"
+
+
+@pytest.mark.django_db
+def test_pharmacy_duty_sync_and_view(client, sample_data):
+    from apps.directory.models import Category, PharmacyDuty
+    from apps.directory.pharmacy_duty import current_duty_date, sync_colfarma_duty
+
+    salud_cat = Category.objects.create(name="Salud & Farmacias", slug="salud", icon="heart-pulse")
+    ph = Business.objects.create(
+        name="Farmacia Abaurrea",
+        category=salud_cat,
+        zone=sample_data["zone"],
+        address="Av. Arturo Jauretche 1361/65, Hurlingham",
+        phone="011 4665-7488",
+        latitude=Decimal("-34.591122"),
+        longitude=Decimal("-58.634536"),
+    )
+    mock_html = """
+    <dl>
+      <dt>HURLINGHAM</dt>
+      <dd>
+        <div>
+          <a href="https://goo.gl/maps/test">Ver mapa</a>
+          <h4>ABAURREA</h4>
+          <p>Jauretche 1361/65</p>
+          <p>46657488</p>
+          <p>No posee (WhatsApp)</p>
+        </div>
+      </dd>
+      <dt>MORON</dt>
+      <dd><div><a href="#">Ver mapa</a><h4>OTRA DE MORON</h4><p>Rivadavia 100</p></div></dd>
+    </dl>
+    """
+    res = sync_colfarma_duty(duty_date=current_duty_date(), html=mock_html)
+    assert res["total"] == 1
+    assert res["matched"] == 1
+    assert PharmacyDuty.objects.filter(business=ph).exists()
+
+    # Dedicated SEO view /farmacias-de-turno/
+    resp = client.get(reverse("pharmacy_duty"))
+    assert resp.status_code == 200
+    html = resp.content.decode("utf-8")
+    assert "Farmacia Abaurrea" in html
+    assert "OTRA DE MORON" not in html
+    assert "application/ld+json" in html
+
+    # Map API includes on_duty_today=True
+    api_resp = client.get(reverse("map_hub:data_api"))
+    biz_rows = {b["name"]: b for b in api_resp.json()["businesses"]}
+    assert biz_rows["Farmacia Abaurrea"]["on_duty_today"] is True
+
+    # Search boosts and shows duty banner
+    s_resp = client.get(reverse("core:search") + "?q=farmacia+de+turno")
+    s_html = s_resp.content.decode("utf-8")
+    assert "Farmacia Abaurrea" in s_html
+    assert "De turno hoy" in s_html
+
+
+@pytest.mark.django_db
+def test_seo_sitemap_robots_landings_and_trust(client, sample_data):
+    # 1. robots.txt & sitemap.xml
+    robots = client.get(reverse("robots_txt"))
+    assert robots.status_code == 200
+    assert "Sitemap:" in robots.content.decode("utf-8")
+
+    sm = client.get("/sitemap.xml")
+    assert sm.status_code == 200
+    sm_xml = sm.content.decode("utf-8")
+    assert "/farmacias-de-turno/" in sm_xml
+    assert f"/guia/{sample_data['business'].slug}/" in sm_xml
+    assert f"/lugares/{sample_data['landmark'].slug}/" in sm_xml
+
+    # 2. Indexable landmark detail page (/lugares/<slug>/) with JSON-LD & report link
+    lm_resp = client.get(reverse("landmark_detail", kwargs={"slug": sample_data["landmark"].slug}))
+    assert lm_resp.status_code == 200
+    lm_html = lm_resp.content.decode("utf-8")
+    assert "Hurlingham Club" in lm_html
+    assert "CivicStructure" in lm_html
+    assert "tipo=correccion" in lm_html
+
+    # 3. Category + Zone SEO landing (/guia/rubro/<cat>/<zone>/)
+    land_resp = client.get(
+        reverse(
+            "directory:landing",
+            kwargs={"category_slug": sample_data["category"].slug, "zone_slug": sample_data["zone"].slug},
+        )
+    )
+    assert land_resp.status_code == 200
+    land_html = land_resp.content.decode("utf-8")
+    assert "Café &amp; Pastelería en Hurlingham" in land_html or "Café & Pastelería en Hurlingham" in land_html
+    assert "ItemList" in land_html
+
+    # 4. Business detail has LocalBusiness JSON-LD & prefilled report link
+    biz_resp = client.get(reverse("directory:detail", kwargs={"slug": sample_data["business"].slug}))
+    assert biz_resp.status_code == 200
+    biz_html = biz_resp.content.decode("utf-8")
+    assert "LocalBusiness" in biz_html
+    assert "tipo=correccion" in biz_html
+
+    # 5. /sumar/ prefills correccion from GET params
+    rep_resp = client.get(reverse("core:submit") + "?tipo=correccion&titulo=Prueba+Error&direccion=Roca+100")
+    assert rep_resp.status_code == 200
+    rep_html = rep_resp.content.decode("utf-8")
+    assert 'value="Prueba Error"' in rep_html
+    assert 'value="Roca 100"' in rep_html
+
+
+
+
 

@@ -27,9 +27,22 @@ class Landmark(models.Model):
     latitude = models.DecimalField("Latitud", max_digits=9, decimal_places=6)
     longitude = models.DecimalField("Longitud", max_digits=9, decimal_places=6)
     description = models.TextField("Historia / Reseña")
+    VERIFICATION_STATUS_CHOICES = [
+        ("auto", "Recopilado de fuentes públicas"),
+        ("team", "Revisado por Hurlingham.xyz"),
+        ("owner", "Confirmado por la institución"),
+    ]
+
     year_established = models.PositiveIntegerField("Año de Fundación / Inauguración", null=True, blank=True)
     icon_name = models.CharField("Icono", max_length=40, default="landmark")
     order = models.PositiveIntegerField("Orden", default=0)
+    verification_status = models.CharField(
+        "Estado de verificación",
+        max_length=12,
+        choices=VERIFICATION_STATUS_CHOICES,
+        default="team",
+    )
+    verified_at = models.DateField("Última verificación", null=True, blank=True)
 
     class Meta:
         verbose_name = "Hito Emblemático"

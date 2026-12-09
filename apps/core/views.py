@@ -7,12 +7,13 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.core.validators import URLValidator
 from django.db.models import Q
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from apps.core.models import CommunitySubmission
 from apps.directory.models import Business, Category, CommunityGroup, Tag, Zone
+from apps.directory.pharmacy_duty import get_todays_duty_business_ids
 from apps.map_hub.models import Landmark, MapMessage
 from apps.news.models import ActivityEvent, NewsArticle
 
@@ -83,6 +84,8 @@ def search_view(request):
     results = []
     knowledge_panel = None
     selected_zone = None
+    duty_ids = get_todays_duty_business_ids()
+    show_pharmacy_duty_banner = False
     if zona_slug:
         selected_zone = Zone.objects.filter(
             Q(slug=zona_slug) | Q(locality=zona_slug)
@@ -91,6 +94,8 @@ def search_view(request):
     if query or zona_slug:
         norm_query = strip_accents(query) if query else ""
         norm_words = norm_query.split() if norm_query else []
+        is_duty_query = any(w in norm_query for w in ("turno", "farmacia", "remedio", "guardia"))
+        show_pharmacy_duty_banner = is_duty_query
 
         # 1. BUSCAR EN COMERCIOS, EMPRENDIMIENTOS Y PROFESIONALES (Business)
         if tipo in ("todos", "comercios"):
@@ -99,6 +104,7 @@ def search_view(request):
                 b_candidates = b_candidates.filter(Q(zone__slug=zona_slug) | Q(zone__locality=zona_slug))
 
             for b in b_candidates:
+                on_duty_today = b.id in duty_ids
                 if not norm_query:
                     match = True
                     score = 70 if b.is_featured else 60
@@ -145,6 +151,9 @@ def search_view(request):
 
                     if b.is_featured:
                         score += 10
+                    if on_duty_today and is_duty_query:
+                        match = True
+                        score += 120
 
                 if match:
                     entity_labels = {
@@ -167,6 +176,9 @@ def search_view(request):
                         "address": b.address,
                         "zone": b.zone.name if b.zone else "Hurlingham",
                         "hours": b.hours_text,
+                        "phone": b.phone,
+                        "phone_tel_url": b.phone_tel_url,
+                        "on_duty_today": on_duty_today,
                         "whatsapp_url": b.whatsapp_url,
                         "subsite_url": b.subsite_url or b.website_url,
                         "map_url": f"{reverse('map_hub:view')}?business={b.id}" if b.latitude and b.longitude else "",
@@ -428,6 +440,7 @@ def search_view(request):
         "selected_zone": selected_zone,
         "results": page_obj,
         "total_results": len(results),
+        "show_pharmacy_duty_banner": show_pharmacy_duty_banner,
         "elapsed_seconds": elapsed,
         "knowledge_panel": knowledge_panel,
         "query_string": query_string,
@@ -648,10 +661,29 @@ def submission_view(request):
             )
             success = True
 
+    prefill = {
+        "tipo": request.GET.get("tipo", "").strip() if request.GET.get("tipo", "").strip() in valid_types else "comercio",
+        "titulo": request.GET.get("titulo", "").strip()[:180],
+        "direccion": request.GET.get("direccion", "").strip()[:200],
+    }
+
     context = {
         "zones": zones,
         "categories": categories,
         "success": success,
         "form_error": form_error,
+        "prefill": prefill,
     }
     return render(request, "core/submit.html", context)
+
+
+def robots_txt_view(request):
+    """robots.txt limpio apuntando al sitemap dinámico de Hurlingham.xyz."""
+    sitemap_url = request.build_absolute_uri("/sitemap.xml")
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        f"Sitemap: {sitemap_url}",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")

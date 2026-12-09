@@ -101,9 +101,22 @@ class Business(models.Model):
     hours_text = models.CharField("Horarios de Atención", max_length=150, blank=True, help_text="Ej: Mar a Sáb 9 a 20 hs / Dom 10 a 14 hs")
     has_delivery = models.BooleanField("¿Tiene Delivery?", default=False)
     
-    # Monetización / Destacados
+    # Monetización / Destacados / Confianza
+    VERIFICATION_STATUS_CHOICES = [
+        ("auto", "Recopilado de fuentes públicas"),
+        ("team", "Revisado por Hurlingham.xyz"),
+        ("owner", "Confirmado por el titular"),
+    ]
+
     is_featured = models.BooleanField("¿Comercio Destacado?", default=False, help_text="Aparece con pin especial y en la portada")
     is_verified = models.BooleanField("¿Comercio Verificado?", default=False)
+    verification_status = models.CharField(
+        "Estado de verificación",
+        max_length=12,
+        choices=VERIFICATION_STATUS_CHOICES,
+        default="team",
+    )
+    verified_at = models.DateField("Última verificación", null=True, blank=True)
     is_active = models.BooleanField("Activo / Visible", default=True)
     
     created_at = models.DateTimeField("Fecha de creación", auto_now_add=True)
@@ -122,16 +135,68 @@ class Business(models.Model):
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
+    @staticmethod
+    def _extract_mobile_whatsapp(raw: str) -> str | None:
+        """Normaliza un celular argentino (11/15/54911) a formato wa.me (54911XXXXXXXX)."""
+        if not raw:
+            return None
+        import re
+
+        for part in re.split(r"[/,;]", raw):
+            digits = "".join(ch for ch in part if ch.isdigit())
+            if len(digits) == 13 and digits.startswith("54911"):
+                return digits
+            if len(digits) == 12 and digits.startswith("5411"):
+                return f"549{digits[2:]}"
+            if len(digits) == 11 and digits.startswith("011"):
+                # 011 + 8 dígitos es fijo en AMBA salvo que sea celular; evitamos falsos positivos
+                continue
+            if len(digits) == 10 and digits.startswith("11"):
+                return f"549{digits}"
+            if len(digits) == 10 and digits.startswith("15"):
+                return f"54911{digits[2:]}"
+        return None
+
     @property
     def whatsapp_url(self):
-        """Builds a formatted WhatsApp click-to-chat URL."""
-        if not self.whatsapp:
+        """Builds a formatted WhatsApp click-to-chat URL (uses whatsapp or mobile phone fallback)."""
+        clean_num = None
+        if self.whatsapp:
+            digits = "".join(filter(str.isdigit, self.whatsapp))
+            if len(digits) == 10 and digits.startswith("11"):
+                clean_num = f"549{digits}"
+            elif len(digits) == 10 and digits.startswith("15"):
+                clean_num = f"54911{digits[2:]}"
+            elif digits:
+                clean_num = digits
+        if not clean_num and self.phone:
+            clean_num = self._extract_mobile_whatsapp(self.phone)
+        if not clean_num:
             return None
-        clean_num = "".join(filter(str.isdigit, self.whatsapp))
         msg = f"¡Hola {self.name}! Te escribo desde el directorio de Hurlingham.xyz."
         import urllib.parse
+
         encoded_msg = urllib.parse.quote(msg)
         return f"https://wa.me/{clean_num}?text={encoded_msg}"
+
+    @property
+    def phone_tel_url(self):
+        """Builds a clickable tel: URI from the first phone number."""
+        if not self.phone:
+            return None
+        import re
+
+        first = re.split(r"[/,;]", self.phone)[0].strip()
+        digits = "".join(ch for ch in first if ch.isdigit())
+        if not digits:
+            return None
+        if len(digits) == 8:
+            return f"tel:+5411{digits}"
+        if len(digits) == 11 and digits.startswith("011"):
+            return f"tel:+54{digits[1:]}"
+        if len(digits) == 10 and digits.startswith("11"):
+            return f"tel:+549{digits}"
+        return f"tel:{digits}"
 
 
 class CommunityGroup(models.Model):
@@ -192,3 +257,99 @@ class CommunityGroup(models.Model):
         import urllib.parse
         encoded_msg = urllib.parse.quote(msg)
         return f"https://wa.me/{clean_num}?text={encoded_msg}"
+
+
+class PharmacyDuty(models.Model):
+    """Registro diario de farmacias de turno en Partido de Hurlingham (fuente oficial Colfarma Morón)."""
+
+    duty_date = models.DateField("Fecha de turno", db_index=True)
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="pharmacy_duties",
+        verbose_name="Farmacia vinculada",
+    )
+    zone = models.ForeignKey(
+        Zone,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="pharmacy_duties",
+        verbose_name="Localidad",
+    )
+    raw_name = models.CharField("Nombre (Colfarma)", max_length=160)
+    raw_address = models.CharField("Dirección (Colfarma)", max_length=220, blank=True)
+    raw_phone = models.CharField("Teléfono", max_length=80, blank=True)
+    raw_whatsapp = models.CharField("WhatsApp", max_length=40, blank=True)
+    source_url = models.URLField(
+        "Fuente oficial",
+        default="https://www.colfarmamoron.org.ar/FarmaciaSearch.aspx?a=2&l=0&t=1",
+    )
+    synced_at = models.DateTimeField("Última sincronización", auto_now=True)
+
+    class Meta:
+        verbose_name = "Farmacia de Turno"
+        verbose_name_plural = "Farmacias de Turno"
+        ordering = ["-duty_date", "zone__name", "raw_name"]
+        constraints = [
+            models.UniqueConstraint(fields=["duty_date", "raw_name"], name="unique_pharmacy_duty_per_day"),
+        ]
+
+    def __str__(self):
+        label = self.business.name if self.business else self.raw_name
+        return f"{self.duty_date} · {label}"
+
+    @property
+    def display_name(self) -> str:
+        return self.business.name if self.business else f"Farmacia {self.raw_name.title()}"
+
+    @property
+    def display_address(self) -> str:
+        if self.business and self.business.address:
+            return self.business.address
+        return self.raw_address
+
+    @property
+    def display_phone(self) -> str:
+        if self.business and self.business.phone:
+            return self.business.phone
+        return self.raw_phone
+
+    @property
+    def display_zone(self):
+        return (self.business.zone if self.business and self.business.zone else self.zone)
+
+    @property
+    def whatsapp_url(self) -> str | None:
+        if self.business and self.business.whatsapp_url:
+            return self.business.whatsapp_url
+        clean = Business._extract_mobile_whatsapp(self.raw_whatsapp or self.raw_phone)
+        if not clean:
+            return None
+        import urllib.parse
+
+        msg = f"¡Hola {self.display_name}! Te consulto por el turno de hoy desde Hurlingham.xyz."
+        return f"https://wa.me/{clean}?text={urllib.parse.quote(msg)}"
+
+    @property
+    def phone_tel_url(self) -> str | None:
+        if self.business and self.business.phone_tel_url:
+            return self.business.phone_tel_url
+        raw = self.raw_phone
+        if not raw:
+            return None
+        import re
+
+        first = re.split(r"[/,;]", raw)[0].strip()
+        digits = "".join(ch for ch in first if ch.isdigit())
+        if not digits:
+            return None
+        if len(digits) == 8:
+            return f"tel:+5411{digits}"
+        if len(digits) == 11 and digits.startswith("011"):
+            return f"tel:+54{digits[1:]}"
+        if len(digits) == 10 and digits.startswith("11"):
+            return f"tel:+549{digits}"
+        return f"tel:{digits}"

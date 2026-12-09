@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Farmacias de Turno Hoy en Hurlingham ({{ duty_date|date:"d/m/Y" }}) | Hurlingham.xyz{% endblock %}
+{% block meta_description %}Consultá las farmacias de turno hoy en Hurlingham, Villa Tesei y W. C. Morris con dirección exacta, ubicación en el mapa, teléfono y WhatsApp directo. Fuente oficial Colegio de Farmacéuticos.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Turno vigente · {{ duty_date|date:"d/m/Y" }} (08:30 a 08:30 hs)</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        Farmacias de Turno en Hurlingham
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+        Hurlingham, Villa Tesei y W. C. Morris · Información oficial del Colegio de Farmacéuticos.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'map_hub:view' %}?turno=1" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        <span>🗺️</span> Ver en el mapa
+      </a>
+      <a href="{% url 'directory:list' %}?categoria=salud" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold transition">
+        <span>🏥</span> Todas las farmacias ({{ total_pharmacies }})
+      </a>
+    </div>
+  </div>
+
+  <!-- Filtros por localidad canónica -->
+  <div class="flex flex-wrap items-center gap-2 mb-6 text-xs font-semibold">
+    <a href="{% url 'pharmacy_duty' %}" class="px-3 py-1.5 rounded-full border transition {% if not selected_zone %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      Todo el partido ({{ all_duties_count }})
+    </a>
+    <a href="{% url 'pharmacy_duty' %}?zona=hurlingham" class="px-3 py-1.5 rounded-full border transition {% if selected_zone == 'hurlingham' %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      Hurlingham
+    </a>
+    <a href="{% url 'pharmacy_duty' %}?zona=villa-tesei" class="px-3 py-1.5 rounded-full border transition {% if selected_zone == 'villa-tesei' %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      Villa Tesei
+    </a>
+    <a href="{% url 'pharmacy_duty' %}?zona=morris" class="px-3 py-1.5 rounded-full border transition {% if selected_zone == 'morris' %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      W. C. Morris
+    </a>
+  </div>
+
+  <!-- Listado de farmacias de turno -->
+  {% if duties %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for d in duties %}
+    <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-800/70 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            De turno hoy
+          </span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            {{ d.display_zone.name|default:"Hurlingham" }}
+          </span>
+        </div>
+
+        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+          {% if d.business %}
+            <a href="{% url 'directory:detail' d.business.slug %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+              {{ d.display_name }}
+            </a>
+          {% else %}
+            {{ d.display_name }}
+          {% endif %}
+        </h2>
+
+        {% if d.display_address %}
+        <p class="text-sm font-medium text-slate-700 dark:text-slate-200 mt-1.5 flex items-start gap-1.5">
+          <span class="flex-shrink-0">📍</span>
+          <span>{{ d.display_address }}</span>
+        </p>
+        {% endif %}
+
+        {% if d.display_phone %}
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          📞 {{ d.display_phone }}
+        </p>
+        {% endif %}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        {% if d.business and d.business.latitude and d.business.longitude %}
+        <a href="{% url 'map_hub:view' %}?business={{ d.business.id }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-800 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-bold transition">
+          <span>🗺️</span> Ver en el mapa
+        </a>
+        {% endif %}
+
+        {% if d.whatsapp_url %}
+        <a href="{{ d.whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+          <span>💬</span> WhatsApp
+        </a>
+        {% endif %}
+
+        {% if d.phone_tel_url %}
+        <a href="{{ d.phone_tel_url }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+          <span>📞</span> Llamar
+        </a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+    <div class="text-3xl mb-2">🏥</div>
+    <h2 class="text-base font-bold text-slate-900 dark:text-white">
+      {% if selected_zone %}
+        No hay farmacias de turno registradas en esta localidad para hoy
+      {% else %}
+        No pudimos obtener el turno de hoy en este momento
+      {% endif %}
+    </h2>
+    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-md mx-auto">
+      {% if selected_zone %}
+        Probá viendo <a href="{% url 'pharmacy_duty' %}" class="text-emerald-600 font-semibold hover:underline">todo el partido</a> para encontrar la farmacia de turno más cercana.
+      {% else %}
+        Podés consultar el padrón oficial directamente en <a href="{{ source_url }}" target="_blank" rel="noopener" class="text-emerald-600 font-semibold hover:underline">Colfarma Morón</a> o explorar las <a href="{% url 'directory:list' %}?categoria=salud" class="text-emerald-600 font-semibold hover:underline">{{ total_pharmacies }} farmacias del partido</a>.
+      {% endif %}
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- Nota informativa y fuente oficial -->
+  <div class="mt-8 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div>
+      <strong>Horario de turno en Pcia. de Buenos Aires:</strong> de 08:30 hs hasta las 08:30 hs del día siguiente.
+      Ante una urgencia, te recomendamos confirmar telefónicamente antes de acercarte.
+    </div>
+    <a href="{{ source_url }}" target="_blank" rel="noopener" class="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline flex-shrink-0">
+      Fuente: Colfarma Morón ↗
+    </a>
+  </div>
+
+</div>
+{% endblock content %}

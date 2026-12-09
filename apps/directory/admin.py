@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Business, Category, CommunityGroup, Tag, Zone
+from .models import Business, Category, CommunityGroup, PharmacyDuty, Tag, Zone
 
 
 @admin.register(Zone)
@@ -27,8 +27,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Business)
 class BusinessAdmin(admin.ModelAdmin):
-    list_display = ("name", "entity_type", "category", "zone", "whatsapp", "has_delivery", "is_featured", "is_verified", "is_active")
-    list_filter = ("entity_type", "is_featured", "is_verified", "is_active", "has_delivery", "category", "zone")
+    list_display = ("name", "entity_type", "category", "zone", "verification_status", "verified_at", "is_featured", "is_active")
+    list_filter = ("entity_type", "verification_status", "is_featured", "is_verified", "is_active", "has_delivery", "category", "zone")
     search_fields = ("name", "address", "description", "instagram", "tags__name")
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("tags",)
@@ -43,3 +43,11 @@ class CommunityGroupAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("tags",)
     list_editable = ("is_active", "is_featured")
+
+
+@admin.register(PharmacyDuty)
+class PharmacyDutyAdmin(admin.ModelAdmin):
+    list_display = ("duty_date", "display_name", "zone", "business", "synced_at")
+    list_filter = ("duty_date", "zone")
+    search_fields = ("raw_name", "raw_address", "business__name")
+    autocomplete_fields = ()

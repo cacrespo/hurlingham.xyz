@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} en {{ zone_title }} | Guía de Hurlingham.xyz{% endblock %}
+{% block meta_description %}Directorio verificado de {{ category.name }} en {{ zone_title }} (Partido de Hurlingham): {{ businesses|length }} opciones con dirección, mapa interactivo, teléfono y WhatsApp directo.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <!-- Breadcrumbs -->
+  <nav class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-5">
+    <a href="{% url 'core:home' %}" class="hover:text-brand-600">Inicio</a>
+    <span>/</span>
+    <a href="{% url 'directory:list' %}" class="hover:text-brand-600">Guía Comercial</a>
+    <span>/</span>
+    {% if selected_zone %}
+      <a href="{% url 'directory:landing_category' category.slug %}" class="hover:text-brand-600">{{ category.name }}</a>
+      <span>/</span>
+      <span class="text-slate-800 dark:text-slate-200 font-semibold">{{ selected_zone.name }}</span>
+    {% else %}
+      <span class="text-slate-800 dark:text-slate-200 font-semibold">{{ category.name }}</span>
+    {% endif %}
+  </nav>
+
+  <!-- Header SEO -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-2">
+        Índice Digital de Hurlingham
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        {{ category.name }} en {{ zone_title }}
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+        {{ businesses|length }} comercio{{ businesses|length|pluralize:"s" }} y servicio{{ businesses|length|pluralize:"s" }} verificado{{ businesses|length|pluralize:"s" }} en {{ zone_title }}.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {% if category.slug == 'salud' %}
+      <a href="{% url 'pharmacy_duty' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        <span>💊</span> Farmacias de turno hoy
+      </a>
+      {% endif %}
+      <a href="{% url 'map_hub:view' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold transition">
+        <span>🗺️</span> Ver mapa interactivo
+      </a>
+    </div>
+  </div>
+
+  <!-- Navegación limpia entre las 3 localidades canónicas -->
+  <div class="flex flex-wrap items-center gap-2 mb-6 text-xs font-semibold">
+    <a href="{% url 'directory:landing_category' category.slug %}" class="px-3 py-1.5 rounded-full border transition {% if not selected_zone %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      Todo el partido
+    </a>
+    {% for z in zones %}
+    <a href="{% url 'directory:landing' category.slug z.slug %}" class="px-3 py-1.5 rounded-full border transition {% if selected_zone and selected_zone.slug == z.slug %}bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 border-transparent{% else %}bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500{% endif %}">
+      {{ z.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Grilla de resultados -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for b in businesses %}
+    <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/60 transition flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+            {{ b.zone.name|default:"Hurlingham" }}
+          </span>
+          {% if b.id in duty_business_ids %}
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">🟢 De turno hoy</span>
+          {% endif %}
+        </div>
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+          <a href="{% url 'directory:detail' b.slug %}" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            {{ b.name }}
+          </a>
+        </h2>
+        {% if b.address %}
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">📍 {{ b.address }}</p>
+        {% endif %}
+        {% if b.description %}
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">{{ b.description }}</p>
+        {% endif %}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+        {% if b.latitude and b.longitude %}
+        <a href="{% url 'map_hub:view' %}?business={{ b.id }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-700 font-semibold transition">🗺️ Mapa</a>
+        {% endif %}
+        {% if b.whatsapp_url %}
+        <a href="{{ b.whatsapp_url }}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition">💬 WhatsApp</a>
+        {% endif %}
+        {% if b.phone_tel_url %}
+        <a href="{{ b.phone_tel_url }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition">📞 Llamar</a>
+        {% endif %}
+        <a href="{% url 'directory:detail' b.slug %}" class="ml-auto text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">Ficha →</a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="col-span-full p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
+      Todavía no hay comercios cargados en {{ category.name }} para {{ zone_title }}.
+      <a href="{% url 'core:submit' %}" class="text-emerald-600 font-semibold hover:underline">Sumá el tuyo gratis →</a>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock content %}

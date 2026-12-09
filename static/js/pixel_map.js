@@ -963,6 +963,9 @@ class HurlinghamSpatialMap {
         address: lm.address,
         description: lm.description,
         year: lm.year,
+        detailUrl: lm.detail_url || '',
+        verificationLabel: lm.verification_label || '',
+        verifiedAt: lm.verified_at || '',
         lat: lm.lat,
         lng: lm.lng,
         geohash: encodeGeohash(lm.lat, lm.lng, 8),
@@ -1011,6 +1014,9 @@ class HurlinghamSpatialMap {
         whatsappUrl: b.whatsapp_url,
         subsiteUrl: b.subsite_url,
         detailUrl: b.detail_url,
+        onDutyToday: Boolean(b.on_duty_today),
+        verificationLabel: b.verification_label || '',
+        verifiedAt: b.verified_at || '',
         lat: b.lat,
         lng: b.lng,
         geohash: encodeGeohash(b.lat, b.lng, 8),
@@ -1032,6 +1038,21 @@ class HurlinghamSpatialMap {
 
   applyInitialUrlFocus() {
     const params = new URLSearchParams(window.location.search);
+    const filtro = params.get('filtro');
+    const onlyTurno = params.get('turno') === '1';
+    if (onlyTurno) {
+      this.onlyOnDuty = true;
+      this.activeSubtype = 'salud';
+      this.syncSubtypeButtons();
+      this.renderSidebar();
+      if (this.leafletMap) this.syncLeafletMarkers();
+    } else if (filtro) {
+      this.activeSubtype = filtro;
+      this.syncSubtypeButtons();
+      this.renderSidebar();
+      if (this.leafletMap) this.syncLeafletMarkers();
+    }
+
     const lmId = params.get('landmark');
     const bizId = params.get('business');
     let targetId = null;
@@ -1057,7 +1078,11 @@ class HurlinghamSpatialMap {
   getFilteredItems() {
     const q = this.sidebarQuery.trim().toLowerCase();
     return this.items.filter((it) => {
-      // 1. Filtro de localidad (se combina con categoría y búsqueda)
+      // 1. Filtro de farmacias de turno hoy (cuando se entra por ?turno=1)
+      if (this.onlyOnDuty && !it.onDutyToday) {
+        return false;
+      }
+      // 2. Filtro de localidad (se combina con categoría y búsqueda)
       if (this.activeLocalitySlug && it.zoneSlug !== this.activeLocalitySlug) {
         return false;
       }
@@ -1369,6 +1394,7 @@ class HurlinghamSpatialMap {
             <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${iconEmoji} ${this.escapeHtml(it.name)}</span>
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex-shrink-0">${formatDistance(it.dist)}</span>
           </div>
+          ${it.onDutyToday ? '<div class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold">🟢 DE TURNO HOY</div>' : ''}
           <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium truncate">${this.escapeHtml(it.subtitle || '')}</div>
           <p class="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">${this.escapeHtml(it.description || '')}</p>
           ${it.address ? `<div class="text-[11px] font-medium text-slate-700 dark:text-slate-300 leading-snug">📍 ${this.escapeHtml(it.address)}</div>` : ''}
@@ -1923,6 +1949,7 @@ class HurlinghamSpatialMap {
     // Filtros unificados por categoría / tipo (combinables con localidad y búsqueda)
     document.querySelectorAll('[data-hx-subtype]').forEach((chip) => {
       chip.addEventListener('click', () => {
+        this.onlyOnDuty = false;
         this.activeSubtype = chip.getAttribute('data-hx-subtype');
         this.syncSubtypeButtons();
         this.renderSidebar();
@@ -2433,7 +2460,8 @@ class HurlinghamSpatialMap {
     const card = document.getElementById('pm-detail-card');
     if (!card) return;
     document.getElementById('pm-detail-title').textContent = item.name;
-    document.getElementById('pm-detail-sub').textContent = `${item.subtitle || ''} · #${item.geohash.slice(0, 7)}`;
+    document.getElementById('pm-detail-sub').textContent =
+      (item.onDutyToday ? '🟢 DE TURNO HOY · ' : '') + `${item.subtitle || ''} · #${item.geohash.slice(0, 7)}`;
 
     const addrEl = document.getElementById('pm-detail-address');
     if (addrEl) {
@@ -2461,6 +2489,9 @@ class HurlinghamSpatialMap {
     if (item.phone) parts.push(`📞 ${item.phone}`);
     if (item.hours) parts.push(`🕒 ${item.hours}`);
     if (item.year) parts.push(`🏛️ Fundado en ${item.year}`);
+    if (item.verificationLabel) {
+      parts.push(`✓ ${item.verificationLabel}${item.verifiedAt ? ` (${item.verifiedAt})` : ''}`);
+    }
     metaBox.textContent = parts.join('  ·  ');
     metaBox.classList.toggle('hidden', parts.length === 0);
 
@@ -2500,15 +2531,30 @@ class HurlinghamSpatialMap {
       a.textContent = 'Ver ficha →';
       actions.appendChild(a);
     }
-    if (typeof item.lat === 'number' && typeof item.lng === 'number') {
-      const gmaps = document.createElement('a');
-      gmaps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.lat},${item.lng}`)}`;
-      gmaps.target = '_blank';
-      gmaps.rel = 'noopener';
-      gmaps.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-xl sm:rounded-lg transition';
-      gmaps.textContent = '📍 Google Maps';
-      actions.appendChild(gmaps);
+    if (item.phone) {
+      const firstPhone = String(item.phone).split(/[/,;]/)[0].trim();
+      const digits = firstPhone.replace(/\D/g, '');
+      if (digits) {
+        const telHref =
+          digits.length === 8
+            ? `tel:+5411${digits}`
+            : digits.length === 11 && digits.startsWith('011')
+            ? `tel:+54${digits.slice(1)}`
+            : digits.length === 10 && digits.startsWith('11')
+            ? `tel:+549${digits}`
+            : `tel:${digits}`;
+        const call = document.createElement('a');
+        call.href = telHref;
+        call.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-semibold rounded-xl sm:rounded-lg transition';
+        call.textContent = `📞 ${firstPhone}`;
+        actions.appendChild(call);
+      }
     }
+    const report = document.createElement('a');
+    report.href = `/sumar/?tipo=correccion&titulo=${encodeURIComponent(item.name || '')}&direccion=${encodeURIComponent(item.address || '')}`;
+    report.className = 'inline-flex items-center gap-1 px-2.5 py-2 sm:py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 text-[11px] font-semibold transition ml-auto';
+    report.textContent = '🛠️ Reportar error';
+    actions.appendChild(report);
 
     // Actualizar URL con enlace compartible directo a este punto
     if (item.rawId && window.history && window.history.replaceState) {
