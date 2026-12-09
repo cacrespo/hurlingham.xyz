@@ -1,6 +1,5 @@
 import random
 import time
-import unicodedata
 from urllib.parse import urlencode
 
 from django.core.exceptions import ValidationError
@@ -12,6 +11,11 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from apps.core.models import CommunitySubmission
+from apps.core.search_utils import (
+    expand_search_terms,
+    score_business_for_query,
+    strip_accents,
+)
 from apps.directory.models import Business, Category, CommunityGroup, Tag, Zone
 from apps.directory.pharmacy_duty import get_todays_duty_business_ids
 from apps.map_hub.models import Landmark, MapMessage
@@ -30,16 +34,6 @@ LANDMARK_EMOJIS = {
     "transporte": "🚂",
     "cultural": "🎭",
 }
-
-
-def strip_accents(text):
-    """Normaliza texto eliminando acentos/diacríticos para búsquedas flexibles en español."""
-    if not text:
-        return ""
-    return "".join(
-        c for c in unicodedata.normalize("NFD", text.lower())
-        if unicodedata.category(c) != "Mn"
-    )
 
 
 def home_view(request):
@@ -92,8 +86,7 @@ def search_view(request):
         ).first()
 
     if query or zona_slug:
-        norm_query = strip_accents(query) if query else ""
-        norm_words = norm_query.split() if norm_query else []
+        norm_query, norm_words, expanded_roots = expand_search_terms(query) if query else ("", [], [])
         is_duty_query = any(w in norm_query for w in ("turno", "farmacia", "remedio", "guardia"))
         show_pharmacy_duty_banner = is_duty_query
 
@@ -105,55 +98,11 @@ def search_view(request):
 
             for b in b_candidates:
                 on_duty_today = b.id in duty_ids
-                if not norm_query:
+                score = score_business_for_query(b, norm_query, norm_words, expanded_roots)
+                match = score > 0
+                if on_duty_today and is_duty_query:
                     match = True
-                    score = 70 if b.is_featured else 60
-                else:
-                    b_norm_name = strip_accents(b.name)
-                    b_norm_desc = strip_accents(b.description)
-                    b_norm_addr = strip_accents(b.address)
-                    b_norm_cat = strip_accents(b.category.name if b.category else "")
-                    b_norm_tags = [strip_accents(t.name) for t in b.tags.all()]
-
-                    # Evaluar coincidencia
-                    match = False
-                    score = 0
-
-                    if norm_query in b_norm_name:
-                        match = True
-                        score += 80 if norm_query == b_norm_name else 50
-                    elif any(w in b_norm_name for w in norm_words):
-                        match = True
-                        score += 35
-
-                    if norm_query in b_norm_cat:
-                        match = True
-                        score += 40
-                    elif any(w in b_norm_cat for w in norm_words):
-                        match = True
-                        score += 25
-
-                    # Coincidencia por Tags (#sin tacc, #abogado, #electricista, etc.)
-                    if any(norm_query in t for t in b_norm_tags):
-                        match = True
-                        score += 50
-                    elif any(any(w in t for t in b_norm_tags) for w in norm_words):
-                        match = True
-                        score += 30
-
-                    if norm_query in b_norm_desc or any(w in b_norm_desc for w in norm_words):
-                        match = True
-                        score += 20
-
-                    if norm_query in b_norm_addr:
-                        match = True
-                        score += 15
-
-                    if b.is_featured:
-                        score += 10
-                    if on_duty_today and is_duty_query:
-                        match = True
-                        score += 120
+                    score += 120
 
                 if match:
                     entity_labels = {
@@ -494,12 +443,12 @@ def search_suggestions_api(request):
     if not query or len(query) < 2:
         return JsonResponse({"status": "success", "suggestions": []})
 
-    norm_query = strip_accents(query)
+    norm_query, norm_words, expanded_roots = expand_search_terms(query)
     suggestions = []
 
-    # 1. Comercios
-    for b in Business.objects.filter(is_active=True).select_related("category", "zone"):
-        if norm_query in strip_accents(b.name) or norm_query in strip_accents(b.category.name if b.category else ""):
+    # 1. Comercios (con sinónimos y stemming liviano)
+    for b in Business.objects.filter(is_active=True).select_related("category", "zone").prefetch_related("tags"):
+        if score_business_for_query(b, norm_query, norm_words, expanded_roots) >= 30:
             suggestions.append({
                 "title": b.name,
                 "subtitle": f"{b.category.name if b.category else 'Comercio'} • {b.address}",
@@ -512,7 +461,8 @@ def search_suggestions_api(request):
 
     # 2. Hitos y Lugares
     for lm in Landmark.objects.all():
-        if norm_query in strip_accents(lm.name):
+        lm_norm = strip_accents(lm.name)
+        if norm_query in lm_norm or any(r in lm_norm for r in expanded_roots):
             suggestions.append({
                 "title": lm.name,
                 "subtitle": f"{lm.get_landmark_type_display()} • {lm.address}",
@@ -525,7 +475,8 @@ def search_suggestions_api(request):
 
     # 3. Categorías
     for c in Category.objects.all():
-        if norm_query in strip_accents(c.name):
+        c_norm = strip_accents(c.name)
+        if norm_query in c_norm or any(r in c_norm for r in expanded_roots):
             suggestions.append({
                 "title": c.name,
                 "subtitle": "Categoría de comercios en Hurlingham",

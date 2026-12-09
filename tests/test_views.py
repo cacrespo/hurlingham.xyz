@@ -642,6 +642,42 @@ def test_staged_cultura_and_servicios_data_integrity():
             assert len(slugify(it.get("name", ""))) <= biz_limits["slug"], it.get("name")
 
 
+@pytest.mark.django_db
+def test_search_synonyms_find_biodental_for_odontologo(client, sample_data):
+    from apps.directory.models import Business, Category, Tag
+
+    cat = Category.objects.create(name="Odontología", slug="odontologia", icon="heart-pulse", badge_color="sky")
+    tag_od = Tag.objects.create(name="Odontología", slug="odontologia")
+    tag_de = Tag.objects.create(name="Dentista", slug="dentista")
+    biz = Business.objects.create(
+        name="Bio-Dental",
+        category=cat,
+        zone=sample_data["zone"],
+        address="Av. Gdor. Vergara 1967, Villa Tesei",
+        phone="011 2801-5135",
+        description="Consultorio odontológico en Villa Tesei.",
+    )
+    biz.tags.add(tag_od, tag_de)
+
+    # 1. /buscar/?q=odontólogo (con tilde) y sin tilde encuentran Bio-Dental
+    for q in ("odontólogo", "odontologo", "dentista"):
+        resp = client.get(reverse("core:search"), {"q": q})
+        assert resp.status_code == 200
+        assert "Bio-Dental" in resp.content.decode("utf-8"), f"No encontró Bio-Dental en /buscar/ para {q}"
+
+        # 2. /guia/?q=odontólogo también encuentra Bio-Dental
+        guia_resp = client.get(reverse("directory:list"), {"q": q})
+        assert guia_resp.status_code == 200
+        assert "Bio-Dental" in guia_resp.content.decode("utf-8"), f"No encontró Bio-Dental en /guia/ para {q}"
+
+        # 3. /api/buscar/sugerencias/?q=odontólogo sugiere Bio-Dental u Odontología
+        sug_resp = client.get(reverse("core:suggestions_api"), {"q": q})
+        assert sug_resp.status_code == 200
+        titles = [s["title"] for s in sug_resp.json()["suggestions"]]
+        assert "Bio-Dental" in titles or "Odontología" in titles, f"Sugerencias vacías para {q}: {titles}"
+
+
+
 
 
 

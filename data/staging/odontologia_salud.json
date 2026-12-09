@@ -67,27 +67,6 @@
     "zone_slug": "villa-tesei"
   },
   {
-    "name": "Consultorio Odontológico Hurlingham (Jauretche 933)",
-    "category_name": "Odontología",
-    "entity_type": "profesional",
-    "address": "Av. Arturo Jauretche 933, Piso 1 Depto. 1, Hurlingham",
-    "phone": "011 4452-1207",
-    "whatsapp": "",
-    "instagram": "",
-    "website_url": "http://www.faceboock.com/opticaHurlingham",
-    "hours_text": "Lun a Vie 10:00–13:30, 17:00–19:30 · Sáb 10:00–13:30 · Dom Cerrado",
-    "description": "Consultorio odontológico en el centro comercial de Hurlingham.",
-    "has_delivery": false,
-    "verification_status": "team",
-    "tags": [
-      "Odontología",
-      "Dentista"
-    ],
-    "latitude": -34.587814,
-    "longitude": -58.63076,
-    "zone_slug": "hurlingham"
-  },
-  {
     "name": "Dra. Marina I. Belluati — Odontóloga",
     "category_name": "Odontología",
     "entity_type": "profesional",
@@ -157,9 +136,9 @@
     "address": "Av. Tte. Gral. Julio A. Roca 1173, Hurlingham",
     "phone": "011 4662-9892",
     "whatsapp": "",
-    "instagram": "",
+    "instagram": "odontologianancyamaya",
     "website_url": "",
-    "hours_text": "",
+    "hours_text": "Lun Cerrado · Mar a Vie 14:00–18:00 · Sáb a Dom Cerrado",
     "description": "Consultorio odontológico particular sobre Av. Roca, Hurlingham.",
     "has_delivery": false,
     "verification_status": "team",
@@ -167,8 +146,8 @@
       "Odontología",
       "Dentista"
     ],
-    "latitude": -34.5893,
-    "longitude": -58.62761,
+    "latitude": -34.58979,
+    "longitude": -58.627004,
     "zone_slug": "hurlingham"
   },
   {
@@ -218,11 +197,11 @@
     "category_name": "Odontología",
     "entity_type": "profesional",
     "address": "Juan Díaz de Solís 719, Hurlingham",
-    "phone": "",
-    "whatsapp": "",
+    "phone": "011 3276-9055",
+    "whatsapp": "5491132769055",
     "instagram": "",
     "website_url": "https://consultoriodrapiano.com/",
-    "hours_text": "",
+    "hours_text": "Lun 14:00–19:00 · Mar 11:00–19:00 · Mié 14:00–19:00 · Jue 11:00–18:00 · Vie 13:00–19:00 · Sáb a Dom Cerrado",
     "description": "Consultorio odontológico integral especializado en rehabilitación oral, implantes y ortodoncia para adultos.",
     "has_delivery": false,
     "verification_status": "team",
@@ -232,8 +211,8 @@
       "Ortodoncia",
       "Implantes"
     ],
-    "latitude": -34.595416,
-    "longitude": -58.631066,
+    "latitude": -34.597382,
+    "longitude": -58.628326,
     "zone_slug": "hurlingham"
   },
   {
@@ -667,7 +646,7 @@
     "phone": "011 4452-1207",
     "whatsapp": "",
     "instagram": "",
-    "website_url": "",
+    "website_url": "http://www.faceboock.com/opticaHurlingham",
     "hours_text": "Lun 9:30–13:00 · Mar 9:30–12:00, 14:00–16:00 · Mié Cerrado · Jue 9:30–12:00, 14:00–16:00 · Vie a Dom Cerrado",
     "description": "Consultorio odontológico en Hurlingham.",
     "has_delivery": false,
@@ -699,48 +678,6 @@
     ],
     "latitude": -34.588742,
     "longitude": -58.628882
-  },
-  {
-    "name": "Odontología Hurlingham Nancy Amaya",
-    "category_name": "Odontología",
-    "entity_type": "profesional",
-    "zone_slug": "hurlingham",
-    "address": "Tte. Gral. Julio Argentino Roca 1173, Hurlingham",
-    "phone": "011 15-6962-4509",
-    "whatsapp": "",
-    "instagram": "odontologianancyamaya",
-    "website_url": "",
-    "hours_text": "Lun Cerrado · Mar a Vie 14:00–18:00 · Sáb a Dom Cerrado",
-    "description": "Consultorio odontológico en Hurlingham.",
-    "has_delivery": false,
-    "verification_status": "auto",
-    "tags": [
-      "Odontología",
-      "Dentista"
-    ],
-    "latitude": -34.58979,
-    "longitude": -58.627004
-  },
-  {
-    "name": "Consultorio Odontológico Dra. Piano",
-    "category_name": "Odontología",
-    "entity_type": "profesional",
-    "zone_slug": "hurlingham",
-    "address": "Juan Díaz de Solís 719, Hurlingham",
-    "phone": "011 3276-9055",
-    "whatsapp": "5491132769055",
-    "instagram": "",
-    "website_url": "http://consultoriodrapiano.com/",
-    "hours_text": "Lun 14:00–19:00 · Mar 11:00–19:00 · Mié 14:00–19:00 · Jue 11:00–18:00 · Vie 13:00–19:00 · Sáb a Dom Cerrado",
-    "description": "Consultorio odontológico en Hurlingham.",
-    "has_delivery": false,
-    "verification_status": "auto",
-    "tags": [
-      "Odontología",
-      "Dentista"
-    ],
-    "latitude": -34.597382,
-    "longitude": -58.628326
   },
   {
     "name": "Lucconi Grisolia Maria V. Odontopediatría",

@@ -66,27 +66,6 @@
     "zone_slug": "hurlingham"
   },
   {
-    "name": "Consultorio Veterinario Necochea",
-    "category_name": "Mascotas & Veterinarias",
-    "entity_type": "comercio",
-    "address": "Gral. Mariano Necochea 826, Hurlingham",
-    "latitude": -34.591322,
-    "longitude": -58.62421,
-    "phone": "011 4452-6640",
-    "whatsapp": "",
-    "instagram": "",
-    "website_url": "",
-    "hours_text": "",
-    "description": "Consultorio veterinario en el centro de Hurlingham. Atención clínica y prevención para mascotas.",
-    "has_delivery": false,
-    "verification_status": "auto",
-    "tags": [
-      "Veterinaria",
-      "Mascotas"
-    ],
-    "zone_slug": "hurlingham"
-  },
-  {
     "name": "Fénix Veterinaria",
     "category_name": "Mascotas & Veterinarias",
     "entity_type": "comercio",
@@ -863,27 +842,6 @@
     "longitude": -58.635213
   },
   {
-    "name": "Salud Animal",
-    "category_name": "Mascotas & Veterinarias",
-    "entity_type": "comercio",
-    "zone_slug": "hurlingham",
-    "address": "Gral. Alfredo Rodríguez 1268, Hurlingham",
-    "phone": "011 5435-0710",
-    "whatsapp": "5491154350710",
-    "instagram": "",
-    "website_url": "",
-    "hours_text": "Lun a Jue 9:30–12:30, 17:00–20:00 · Vie a Sáb 9:30–12:30 · Dom Cerrado",
-    "description": "Mascotas & Veterinarias en Hurlingham.",
-    "has_delivery": false,
-    "verification_status": "auto",
-    "tags": [
-      "Veterinaria",
-      "Mascotas"
-    ],
-    "latitude": -34.598499,
-    "longitude": -58.622409
-  },
-  {
     "name": "Otaz María Alejandra - Veterinaria Hurlingham",
     "category_name": "Mascotas & Veterinarias",
     "entity_type": "comercio",
@@ -911,7 +869,7 @@
     "zone_slug": "hurlingham",
     "address": "Gral. Alfredo Rodríguez 1268, Hurlingham",
     "phone": "5435-0710",
-    "whatsapp": "",
+    "whatsapp": "5491154350710",
     "instagram": "",
     "website_url": "",
     "hours_text": "Lun a Mié 9:30–12:30, 16:30–19:00 · Jue 10:00–12:30, 16:30–19:00 · Vie a Sáb 9:30–12:30 · Dom Cerrado",

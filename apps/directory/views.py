@@ -7,6 +7,12 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 
+from apps.core.search_utils import (
+    expand_search_terms,
+    score_business_for_query,
+    strip_accents,
+)
+
 from .models import Business, BusinessClickMetric, Category, Zone
 from .pharmacy_duty import (
     COLFARMA_DUTY_URL,
@@ -22,7 +28,7 @@ def directory_list(request):
     query = request.GET.get("q", "").strip()
     only_delivery = request.GET.get("delivery") == "1"
 
-    businesses = Business.objects.filter(is_active=True).select_related("category", "zone")
+    businesses = Business.objects.filter(is_active=True).select_related("category", "zone").prefetch_related("tags")
 
     if category_slug:
         businesses = businesses.filter(category__slug=category_slug)
@@ -31,11 +37,14 @@ def directory_list(request):
     if only_delivery:
         businesses = businesses.filter(has_delivery=True)
     if query:
-        businesses = businesses.filter(
-            Q(name__icontains=query)
-            | Q(description__icontains=query)
-            | Q(address__icontains=query)
-        )
+        norm_query, norm_words, expanded_roots = expand_search_terms(query)
+        scored = []
+        for b in businesses:
+            sc = score_business_for_query(b, norm_query, norm_words, expanded_roots)
+            if sc > 0:
+                scored.append((sc, b))
+        scored.sort(key=lambda pair: (-pair[0], strip_accents(pair[1].name)))
+        businesses = [b for _, b in scored]
 
     categories = Category.objects.all()
     zones = Zone.objects.all().order_by("id")
