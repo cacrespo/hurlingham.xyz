@@ -2520,7 +2520,8 @@ class HurlinghamSpatialMap {
       a.target = '_blank';
       a.rel = 'noopener nofollow';
       a.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
-      a.textContent = `📸 @${item.instagram}`;
+      a.title = `@${item.instagram}`;
+      a.textContent = '📸 Instagram';
       actions.appendChild(a);
     }
     if (item.subsiteUrl || item.websiteUrl) {
@@ -2531,7 +2532,7 @@ class HurlinghamSpatialMap {
       a.className = item.hasOfficialSubsite
         ? 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl sm:rounded-lg transition'
         : 'inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl sm:rounded-lg transition';
-      a.textContent = item.hasOfficialSubsite ? '✨ Sitio oficial' : '🌐 Sitio web';
+      a.textContent = item.hasOfficialSubsite ? '✨ Sitio Web' : '🌐 Sitio Web';
       actions.appendChild(a);
     }
     if (item.detailUrl) {

@@ -68,17 +68,17 @@
         </a>
         {% endif %}
         {% if business.tracked_instagram_url %}
-        <a href="{{ business.tracked_instagram_url }}" target="_blank" rel="noopener nofollow" class="bg-pink-50 hover:bg-pink-100 dark:bg-pink-950/40 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-800 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
-          <span>📸</span> @{{ business.instagram }}
+        <a href="{{ business.tracked_instagram_url }}" target="_blank" rel="noopener nofollow" title="@{{ business.instagram }}" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
+          <span>📸</span> Instagram
         </a>
         {% endif %}
         {% if business.subsite_url %}
         <a href="{{ business.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 px-5 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition">
-          <span>✨</span> Visitar Sitio Oficial
+          <span>✨</span> Sitio Web
         </a>
         {% elif business.website_url %}
         <a href="{{ business.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 transition">
-          <span>🌐</span> Sitio Web Oficial
+          <span>🌐</span> Sitio Web
         </a>
         {% endif %}
       </div>

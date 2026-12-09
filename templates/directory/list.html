@@ -109,22 +109,22 @@
       </div>
 
       <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
-        {% if b.whatsapp_url %}
-        <a href="{{ b.whatsapp_url }}" target="_blank" rel="noopener" class="flex-1 min-w-[120px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+        {% if b.tracked_whatsapp_url %}
+        <a href="{{ b.tracked_whatsapp_url }}" target="_blank" rel="noopener nofollow" class="flex-1 min-w-[110px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
           <span>💬</span> WhatsApp
         </a>
         {% endif %}
-        {% if b.instagram %}
-        <a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener" class="flex-1 min-w-[110px] bg-pink-50 hover:bg-pink-100 dark:bg-pink-950/40 text-pink-800 dark:text-pink-200 border border-pink-200 dark:border-pink-800/80 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-          <span>📸</span> @{{ b.instagram }}
+        {% if b.tracked_instagram_url %}
+        <a href="{{ b.tracked_instagram_url }}" target="_blank" rel="noopener nofollow" title="@{{ b.instagram }}" class="flex-1 min-w-[110px] bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>📸</span> Instagram
         </a>
         {% endif %}
         {% if b.subsite_url %}
-        <a href="{{ b.subsite_url }}" target="_blank" rel="noopener" class="flex-1 min-w-[110px] bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-          <span>✨</span> Sitio Oficial
+        <a href="{{ b.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="flex-1 min-w-[110px] bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>✨</span> Sitio Web
         </a>
         {% elif b.website_url %}
-        <a href="{{ b.website_url }}" target="_blank" rel="noopener" class="flex-1 min-w-[110px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+        <a href="{{ b.tracked_website_url }}" target="_blank" rel="noopener nofollow" class="flex-1 min-w-[110px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
           <span>🌐</span> Sitio Web
         </a>
         {% endif %}
