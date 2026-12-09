@@ -227,3 +227,19 @@ def score_business_for_query(business, norm_query: str, norm_words: list[str], e
         score += 10
 
     return score
+
+
+def build_page_window(page_obj, window_size: int = 5) -> list[int]:
+    """Devuelve hasta `window_size` números de página centrados alrededor de la página actual."""
+    total = page_obj.paginator.num_pages
+    current = page_obj.number
+    if total <= window_size:
+        return list(range(1, total + 1))
+    half = window_size // 2
+    start = max(1, current - half)
+    end = start + window_size - 1
+    if end > total:
+        end = total
+        start = max(1, end - window_size + 1)
+    return list(range(start, end + 1))
+

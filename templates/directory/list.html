@@ -139,5 +139,27 @@
     {% endfor %}
   </div>
 
+  {% if businesses.paginator.num_pages > 1 %}
+  <nav aria-label="Paginación de la guía" class="mt-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold">
+    {% if businesses.has_previous %}
+    <a href="?{% if query %}q={{ query|urlencode }}&{% endif %}{% if selected_category %}categoria={{ selected_category|urlencode }}&{% endif %}{% if selected_zone %}zona={{ selected_zone|urlencode }}&{% endif %}{% if only_delivery %}delivery=1&{% endif %}page={{ businesses.previous_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+      ← Anterior
+    </a>
+    {% endif %}
+
+    {% for p in page_window %}
+    <a href="?{% if query %}q={{ query|urlencode }}&{% endif %}{% if selected_category %}categoria={{ selected_category|urlencode }}&{% endif %}{% if selected_zone %}zona={{ selected_zone|urlencode }}&{% endif %}{% if only_delivery %}delivery=1&{% endif %}page={{ p }}" class="w-9 h-9 rounded-xl flex items-center justify-center transition {% if businesses.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
+      {{ p }}
+    </a>
+    {% endfor %}
+
+    {% if businesses.has_next %}
+    <a href="?{% if query %}q={{ query|urlencode }}&{% endif %}{% if selected_category %}categoria={{ selected_category|urlencode }}&{% endif %}{% if selected_zone %}zona={{ selected_zone|urlencode }}&{% endif %}{% if only_delivery %}delivery=1&{% endif %}page={{ businesses.next_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+      Siguiente →
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
 </div>
 {% endblock %}

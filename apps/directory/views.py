@@ -1,5 +1,6 @@
 import json
 
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import F, Q
 from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
@@ -8,6 +9,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 
 from apps.core.search_utils import (
+    build_page_window,
     expand_search_terms,
     score_business_for_query,
     strip_accents,
@@ -46,13 +48,24 @@ def directory_list(request):
         scored.sort(key=lambda pair: (-pair[0], strip_accents(pair[1].name)))
         businesses = [b for _, b in scored]
 
+    paginator = Paginator(businesses, 24)
+    page_num = request.GET.get("page", 1)
+    try:
+        page_obj = paginator.page(page_num)
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+
     categories = Category.objects.all()
     zones = Zone.objects.all().order_by("id")
 
     duty_ids = get_todays_duty_business_ids()
 
     context = {
-        "businesses": businesses,
+        "businesses": page_obj,
+        "page_window": build_page_window(page_obj, window_size=5),
+        "total_businesses": paginator.count,
         "categories": categories,
         "zones": zones,
         "selected_category": category_slug,

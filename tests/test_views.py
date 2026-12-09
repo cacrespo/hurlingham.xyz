@@ -681,6 +681,19 @@ def test_search_synonyms_find_biodental_for_odontologo(client, sample_data):
         assert "Bio-Dental" in titles or "Odontología" in titles, f"Sugerencias vacías para {q}: {titles}"
 
 
+def test_build_page_window_limits_to_five_pages():
+    from django.core.paginator import Paginator
+
+    from apps.core.search_utils import build_page_window
+
+    p = Paginator(list(range(1000)), 10)  # 100 páginas
+    assert build_page_window(p.page(1), 5) == [1, 2, 3, 4, 5]
+    assert build_page_window(p.page(2), 5) == [1, 2, 3, 4, 5]
+    assert build_page_window(p.page(50), 5) == [48, 49, 50, 51, 52]
+    assert build_page_window(p.page(100), 5) == [96, 97, 98, 99, 100]
+
+
+
 
 
 

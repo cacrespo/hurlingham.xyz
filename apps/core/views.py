@@ -12,6 +12,7 @@ from django.urls import reverse
 
 from apps.core.models import CommunitySubmission
 from apps.core.search_utils import (
+    build_page_window,
     expand_search_terms,
     score_business_for_query,
     strip_accents,
@@ -385,6 +386,7 @@ def search_view(request):
         "zona": zona_slug,
         "selected_zone": selected_zone,
         "results": page_obj,
+        "page_window": build_page_window(page_obj, window_size=5),
         "total_results": len(results),
         "show_pharmacy_duty_banner": show_pharmacy_duty_banner,
         "elapsed_seconds": elapsed,

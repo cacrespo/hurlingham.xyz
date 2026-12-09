@@ -107,7 +107,7 @@
 {% endblock navbar %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-4">
   
   <!-- Stats line -->
   <div class="text-xs text-slate-500 dark:text-slate-400 mb-4 sm:mb-6">
@@ -123,7 +123,7 @@
   </div>
 
   <!-- Search Results List -->
-  <div class="max-w-3xl space-y-4 sm:space-y-6">
+  <div class="space-y-4 sm:space-y-6">
 
       {% if show_pharmacy_duty_banner %}
       <a href="{% url 'pharmacy_duty' %}" class="block p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 transition">
@@ -235,27 +235,27 @@
       </div>
       {% endfor %}
 
-      <!-- Clean Numbered Pagination -->
+      <!-- Clean Numbered Pagination (max 5 numbers + Anterior / Siguiente) -->
       {% if results.paginator.num_pages > 1 %}
-      <div class="pt-6 sm:pt-8 pb-6 flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold">
+      <nav aria-label="Paginación de resultados" class="pt-6 sm:pt-8 pb-6 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold">
         {% if results.has_previous %}
         <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.previous_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
-          ← Ant.
+          ← Anterior
         </a>
         {% endif %}
 
-        {% for p in results.paginator.page_range %}
-        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition {% if results.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
+        {% for p in page_window %}
+        <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ p }}" class="w-9 h-9 rounded-xl flex items-center justify-center transition {% if results.number == p %}bg-emerald-600 text-white font-bold shadow-sm{% else %}bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700{% endif %}">
           {{ p }}
         </a>
         {% endfor %}
 
         {% if results.has_next %}
         <a href="?q={{ query|urlencode }}{% if tipo != 'todos' %}&tipo={{ tipo }}{% endif %}{% if zona %}&zona={{ zona }}{% endif %}&page={{ results.next_page_number }}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
-          Sig. →
+          Siguiente →
         </a>
         {% endif %}
-      </div>
+      </nav>
       {% endif %}
 
   </div>
