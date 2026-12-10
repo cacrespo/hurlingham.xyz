@@ -117,6 +117,11 @@ class Business(models.Model):
         default="team",
     )
     verified_at = models.DateField("Última verificación", null=True, blank=True)
+    locked_from_staging = models.BooleanField(
+        "Protegido contra sync automático",
+        default=False,
+        help_text="Se activa al editar desde Admin para evitar que data/staging sobrescriba cambios manuales.",
+    )
     is_active = models.BooleanField("Activo / Visible", default=True)
     
     created_at = models.DateTimeField("Fecha de creación", auto_now_add=True)

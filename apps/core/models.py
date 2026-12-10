@@ -61,3 +61,20 @@ class CommunitySubmission(models.Model):
 
     def __str__(self):
         return f"[{self.get_submission_type_display()}] {self.title} ({self.get_status_display()})"
+
+
+class DataSyncState(models.Model):
+    """Estado del último sync automático de data/staging hacia la base de datos (Zero-SSH)."""
+
+    key = models.CharField("Clave", max_length=64, unique=True)
+    content_hash = models.CharField("Hash SHA-256", max_length=64)
+    summary = models.TextField("Resumen", blank=True)
+    synced_at = models.DateTimeField("Última sincronización", auto_now=True)
+
+    class Meta:
+        verbose_name = "Estado de Sincronización"
+        verbose_name_plural = "Estados de Sincronización"
+
+    def __str__(self):
+        return f"{self.key} ({self.content_hash[:12]} @ {self.synced_at:%Y-%m-%d %H:%M})"
+

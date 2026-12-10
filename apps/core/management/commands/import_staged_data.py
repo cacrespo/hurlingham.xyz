@@ -12,6 +12,7 @@ Uso:
     python manage.py import_staged_data --category=automotor --update-existing
 """
 
+import hashlib
 import json
 from contextlib import nullcontext
 from decimal import Decimal
@@ -23,11 +24,23 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from apps.core.geo import resolve_locality_slug
+from apps.core.models import DataSyncState
 from apps.directory.models import Business, Category, Tag, Zone
 from apps.map_hub.models import Landmark
 from apps.news.models import NewsArticle
 
 STAGING_DIR = Path("data/staging")
+
+
+def compute_staging_hash(staging_dir: Path) -> str:
+    """Calcula un SHA-256 determinístico de todos los archivos JSON en staging_dir."""
+    hasher = hashlib.sha256()
+    for path in sorted(staging_dir.glob("*.json")):
+        hasher.update(path.name.encode("utf-8"))
+        hasher.update(b"\0")
+        hasher.update(path.read_bytes())
+        hasher.update(b"\0")
+    return hasher.hexdigest()
 
 
 class Command(BaseCommand):
@@ -50,6 +63,11 @@ class Command(BaseCommand):
             help="Sobrescribe registros existentes (por defecto solo crea nuevos para proteger ediciones de producción)",
         )
         parser.add_argument(
+            "--sync-if-changed",
+            action="store_true",
+            help="Modo Zero-SSH para entrypoint: sincroniza solo si cambió el hash SHA-256 de data/staging, protegiendo fichas bloqueadas/owner",
+        )
+        parser.add_argument(
             "--category",
             type=str,
             default="all",
@@ -68,23 +86,54 @@ class Command(BaseCommand):
             zone_slug = resolve_locality_slug(item["latitude"], item["longitude"])
         return zones_map.get(zone_slug) if zone_slug else zones_map.get("hurlingham")
 
-    def _upsert(self, model, lookup: dict, defaults: dict, *, update_existing: bool):
-        if update_existing:
-            obj, created = model.objects.update_or_create(**lookup, defaults=defaults)
-            return obj, ("created" if created else "updated")
-        obj, created = model.objects.get_or_create(**lookup, defaults=defaults)
-        return obj, ("created" if created else "skipped")
+    def _upsert(
+        self,
+        model,
+        lookup: dict,
+        defaults: dict,
+        *,
+        update_existing: bool,
+        respect_locks: bool = False,
+    ):
+        existing = model.objects.filter(**lookup).first()
+        if existing is not None:
+            if not update_existing:
+                return existing, "skipped"
+            if respect_locks and (
+                getattr(existing, "locked_from_staging", False)
+                or getattr(existing, "verification_status", "") == "owner"
+            ):
+                return existing, "skipped"
+            for field, value in defaults.items():
+                setattr(existing, field, value)
+            existing.save()
+            return existing, "updated"
+        obj = model.objects.create(**lookup, **defaults)
+        return obj, "created"
 
     def handle(self, *args, **options):
         show_list = options["list"]
         dry_run = options["dry_run"]
-        update_existing = options["update_existing"]
+        sync_if_changed = options["sync_if_changed"]
+        update_existing = options["update_existing"] or sync_if_changed
+        respect_locks = sync_if_changed
         target_category = options["category"].lower()
         staging_dir = Path(options["staging_dir"])
 
         if not staging_dir.exists():
             self.stdout.write(self.style.ERROR(f"No se encontró el directorio {staging_dir}."))
             return
+
+        current_hash = compute_staging_hash(staging_dir) if sync_if_changed else ""
+        if sync_if_changed and not show_list:
+            state = DataSyncState.objects.filter(key="staging").first()
+            if state and state.content_hash == current_hash:
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        f"✓ Sin cambios en {staging_dir} (hash {current_hash[:12]}); sincronización omitida."
+                    )
+                )
+                return
 
         staging_files = {
             "ubicaciones": staging_dir / "ubicaciones_importantes.json",
@@ -198,6 +247,7 @@ class Command(BaseCommand):
                                 "verified_at": timezone.localdate(),
                             },
                             update_existing=update_existing,
+                            respect_locks=respect_locks,
                         )
                     stats["ubicaciones"][status] += 1
 
@@ -267,6 +317,7 @@ class Command(BaseCommand):
                                 {"name": name},
                                 defaults,
                                 update_existing=update_existing,
+                                respect_locks=respect_locks,
                             )
                             if status in ("created", "updated"):
                                 for t in it.get("tags", []):
@@ -311,6 +362,37 @@ class Command(BaseCommand):
                                 article.tags.add(tag_obj)
                     stats["noticias"][status] += 1
 
+            # D. Bajas / fusiones declarativas reversibles (soft-delete: is_active=False)
+            deprecations_path = staging_dir / "deprecations.json"
+            deactivated_count = 0
+            if target_category == "all" and deprecations_path.exists():
+                dep_data = json.loads(deprecations_path.read_text(encoding="utf-8"))
+                biz_names = dep_data.get("businesses", []) if isinstance(dep_data, dict) else []
+                for dep_name in biz_names:
+                    qs = Business.objects.filter(name=dep_name, is_active=True)
+                    if respect_locks:
+                        qs = qs.filter(locked_from_staging=False).exclude(verification_status="owner")
+                    if dry_run:
+                        deactivated_count += qs.count()
+                    else:
+                        deactivated_count += qs.update(is_active=False)
+
+            if sync_if_changed and not dry_run:
+                summary_parts = [
+                    f"{k}:{s['created']}+/{s['updated']}~/{s['skipped']}="
+                    for k, s in stats.items()
+                    if (s["created"] + s["updated"] + s["skipped"]) > 0
+                ]
+                if deactivated_count:
+                    summary_parts.append(f"bajas:{deactivated_count}")
+                DataSyncState.objects.update_or_create(
+                    key="staging",
+                    defaults={
+                        "content_hash": current_hash,
+                        "summary": ", ".join(summary_parts),
+                    },
+                )
+
         self.stdout.write(self.style.SUCCESS("✓ Proceso completado exitosamente."))
         for k, s in stats.items():
             total = s["created"] + s["updated"] + s["skipped"]
@@ -319,3 +401,5 @@ class Command(BaseCommand):
                     f"  • {k.capitalize()}: {s['created']} creados, "
                     f"{s['updated']} actualizados, {s['skipped']} omitidos."
                 )
+        if deactivated_count:
+            self.stdout.write(f"  • Bajas declarativas (soft-delete): {deactivated_count} desactivados.")

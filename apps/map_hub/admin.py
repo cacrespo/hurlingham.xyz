@@ -6,10 +6,20 @@ from .models import Landmark, MapMessage
 @admin.register(Landmark)
 class LandmarkAdmin(admin.ModelAdmin):
     list_display = ("name", "landmark_type", "zone", "verification_status", "verified_at", "year_established")
-    list_filter = ("landmark_type", "verification_status", "zone")
+    list_filter = ("landmark_type", "verification_status", "locked_from_staging", "zone")
     search_fields = ("name", "description", "address")
     prepopulated_fields = {"slug": ("name",)}
-    actions = ["recalculate_locality_from_coords"]
+    actions = ["recalculate_locality_from_coords", "unlock_from_staging"]
+
+    def save_model(self, request, obj, form, change):
+        if change and "locked_from_staging" not in form.changed_data:
+            obj.locked_from_staging = True
+        super().save_model(request, obj, form, change)
+
+    @admin.action(description="Permitir actualización automática desde data/staging (quitar bloqueo)")
+    def unlock_from_staging(self, request, queryset):
+        updated = queryset.update(locked_from_staging=False)
+        self.message_user(request, f"Se desbloquearon {updated} hitos para el próximo sync automático.")
 
     @admin.action(description="Recalcular localidad (Hurlingham / Tesei / Morris) según coordenadas")
     def recalculate_locality_from_coords(self, request, queryset):

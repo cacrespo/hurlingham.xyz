@@ -700,6 +700,7 @@ class Command(BaseCommand):
                 if p.resolve() == output_path.resolve() or p.name in (
                     "ubicaciones_importantes.json",
                     "noticias_locales.json",
+                    "deprecations.json",
                 ):
                     continue
                 try:

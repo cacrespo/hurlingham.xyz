@@ -43,6 +43,11 @@ class Landmark(models.Model):
         default="team",
     )
     verified_at = models.DateField("Última verificación", null=True, blank=True)
+    locked_from_staging = models.BooleanField(
+        "Protegido contra sync automático",
+        default=False,
+        help_text="Se activa al editar desde Admin para evitar que data/staging sobrescriba cambios manuales.",
+    )
 
     class Meta:
         verbose_name = "Hito Emblemático"

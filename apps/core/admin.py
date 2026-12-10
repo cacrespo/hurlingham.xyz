@@ -5,7 +5,7 @@ from django.utils.text import slugify
 from apps.directory.models import Business, Category, CommunityGroup, Tag
 from apps.news.models import ActivityEvent, NewsArticle
 
-from .models import CommunitySubmission
+from .models import CommunitySubmission, DataSyncState
 
 
 @admin.register(CommunitySubmission)
@@ -60,6 +60,7 @@ class CommunitySubmissionAdmin(admin.ModelAdmin):
                         "website_url": sub.website_url,
                         "description": sub.description,
                         "hours_text": sub.schedule_or_date,
+                        "locked_from_staging": True,
                         "is_active": True,
                     }
                 )
@@ -133,3 +134,15 @@ class CommunitySubmissionAdmin(admin.ModelAdmin):
         queryset.update(status="descartado", processed_at=timezone.now())
         if request:
             self.message_user(request, "Las propuestas seleccionadas fueron marcadas como descartadas.")
+
+
+@admin.register(DataSyncState)
+class DataSyncStateAdmin(admin.ModelAdmin):
+    list_display = ("key", "content_hash", "synced_at", "summary")
+    readonly_fields = ("key", "content_hash", "synced_at", "summary")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

@@ -48,13 +48,34 @@ class BusinessAdmin(admin.ModelAdmin):
         "is_featured",
         "is_active",
     )
-    list_filter = ("entity_type", "verification_status", "is_featured", "is_verified", "is_active", "has_delivery", "category", "zone")
+    list_filter = (
+        "entity_type",
+        "verification_status",
+        "locked_from_staging",
+        "is_featured",
+        "is_verified",
+        "is_active",
+        "has_delivery",
+        "category",
+        "zone",
+    )
     search_fields = ("name", "address", "description", "instagram", "tags__name")
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("tags",)
     list_editable = ("is_featured", "is_active")
     inlines = [BusinessClickMetricInline]
-    actions = ["recalculate_locality_from_coords"]
+    actions = ["recalculate_locality_from_coords", "unlock_from_staging"]
+
+    def save_model(self, request, obj, form, change):
+        # Proteger ediciones manuales en Admin contra sobrescritura del sync automático
+        if change and "locked_from_staging" not in form.changed_data:
+            obj.locked_from_staging = True
+        super().save_model(request, obj, form, change)
+
+    @admin.action(description="Permitir actualización automática desde data/staging (quitar bloqueo)")
+    def unlock_from_staging(self, request, queryset):
+        updated = queryset.update(locked_from_staging=False)
+        self.message_user(request, f"Se desbloquearon {updated} fichas para el próximo sync automático.")
 
     @admin.action(description="Recalcular localidad (Hurlingham / Tesei / Morris) según coordenadas")
     def recalculate_locality_from_coords(self, request, queryset):

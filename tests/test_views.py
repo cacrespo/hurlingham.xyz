@@ -634,7 +634,7 @@ def test_staged_cultura_and_servicios_data_integrity():
 
     # Validar max_length de PostgreSQL en TODOS los archivos de negocios de staging
     for path in sorted(Path("data/staging").glob("*.json")):
-        if path.name in ("ubicaciones_importantes.json", "noticias_locales.json"):
+        if path.name in ("ubicaciones_importantes.json", "noticias_locales.json", "deprecations.json"):
             continue
         for it in json.loads(path.read_text(encoding="utf-8")):
             for field_name, limit in biz_limits.items():
