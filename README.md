@@ -26,3 +26,8 @@ La especificación completa, arquitectura, modelos de monetización e integraci�
 * **Frontend:** Tailwind CSS (mobile-first) + Leaflet.js con tiles personalizados.
 * **Inteligencia Artificial:** LLMs para extracción estructurada de noticias locales y moderación de mensajes del mapa.
 * **Infraestructura:** Docker / Docker Compose.
+
+## Licencia
+
+El código fuente de este proyecto está licenciado bajo **GNU AGPL-3.0** (ver [LICENSE](LICENSE)). Las atribuciones de datos geográficos y fuentes abiertas (OpenStreetMap ODbL 1.0, Overture Maps CDLA-Permissive-2.0, portales locales y dependencias) se detallan en [NOTICE](NOTICE).
+

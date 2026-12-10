@@ -1,0 +1,46 @@
+Hurlingham.xyz
+Copyright (c) 2026 Carlos Crespo (cacrespo)
+
+================================================================================
+1. LICENCIA DEL CÓDIGO FUENTE
+================================================================================
+El código fuente de este repositorio se distribuye bajo la licencia
+GNU Affero General Public License v3.0 (AGPL-3.0). Consulte el archivo LICENSE
+para ver los términos completos.
+
+Si desea desplegar o adaptar esta plataforma para otro municipio u organización
+en un entorno cerrado sin divulgar modificaciones bajo AGPL-3.0, contáctese con
+el autor para acordar una licencia comercial alternativa.
+
+================================================================================
+2. ATRIBUCIONES DE DATOS GEOGRÁFICOS Y FUENTES ABIERTAS
+================================================================================
+La licencia AGPL-3.0 aplica al código fuente. Los conjuntos de datos y recursos
+cartográficos utilizados o referenciados mantienen las licencias y términos de
+sus respectivos autores y fuentes originales:
+
+- OpenStreetMap (https://www.openstreetmap.org/copyright)
+  Los polígonos de localidades (static/data/locality_polygons.json) y los datos
+  cartográficos base son © OpenStreetMap contributors, disponibles bajo la
+  Open Database License (ODbL 1.0).
+
+- Overture Maps Foundation (https://overturemaps.org/)
+  Los datos abiertos de lugares utilizados para validación y enriquecimiento
+  provienen de Overture Maps Places bajo licencia CDLA-Permissive-2.0.
+
+- Portales Públicos e Institucionales Locales
+  - Municipio de Hurlingham / Bien de Hurlingham (https://bien.hurlingham.gob.ar/)
+  - Colegio de Farmacéuticos de Morón, Hurlingham e Ituzaingó (Colfarma Morón)
+    para el cronograma público de farmacias de turno.
+
+- Mapas Base 2D Opcionales (tiles cargados en el navegador)
+  - Esri ArcGIS Online (Canvas, World Street Map, World Imagery)
+  - Humanitarian OpenStreetMap Team (HOT) / OpenStreetMap France
+
+================================================================================
+3. SOFTWARE DE TERCEROS DESTACADO
+================================================================================
+- Django (BSD-3-Clause)
+- Leaflet (BSD-2-Clause)
+- Tailwind CSS (MIT)
+- WhiteNoise (MIT)
