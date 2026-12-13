@@ -693,6 +693,27 @@ def test_build_page_window_limits_to_five_pages():
     assert build_page_window(p.page(100), 5) == [96, 97, 98, 99, 100]
 
 
+@pytest.mark.django_db
+def test_official_contact_channels_rendered(client, sample_data):
+    for url in (
+        reverse("core:home"),
+        reverse("core:submit"),
+        reverse("directory:list"),
+    ):
+        html = client.get(url).content.decode("utf-8")
+        assert "hola@hurlingham.xyz" in html
+        assert "5491178174194" in html
+
+    # En ficha sin subsite_url, muestra CTA para el titular vía WhatsApp oficial
+    biz = sample_data["business"]
+    biz.subsite_url = ""
+    biz.save()
+    detail_html = client.get(reverse("directory:detail", kwargs={"slug": biz.slug})).content.decode("utf-8")
+    assert "5491178174194" in detail_html
+    assert "¿Sos titular de" in detail_html
+
+
+
 
 
 

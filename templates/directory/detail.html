@@ -106,6 +106,17 @@
       </div>
     </div>
 
+    {% if not business.subsite_url %}
+    <div class="mt-6 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div class="text-slate-700 dark:text-slate-300">
+        <strong>✨ ¿Sos titular de {{ business.name }}?</strong> Confirmá tus datos o pedí tu propia página web en <strong>hurlingham.xyz</strong>.
+      </div>
+      <a href="https://wa.me/5491178174194?text=Hola!%20Soy%20titular%20de%20{{ business.name|urlencode }}%20y%20quiero%20consultar%20por%20mi%20ficha%20/%20sitio%20web%20en%20Hurlingham.xyz" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold whitespace-nowrap transition">
+        <span>💬</span> Escribir por WhatsApp
+      </a>
+    </div>
+    {% endif %}
+
     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
       <span>
         Estado: <strong>{{ business.get_verification_status_display }}</strong>
