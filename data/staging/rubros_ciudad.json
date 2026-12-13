@@ -6221,27 +6221,6 @@
     "longitude": -58.62605
   },
   {
-    "name": "EL RINCON DE LOS SABORES FIAMBRERIA",
-    "category_name": "Almacenes & Supermercados",
-    "entity_type": "comercio",
-    "zone_slug": "hurlingham",
-    "address": "Tte. Gral. Pablo Ricchieri 1327, Hurlingham",
-    "phone": "011 2583-5459",
-    "whatsapp": "5491125835459",
-    "instagram": "",
-    "website_url": "",
-    "hours_text": "Lun 9:00–14:00, 16:00–20:30 · Mar a Sáb 9:00–20:30 · Dom Cerrado",
-    "description": "Almacenes & Supermercados en Hurlingham.",
-    "has_delivery": false,
-    "verification_status": "auto",
-    "tags": [
-      "Supermercado",
-      "Almacén"
-    ],
-    "latitude": -34.590484,
-    "longitude": -58.632252
-  },
-  {
     "name": "Family Market",
     "category_name": "Almacenes & Supermercados",
     "entity_type": "comercio",
@@ -20182,5 +20161,25 @@
     ],
     "latitude": -34.604646,
     "longitude": -58.648088
+  },
+  {
+    "name": "Granja Los Cuñados Hurlingam (MAYORISTA)",
+    "category_name": "Carnicerías & Verdulerías",
+    "entity_type": "comercio",
+    "zone_slug": "hurlingham",
+    "address": "Gral. Pedro Díaz 1239, Hurlingham",
+    "hours_text": "Lun a Sáb 6:30–16:00 · Dom 8:00–13:00",
+    "tags": [
+      "Alimentos"
+    ],
+    "latitude": -34.605685,
+    "longitude": -58.646632,
+    "phone": "11 6703-9096",
+    "whatsapp": "5491167039096",
+    "instagram": "",
+    "website_url": "https://granja2cunados.com.ar",
+    "has_delivery": false,
+    "verification_status": "auto",
+    "description": "Carnicerías & Verdulerías en Hurlingham."
   }
 ]
