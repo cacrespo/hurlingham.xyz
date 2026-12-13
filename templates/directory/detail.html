@@ -111,8 +111,8 @@
       <div class="text-slate-700 dark:text-slate-300">
         <strong>✨ ¿Sos titular de {{ business.name }}?</strong> Confirmá tus datos o pedí tu propia página web en <strong>hurlingham.xyz</strong>.
       </div>
-      <a href="https://wa.me/5491178174194?text=Hola!%20Soy%20titular%20de%20{{ business.name|urlencode }}%20y%20quiero%20consultar%20por%20mi%20ficha%20/%20sitio%20web%20en%20Hurlingham.xyz" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold whitespace-nowrap transition">
-        <span>💬</span> Escribir por WhatsApp
+      <a href="{% url 'core:contact_whatsapp' %}?comercio={{ business.name|urlencode }}" target="_blank" rel="noopener nofollow" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold whitespace-nowrap transition">
+        <span>💬</span> Contactar a Hurlingham.xyz
       </a>
     </div>
     {% endif %}

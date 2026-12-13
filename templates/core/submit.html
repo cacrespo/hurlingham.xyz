@@ -45,7 +45,7 @@
     </p>
     <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-2.5 shadow-xs">
       <span>¿Querés tu propia web <strong>.hurlingham.xyz</strong> o escribirnos directo?</span>
-      <a href="https://wa.me/5491178174194?text=Hola!%20Quiero%20consultar%20por%20mi%20comercio%20en%20Hurlingham.xyz" target="_blank" rel="noopener" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">💬 WhatsApp 11 7817-4194</a>
+      <a href="{% url 'core:contact_whatsapp' %}?motivo=sumar" target="_blank" rel="noopener nofollow" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">💬 Escribir por WhatsApp</a>
       <span class="text-slate-300 dark:text-slate-700">·</span>
       <a href="mailto:hola@hurlingham.xyz" class="font-semibold text-slate-700 dark:text-slate-200 hover:underline">✉️ hola@hurlingham.xyz</a>
     </div>

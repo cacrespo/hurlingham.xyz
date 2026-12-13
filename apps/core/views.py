@@ -1,12 +1,13 @@
 import random
 import time
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.core.validators import URLValidator
 from django.db.models import Q
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse, HttpResponseForbidden, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
@@ -626,6 +627,57 @@ def submission_view(request):
     return render(request, "core/submit.html", context)
 
 
+SCRAPER_UA_TOKENS = (
+    "bot",
+    "spider",
+    "crawl",
+    "slurp",
+    "ahrefs",
+    "semrush",
+    "mj12",
+    "dotbot",
+    "bytespider",
+    "gptbot",
+    "claudebot",
+    "python-requests",
+    "python-urllib",
+    "curl/",
+    "wget/",
+    "scrapy",
+    "httpx",
+    "go-http-client",
+)
+
+
+def contact_whatsapp_view(request):
+    """
+    Redirección protegida al WhatsApp oficial de Hurlingham.xyz sin exponer el número en el HTML
+    público ni entregárselo a bots/scrapers.
+    """
+    ua = (request.META.get("HTTP_USER_AGENT") or "").lower()
+    if any(tok in ua for tok in SCRAPER_UA_TOKENS):
+        resp = HttpResponseForbidden("Acceso automatizado no permitido.")
+        resp["X-Robots-Tag"] = "noindex, nofollow"
+        return resp
+
+    number = getattr(settings, "OFFICIAL_WHATSAPP_NUMBER", "")
+    if not number:
+        return redirect("core:submit")
+
+    comercio = (request.GET.get("comercio") or "").strip()[:100]
+    motivo = (request.GET.get("motivo") or "").strip().lower()
+    if comercio:
+        msg = f"Hola! Soy titular de {comercio} y quiero consultar por mi ficha / sitio web en Hurlingham.xyz"
+    elif motivo == "sumar":
+        msg = "Hola! Quiero consultar por mi comercio / sitio web en Hurlingham.xyz"
+    else:
+        msg = "Hola! Les escribo desde Hurlingham.xyz"
+
+    resp = HttpResponseRedirect(f"https://wa.me/{number}?text={quote(msg)}")
+    resp["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
+
+
 def robots_txt_view(request):
     """robots.txt limpio apuntando al sitemap dinámico de Hurlingham.xyz."""
     sitemap_url = request.build_absolute_uri("/sitemap.xml")
@@ -634,6 +686,7 @@ def robots_txt_view(request):
         "Allow: /",
         "Disallow: /admin/",
         "Disallow: /ir/",
+        "Disallow: /contacto/",
         f"Sitemap: {sitemap_url}",
     ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")

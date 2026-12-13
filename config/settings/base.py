@@ -19,6 +19,10 @@ DEBUG = os.environ.get("DEBUG", "False").lower() in ("1", "true", "yes")
 _allowed_hosts_env = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0")
 ALLOWED_HOSTS = [h.strip() for h in _allowed_hosts_env.split(",") if h.strip()]
 
+OFFICIAL_WHATSAPP_NUMBER = "".join(
+    ch for ch in os.environ.get("OFFICIAL_WHATSAPP_NUMBER", "5491178174194") if ch.isdigit()
+)
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",

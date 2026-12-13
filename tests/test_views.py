@@ -695,6 +695,7 @@ def test_build_page_window_limits_to_five_pages():
 
 @pytest.mark.django_db
 def test_official_contact_channels_rendered(client, sample_data):
+    contact_url = reverse("core:contact_whatsapp")
     for url in (
         reverse("core:home"),
         reverse("core:submit"),
@@ -702,15 +703,39 @@ def test_official_contact_channels_rendered(client, sample_data):
     ):
         html = client.get(url).content.decode("utf-8")
         assert "hola@hurlingham.xyz" in html
-        assert "5491178174194" in html
+        assert contact_url in html
+        # El número crudo jamás queda expuesto en el HTML público
+        assert "5491178174194" not in html
+        assert "7817-4194" not in html
 
-    # En ficha sin subsite_url, muestra CTA para el titular vía WhatsApp oficial
+    # En ficha sin subsite_url, muestra CTA para el titular sin exponer los dígitos
     biz = sample_data["business"]
     biz.subsite_url = ""
     biz.save()
     detail_html = client.get(reverse("directory:detail", kwargs={"slug": biz.slug})).content.decode("utf-8")
-    assert "5491178174194" in detail_html
+    assert contact_url in detail_html
     assert "¿Sos titular de" in detail_html
+    assert "5491178174194" not in detail_html
+
+    # Humano haciendo clic redirige a wa.me con mensaje pre-cargado
+    human_resp = client.get(
+        contact_url,
+        {"comercio": "Pastelería Facu"},
+        HTTP_USER_AGENT="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0",
+    )
+    assert human_resp.status_code == 302
+    assert human_resp["Location"].startswith("https://wa.me/5491178174194?text=")
+    assert "Pasteler" in human_resp["Location"]
+
+    # Scrapers y bots reciben 403 sin header Location (cero filtración del número)
+    for bot_ua in ("Googlebot/2.1", "python-requests/2.32", "curl/8.5.0", "AhrefsBot/7.0"):
+        bot_resp = client.get(contact_url, HTTP_USER_AGENT=bot_ua)
+        assert bot_resp.status_code == 403
+        assert "Location" not in bot_resp
+
+    # robots.txt bloquea /contacto/
+    robots_html = client.get(reverse("robots_txt")).content.decode("utf-8")
+    assert "Disallow: /contacto/" in robots_html
 
 
 
