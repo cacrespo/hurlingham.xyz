@@ -49,6 +49,7 @@ class CommunitySubmission(models.Model):
     price_info = models.CharField("Precios / ¿Es gratis?", max_length=100, blank=True, help_text="Ej: Entrada libre y gratuita / Precios accesibles")
     tags_text = models.CharField("Etiquetas sugeridas", max_length=200, blank=True, help_text="Ej: sin tacc, cafe, ajedrez, delivery")
     
+    business_slug = models.SlugField("Comercio reportado (slug)", max_length=100, blank=True, help_text="Se completa solo cuando el reporte viene desde la ficha de un comercio")
     status = models.CharField("Estado", max_length=20, choices=STATUS_CHOICES, default="pendiente")
     admin_notes = models.TextField("Notas internas del administrador", blank=True)
     created_at = models.DateTimeField("Fecha de envío", auto_now_add=True)

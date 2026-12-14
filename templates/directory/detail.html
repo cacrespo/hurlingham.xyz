@@ -122,7 +122,7 @@
         Estado: <strong>{{ business.get_verification_status_display }}</strong>
         {% if business.verified_at %} · Verificado el {{ business.verified_at|date:"d/m/Y" }}{% else %} · Actualizado el {{ business.updated_at|date:"d/m/Y" }}{% endif %}
       </span>
-      <a href="{% url 'core:submit' %}?tipo=correccion&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:underline font-semibold inline-flex items-center gap-1 transition">
+      <a href="{% url 'core:submit' %}?tipo=correccion&negocio={{ business.slug|urlencode }}&titulo={{ business.name|urlencode }}&direccion={{ business.address|urlencode }}" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:underline font-semibold inline-flex items-center gap-1 transition">
         <span>🛠️</span> ¿Cerró o cambió algún dato? Avisanos →
       </a>
     </div>

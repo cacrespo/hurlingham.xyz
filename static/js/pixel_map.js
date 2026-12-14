@@ -846,7 +846,7 @@ class HurlinghamSpatialMap {
   }
 
   focusMapPoint(mx, my, zoom, animate = true, screenYRatio = null) {
-    const clampedZoom = Math.max(0.42, Math.min(zoom, 6.5));
+    const clampedZoom = Math.max(0.42, Math.min(zoom, 9));
     // Asegurar que el punto destino esté dentro del polígono de Hurlingham
     let targetMx = mx;
     let targetMy = my;
@@ -1580,6 +1580,7 @@ class HurlinghamSpatialMap {
         center: [this.centerGeo.lat, this.centerGeo.lng],
         zoom: levelInfoForPrecision(this.activePrecision).leafletZoom,
         minZoom: 13,
+        maxZoom: 20,
         zoomControl: false,
       };
       if (hb) {
@@ -1618,7 +1619,8 @@ class HurlinghamSpatialMap {
     }
     this.leafletTileLayer = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
-      maxZoom: cfg.maxZoom,
+      maxZoom: 20,
+      maxNativeZoom: cfg.maxZoom,
     }).addTo(this.leafletMap);
 
     setTimeout(() => this.leafletMap.invalidateSize(), 60);
@@ -1674,8 +1676,8 @@ class HurlinghamSpatialMap {
     const hasSelected = Boolean(this.selectedItem && filtered.some((it) => it.id === this.selectedItem.id));
 
     // En zoom alejado con muchos puntos visibles, agrupar por grilla rápida para mantener Leaflet fluido
-    if (zoom < 16 && filtered.length > 90) {
-      const cellPx = zoom <= 13 ? 52 : zoom === 14 ? 44 : 36;
+    if (zoom < 18 && filtered.length > 25) {
+      const cellPx = zoom <= 13 ? 72 : zoom === 14 ? 62 : zoom === 15 ? 54 : zoom === 16 ? 48 : 42;
       const grid = new Map();
       filtered.forEach((it) => {
         const pt = this.leafletMap.latLngToContainerPoint([it.lat, it.lng]);
@@ -1723,7 +1725,7 @@ class HurlinghamSpatialMap {
           const m = L.marker([cLat, cLng], { icon });
           m.on('click', (e) => {
             L.DomEvent.stopPropagation(e);
-            this.leafletMap.setView([cLat, cLng], Math.min(17, zoom + 2), { animate: true });
+            this.leafletMap.setView([cLat, cLng], Math.min(19, zoom + 2), { animate: true });
           });
           m.addTo(this.leafletMarkersGroup);
         }
@@ -2244,7 +2246,7 @@ class HurlinghamSpatialMap {
         if (hit.isCluster) {
           // Al hacer clic en un cluster, acercar suavemente hasta desagrupar los elementos individualmente
           if (this.zoom < 3.4) {
-            const nextZoom = hit.maxSpreadMeters <= 85 ? 4.35 : Math.min(4.35, Math.max(this.zoom * 1.9, 1.85));
+            const nextZoom = hit.maxSpreadMeters <= 85 ? 5.2 : Math.min(5.2, Math.max(this.zoom * 2.2, 2.2));
             this.focusMapPoint(hit.mx, hit.my, nextZoom, true);
             this.hideDetailCard();
           } else {
@@ -2280,7 +2282,7 @@ class HurlinghamSpatialMap {
         const before = this.screenToMap(sx, sy);
 
         const factor = Math.exp(-e.deltaY * 0.0022);
-        this.zoom = Math.max(0.42, Math.min(this.zoom * factor, 6.5));
+        this.zoom = Math.max(0.42, Math.min(this.zoom * factor, 9));
         this.targetZoom = this.zoom;
         this.panX = sx - before.x * this.zoom;
         this.panY = sy - before.y * this.zoom;
@@ -2351,7 +2353,7 @@ class HurlinghamSpatialMap {
           const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
           const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
           const before = this.screenToMap(cx, cy);
-          this.zoom = Math.max(0.42, Math.min(this.zoom * ratio, 6.5));
+          this.zoom = Math.max(0.42, Math.min(this.zoom * ratio, 9));
           this.panX = cx - before.x * this.zoom;
           this.panY = cy - before.y * this.zoom;
           this.clampCameraToHurlingham();
@@ -2405,7 +2407,7 @@ class HurlinghamSpatialMap {
 
     // En zoom alto (nivel Cuadra >= 3.4 hasta máximo zoom): SIN agrupamiento.
     // Si dos o más elementos están muy juntos, se acomodan pegaditos para que se vean y clickeen todos.
-    if (this.zoom >= 3.4) {
+    if (this.zoom >= 4.6) {
       const onScreen = [];
       for (let i = 0; i < visible.length; i++) {
         const it = visible[i];
@@ -2508,7 +2510,7 @@ class HurlinghamSpatialMap {
     }
 
     // Spatial Grid Hashing O(N) — reemplaza el doble bucle O(N²) para mantener 60 FPS con 2.000+ puntos
-    const cellSize = this.zoom < 0.95 ? 48 : this.zoom < 1.9 ? 38 : 28;
+    const cellSize = this.zoom < 0.95 ? 76 : this.zoom < 1.9 ? 62 : this.zoom < 3.2 ? 50 : 40;
     const grid = new Map();
 
     for (let i = 0; i < visible.length; i++) {

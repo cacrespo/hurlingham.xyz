@@ -518,6 +518,31 @@ def search_suggestions_api(request):
     })
 
 
+CLOSURE_REPORT_THRESHOLD = 3
+
+
+def apply_closure_threshold(submission):
+    """Oculta un comercio cuando ≥3 personas distintas reportan un dato incorrecto/cierre.
+
+    Es reversible desde el Admin (Activo / Visible) y no toca fichas confirmadas por su dueño.
+    """
+    if submission.submission_type != "correccion" or not submission.business_slug:
+        return False
+    contacts = {
+        c.strip().lower()
+        for c in CommunitySubmission.objects.filter(
+            submission_type="correccion", business_slug=submission.business_slug, status="pendiente"
+        ).values_list("applicant_contact", flat=True)
+        if c.strip()
+    }
+    if len(contacts) < CLOSURE_REPORT_THRESHOLD:
+        return False
+    updated = Business.objects.filter(slug=submission.business_slug, is_active=True).exclude(
+        verification_status="owner"
+    ).update(is_active=False, locked_from_staging=True)
+    return bool(updated)
+
+
 def submission_view(request):
     """
     Formulario abierto para que vecinos, comerciantes, profesionales
@@ -557,6 +582,7 @@ def submission_view(request):
         schedule_or_date = request.POST.get("schedule_or_date", "").strip()[:150]
         price_info = request.POST.get("price_info", "").strip()[:100]
         tags_text = request.POST.get("tags_text", "").strip()[:200]
+        business_slug = request.POST.get("business_slug", "").strip()[:100] if submission_type == "correccion" else ""
 
         if submission_type not in valid_types:
             form_error = "Tipo de propuesta inválido."
@@ -589,7 +615,8 @@ def submission_view(request):
                 except (Zone.DoesNotExist, ValueError):
                     pass
 
-            CommunitySubmission.objects.create(
+            submission = CommunitySubmission.objects.create(
+                business_slug=business_slug,
                 submission_type=submission_type,
                 title=title,
                 applicant_name=applicant_name,
@@ -609,12 +636,14 @@ def submission_view(request):
                 tags_text=tags_text,
                 status="pendiente",
             )
+            apply_closure_threshold(submission)
             success = True
 
     prefill = {
         "tipo": request.GET.get("tipo", "").strip() if request.GET.get("tipo", "").strip() in valid_types else "comercio",
         "titulo": request.GET.get("titulo", "").strip()[:180],
         "direccion": request.GET.get("direccion", "").strip()[:200],
+        "negocio": request.GET.get("negocio", "").strip()[:100],
     }
 
     context = {
