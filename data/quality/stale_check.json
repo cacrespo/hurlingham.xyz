@@ -1,6 +1,51 @@
 {
+  "ADG Mecánica Integral": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "AJ Granja Y Carnicería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Adonai": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Aleejes y Cunas de Motor": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Alexis Chapa y Pintura": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Almacen Y Carniceria La Union": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Amico e Hijos — Autoservicio de Frutas y Verduras": {
     "checked_at": "2026-12-13T23:51:46+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Automotores El Pino": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Automóviles Hurlingham": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Autoservicio El Entrerriano": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
     "detail": "",
     "verdict": "ok"
   },
@@ -9,8 +54,43 @@
     "detail": "",
     "verdict": "ok"
   },
+  "Avicola Pollísimo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "BS Garage (Electrónica Automotriz)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Baterías Oeste": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Bosch Car Service — Taller Patagonia": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "CARNICERIA LUIS": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Cabaña Don Agustín": {
     "checked_at": "2026-12-13T23:51:46+00:00",
+    "detail": "CLOSED_PERMANENTLY",
+    "verdict": "closed"
+  },
+  "Cabaña doña Gladys": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Car Select": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
     "detail": "CLOSED_PERMANENTLY",
     "verdict": "closed"
   },
@@ -19,13 +99,93 @@
     "detail": "",
     "verdict": "ok"
   },
+  "Carnes Bonorino": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnes Panda 2": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carniceria \"San Agustín\"": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2024-02-18",
+    "verdict": "stale"
+  },
+  "Carniceria Granja y Verduleria Abel": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Carniceria Leal": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2018-06-22",
+    "verdict": "stale"
+  },
+  "Carniceria Libra": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carniceria Misisippi": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Carniceria Y Granja Juan": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carniceria Y Granja PIPI": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carniceria yahweh jireh": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería \"el pampeano\"": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2021-10-23",
+    "verdict": "stale"
+  },
   "Carnicería Alto Corte": {
     "checked_at": "2026-12-13T23:51:46+00:00",
     "detail": "Sin coincidencia en Google Places",
     "verdict": "not_found"
   },
+  "Carnicería ButcherShop": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Carlitos. Pollos de campo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Del Campo Somos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Carnicería Hurlingham": {
     "checked_at": "2026-12-13T23:51:46+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Juan y Granja Leo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Ledesma": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
     "detail": "",
     "verdict": "ok"
   },
@@ -38,6 +198,36 @@
     "checked_at": "2026-12-13T23:51:46+00:00",
     "detail": "Sin coincidencia en Google Places",
     "verdict": "not_found"
+  },
+  "Carnicería Ricchieri": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Roque": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería Saturnino": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería juan": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería los pinos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Carnicería seba": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
   },
   "Carnicería y Chanchería Los Cuñados": {
     "checked_at": "2026-12-13T23:51:46+00:00",
@@ -54,13 +244,158 @@
     "detail": "",
     "verdict": "ok"
   },
+  "Carnicerías El Torito de Vergara": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Centro Comunitario": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Centro de Baterías Vergara": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Chapa y Pintura Ernesto e Hijo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Chapa y Pintura Filo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2020-12-30",
+    "verdict": "stale"
+  },
+  "Cristales Hurlingham": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "DR Motores": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Daniel Carniceria": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Despensa herme": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2023-08-16",
+    "verdict": "stale"
+  },
+  "Diesel Hurlingham": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Diler Automóviles": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Capricho": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Chaqueño": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Gallito Carnicería y Verdulería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Nacional Carnes": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Nuevo Sol — Frutería y Verdulería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "El Pampeano": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "El Triunfo Carnicería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Electricidad del Automóvil Rubén e Hijo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Electro Mecánica Monza": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Electromecánica Estrada": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "FRIGORIFICO TESEI": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "FRIGORÍFICO de los Arroyos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2022-04-26",
+    "verdict": "stale"
+  },
+  "Facundo Performance": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Ford Michini": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Frigorífico El Chuncano": {
     "checked_at": "2026-12-13T23:51:46+00:00",
     "detail": "",
     "verdict": "ok"
   },
+  "Frigorífico Maceco": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Frigorífico Másxmenos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
   "Frigorífico Of Meats": {
     "checked_at": "2026-12-13T23:51:46+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Frigorífico malaspina": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Fruteria y verduleria Marquez": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
     "detail": "",
     "verdict": "ok"
   },
@@ -69,10 +404,125 @@
     "detail": "",
     "verdict": "ok"
   },
+  "Gomería El Águila": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Gomería La Patona": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Gomería Martín e Hijos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja \"Tio Ángel\"": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Granja - Carnicería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Granja La Familia": {
     "checked_at": "2026-12-13T23:51:46+00:00",
     "detail": "",
     "verdict": "ok"
+  },
+  "Granja La Familia Hurlingham": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja La Pollita": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja La Turuleca": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja Sofy": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja Soychu": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Granja campo chico": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja y carnicería EL ENTRERRIANO": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Granja y verduleria Morena": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "HRS Taller Mecánico": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Hurlingham Motor's S.A. (Agente Oficial Renault)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "KAMA Camiones / SM Autos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "LA TRANQUIERITA": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "La Banana Loca": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "La Boutique": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "La Central de W. Morris — Verdulería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "La Criolla": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "La Granja de Miriam": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "La Huerta Grande": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2021-09-18",
+    "verdict": "stale"
   },
   "La Verdu Lunita": {
     "checked_at": "2026-12-13T23:51:46+00:00",
@@ -84,8 +534,288 @@
     "detail": "Sin coincidencia en Google Places",
     "verdict": "not_found"
   },
+  "Le Meridien (Concesionario Oficial Peugeot)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Leo Alineación Computarizada y Balanceo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Lo de Panchi autoservicio": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2023-04-17",
+    "verdict": "stale"
+  },
+  "Lo de walter": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Los Angeles": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Los Pollitos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Los Santiagueños sucursal Tesei": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Lubri Star": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Lubricatto Lubricentro": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Lubrifandi": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "MB Motorsport": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Matra 7 Inyección Electrónica": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Mecánica Corsi": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Mecánica Integral del Automotor (Origone)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2024-11-11",
+    "verdict": "stale"
+  },
+  "Mecánica Oeste Echevarría e Hijo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Mecánica Piscione": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Menudencias Ruben": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Mercado Concentrador Frutihortícola Villa Tesei": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Mercado Concentrador de Frutas y Verduras Hurlingham": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "NR Taller Integral (Eurorepar Car Service)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Neumáticos Coscolla S.A. (Bridgestone / Firestone)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Neumáticos Hurlingham S.R.L.": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Olivastri Motor Garage": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Oscar Carnicería": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Ossia Taller Integral": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Pachamama Frutería - Verdulería - Almacén Natural": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Parabrisas Tesei (GEB)": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Parque Quirno Motors": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Parry Design": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2024-07-16",
+    "verdict": "stale"
+  },
+  "Piezauto": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Pointcars Concesionario": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Pollería y almacén HDP \"Hombres De Palabra\".": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2023-01-19",
+    "verdict": "stale"
+  },
+  "Pollos Pipo": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Pugliese Repuestos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Pura Carne": {
     "checked_at": "2026-12-13T23:51:46+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Pura Pampa Carnes": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "RES": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Repuestos Papa": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Repuestos Paraná": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Repuestos Roca": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Ronn-Autos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "CLOSED_PERMANENTLY",
+    "verdict": "closed"
+  },
+  "Roticeria y carnicería Mario": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2019-07-11",
+    "verdict": "stale"
+  },
+  "Servicio del Automotor — Mario Loero": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Strabe Autos": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Avenida": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Dani": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Taller La Estrella": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Lito": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Mecánico Adrián Ibarra": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Mecánico Garage1385": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Taller Mecánico KM 18 Motor's": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Taller Miguel — Chapa y Pintura": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Taller San Cayetano": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Tesei Radiadores": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
+  "Verduleria Roma": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Última reseña 2023-11-12",
+    "verdict": "stale"
+  },
+  "Verduleria santiago": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "Verdulería Beatriz": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
     "detail": "",
     "verdict": "ok"
   },
@@ -94,9 +824,29 @@
     "detail": "",
     "verdict": "ok"
   },
+  "Verdulería Rcchieri": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
+  },
   "Verdulería y Carnicería Marul": {
     "checked_at": "2026-12-13T23:51:46+00:00",
     "detail": "Sin coincidencia en Google Places",
     "verdict": "not_found"
+  },
+  "Verdulería y Frutería GyP": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "YPF Boxes — Vergara Combustibles": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "Sin coincidencia en Google Places",
+    "verdict": "not_found"
+  },
+  "v y f valentino": {
+    "checked_at": "2026-12-14T00:05:35+00:00",
+    "detail": "",
+    "verdict": "ok"
   }
 }
