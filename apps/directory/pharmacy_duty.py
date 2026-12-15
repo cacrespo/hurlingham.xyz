@@ -11,6 +11,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 
@@ -199,16 +200,18 @@ def get_todays_duty_pharmacies(*, auto_refresh: bool = True) -> tuple[date, list
             stale = True
 
     if (not qs or stale) and auto_refresh and not _is_test_env():
-        try:
-            res = sync_colfarma_duty(duty_date=target_date)
-            if res["duties"]:
-                qs = list(
-                    PharmacyDuty.objects.filter(duty_date=target_date)
-                    .select_related("business", "business__zone", "zone")
-                    .order_by("zone__name", "raw_name")
-                )
-        except Exception as exc:
-            logger.warning("No se pudo actualizar Farmacias de Turno desde Colfarma: %s", exc)
+        cooldown_key = f"colfarma_refresh_cooldown:{target_date.isoformat()}"
+        if cache.add(cooldown_key, 1, timeout=600):
+            try:
+                res = sync_colfarma_duty(duty_date=target_date)
+                if res["duties"]:
+                    qs = list(
+                        PharmacyDuty.objects.filter(duty_date=target_date)
+                        .select_related("business", "business__zone", "zone")
+                        .order_by("zone__name", "raw_name")
+                    )
+            except Exception as exc:
+                logger.warning("No se pudo actualizar Farmacias de Turno desde Colfarma: %s", exc)
 
     return target_date, qs
 

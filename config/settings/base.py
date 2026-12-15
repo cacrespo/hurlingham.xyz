@@ -114,6 +114,25 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Caché en memoria con cota estricta de entradas para proteger los 2 GB de RAM del VPS
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "hurlingham-default",
+        "TIMEOUT": 300,
+        "OPTIONS": {
+            "MAX_ENTRIES": 10000,
+            "CULL_FREQUENCY": 4,
+        },
+    }
+}
+
+# Rate limits para API pública /api/v1/, /llms.txt y /mcp (ajustables por variables de entorno)
+API_RATE_BURST_10S = int(os.environ.get("API_RATE_BURST_10S", "20"))
+API_RATE_LIMIT_PER_MIN = int(os.environ.get("API_RATE_LIMIT_PER_MIN", "60"))
+API_GLOBAL_RATE_LIMIT_PER_MIN = int(os.environ.get("API_GLOBAL_RATE_LIMIT_PER_MIN", "600"))
+API_WRITE_RATE_LIMIT_10M = int(os.environ.get("API_WRITE_RATE_LIMIT_10M", "5"))
+
 # AI / LLM configuration
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
