@@ -597,8 +597,8 @@ def test_seo_canonical_and_og_url_strip_query_params(client, sample_data):
     resp = client.get(f"{url}?utm_source=whatsapp&ref=test")
     assert resp.status_code == 200
     html = resp.content.decode("utf-8")
-    assert f'<link rel="canonical" href="http://testserver{url}">' in html
-    assert f'<meta property="og:url" content="http://testserver{url}">' in html
+    assert f'<link rel="canonical" href="https://hurlingham.xyz{url}">' in html
+    assert f'<meta property="og:url" content="https://hurlingham.xyz{url}">' in html
     assert "utm_source=" not in html
 
 

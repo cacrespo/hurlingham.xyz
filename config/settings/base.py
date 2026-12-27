@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.middleware.CanonicalHostRedirectMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -136,3 +137,7 @@ API_WRITE_RATE_LIMIT_10M = int(os.environ.get("API_WRITE_RATE_LIMIT_10M", "5"))
 # AI / LLM configuration
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
+
+# SEO / Canonical origin (always used for <link rel="canonical"> and robots.txt)
+CANONICAL_ORIGIN = os.environ.get("CANONICAL_ORIGIN", "https://hurlingham.xyz").rstrip("/")
+CANONICAL_HOST_REDIRECT = os.environ.get("CANONICAL_HOST_REDIRECT", "false").lower() == "true"

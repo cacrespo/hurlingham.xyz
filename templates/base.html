@@ -7,8 +7,8 @@
   <title>{% block title %}Hurlingham.xyz | Buscador, Guía Comercial & Portal de Hurlingham{% endblock %}</title>
 
   <meta name="description" content="{% block meta_description %}Directorio de comercios, noticias locales, agenda de actividades y buscador comunitario para Hurlingham, Villa Tesei y W. C. Morris.{% endblock %}">
-  <link rel="canonical" href="{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
-  <meta property="og:url" content="{% block og_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+  <link rel="canonical" href="{% block canonical_url %}{{ CANONICAL_ORIGIN }}{{ request.path }}{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}{{ CANONICAL_ORIGIN }}{{ request.path }}{% endblock %}">
   <meta property="og:title" content="{% block og_title %}Hurlingham.xyz | Buscador y Portal Comunitario{% endblock %}">
   <meta property="og:description" content="{% block og_description %}El espacio digital de encuentro para vecinos y comercios de Hurlingham.{% endblock %}">
   <meta property="og:type" content="website">

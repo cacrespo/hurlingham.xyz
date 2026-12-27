@@ -37,6 +37,7 @@ CSRF_TRUSTED_ORIGINS = [
 
 # Security Hardening (Mirroring cacrespo.xyz production standards)
 SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "true").lower() == "true"
+CANONICAL_HOST_REDIRECT = os.environ.get("CANONICAL_HOST_REDIRECT", "true").lower() == "true"
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_CONTENT_TYPE_NOSNIFF = True

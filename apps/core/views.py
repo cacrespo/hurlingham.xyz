@@ -709,7 +709,10 @@ def contact_whatsapp_view(request):
 
 def robots_txt_view(request):
     """robots.txt limpio apuntando al sitemap dinámico de Hurlingham.xyz."""
-    sitemap_url = request.build_absolute_uri("/sitemap.xml")
+    from django.conf import settings
+
+    canonical_origin = getattr(settings, "CANONICAL_ORIGIN", "https://hurlingham.xyz").rstrip("/")
+    sitemap_url = f"{canonical_origin}/sitemap.xml"
     lines = [
         "User-agent: *",
         "Allow: /",
