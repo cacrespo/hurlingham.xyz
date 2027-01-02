@@ -13,6 +13,12 @@ services:
     volumes:
       - ./media:/usr/src/app/media
       - ./backups:/usr/src/app/backups
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H 'Host: hurlingham.xyz' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8000/robots.txt > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
 
