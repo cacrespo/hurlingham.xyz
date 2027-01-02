@@ -722,3 +722,18 @@ def robots_txt_view(request):
         f"Sitemap: {sitemap_url}",
     ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+def favicon_ico_view(request):
+    """Sirve /favicon.ico en la raíz para navegadores y Google Search."""
+    from pathlib import Path
+
+    from django.conf import settings
+    from django.http import FileResponse, Http404
+
+    icon_path = Path(settings.BASE_DIR) / "static" / "img" / "favicon.ico"
+    if not icon_path.exists():
+        raise Http404("favicon.ico not found")
+    resp = FileResponse(icon_path.open("rb"), content_type="image/x-icon")
+    resp["Cache-Control"] = "public, max-age=86400"
+    return resp

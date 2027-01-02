@@ -7,12 +7,13 @@ from django.urls import include, path
 from apps.core.api_v1 import agent_card_view, llms_full_txt_view, llms_txt_view
 from apps.core.mcp_server import mcp_endpoint_view
 from apps.core.sitemaps import SITEMAPS
-from apps.core.views import robots_txt_view
+from apps.core.views import favicon_ico_view, robots_txt_view
 from apps.directory.views import business_outbound_view, pharmacy_duty_view
 from apps.map_hub.views import landmark_detail_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("favicon.ico", favicon_ico_view, name="favicon_ico"),
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="django.contrib.sitemaps.views.sitemap"),
     path("robots.txt", robots_txt_view, name="robots_txt"),
     path("llms.txt", llms_txt_view, name="llms_txt"),

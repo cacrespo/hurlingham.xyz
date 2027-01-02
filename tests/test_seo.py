@@ -34,3 +34,15 @@ class CanonicalSeoTests(TestCase):
         resp = self.client.get("/robots.txt", HTTP_HOST="www.hurlingham.xyz")
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Sitemap: https://hurlingham.xyz/sitemap.xml")
+
+    @override_settings(CANONICAL_HOST_REDIRECT=False)
+    def test_favicon_ico_and_png_links(self):
+        resp = self.client.get("/favicon.ico", HTTP_HOST="hurlingham.xyz")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp["Content-Type"], "image/x-icon")
+        self.assertGreater(len(b"".join(resp.streaming_content)), 0)
+
+        home = self.client.get("/", HTTP_HOST="hurlingham.xyz")
+        self.assertContains(home, 'href="/favicon.ico"')
+        self.assertContains(home, 'favicon-48x48.png')
+        self.assertContains(home, 'apple-touch-icon.png')
